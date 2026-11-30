@@ -1,0 +1,122 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Book VI contains 0.52% of the Greek running words in 30 unmarked works. It contains 34.27% of the matches for phronēsis.",
+  "width": "container",
+  "height": {
+    "step": 35
+  },
+  "data": {
+    "url": "charts/1-book-vi-concentration.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "Share (%)": "number",
+        "In Book VI": "number",
+        "In unmarked works": "number",
+        "Book VI word share (%)": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "color": "#007879",
+        "cornerRadiusEnd": 3
+      },
+      "encoding": {
+        "x": {
+          "field": "Share (%)",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              40
+            ]
+          },
+          "axis": {
+            "title": "Share of occurrences in Book VI (%)",
+            "tickCount": 5
+          }
+        },
+        "y": {
+          "field": "Greek noun",
+          "type": "nominal",
+          "sort": [
+            "φρόνησις",
+            "σοφία",
+            "ἐπιστήμη",
+            "τέχνη",
+            "νοῦς",
+            "γνώμη",
+            "μῆτις"
+          ],
+          "axis": {
+            "title": null
+          }
+        },
+        "tooltip": [
+          {
+            "field": "Greek noun",
+            "type": "nominal"
+          },
+          {
+            "field": "In Book VI",
+            "type": "quantitative"
+          },
+          {
+            "field": "In unmarked works",
+            "type": "quantitative"
+          },
+          {
+            "field": "Share (%)",
+            "type": "quantitative",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "Book VI word share (%)",
+              "as": "wordShare"
+            }
+          ]
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          4,
+          4
+        ],
+        "strokeWidth": 2,
+        "color": "#a45810"
+      },
+      "encoding": {
+        "x": {
+          "field": "wordShare",
+          "type": "quantitative"
+        },
+        "tooltip": {
+          "field": "wordShare",
+          "title": "Book VI share of running words (%)",
+          "format": ".2f"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    }
+  }
+}

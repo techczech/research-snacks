@@ -250,5 +250,27 @@
     "data/review/review-response.md": "snacks/2026-11-22-medicine-training-routes/data/review/review-response.md",
     "data/visual-annotations.json": "snacks/2026-11-22-medicine-training-routes/data/visual-annotations.json",
     "data/usage.json": "snacks/2026-11-22-medicine-training-routes/usage.json"
+  },
+  "2026-11-29-greek-words-for-wisdom": {
+    "data/aristotle-collocates.csv": "snacks/2026-11-29-greek-words-for-wisdom/data/aristotle-collocates.csv",
+    "data/aristotle-counts.csv": "snacks/2026-11-29-greek-words-for-wisdom/data/aristotle-counts.csv",
+    "data/aristotle-sources.csv": "snacks/2026-11-29-greek-words-for-wisdom/data/aristotle-sources.csv",
+    "data/concordance.json": "snacks/2026-11-29-greek-words-for-wisdom/data/concordance.json",
+    "data/published-coverage.csv": "snacks/2026-11-29-greek-words-for-wisdom/data/published-coverage.csv",
+    "data/sketch-collocates.csv": "snacks/2026-11-29-greek-words-for-wisdom/data/sketch-collocates.csv",
+    "data/sketch-counts.csv": "snacks/2026-11-29-greek-words-for-wisdom/data/sketch-counts.csv",
+    "data/sketch-receipts.csv": "snacks/2026-11-29-greek-words-for-wisdom/data/sketch-receipts.csv",
+    "data/sketch-word-sketches.csv": "snacks/2026-11-29-greek-words-for-wisdom/data/sketch-word-sketches.csv",
+    "data/web-reading-totals.csv": "snacks/2026-11-29-greek-words-for-wisdom/data/web-reading-totals.csv",
+    "code/build_chart.py": "snacks/2026-11-29-greek-words-for-wisdom/code/build_chart.py",
+    "code/concordance/build.mjs": "snacks/2026-11-29-greek-words-for-wisdom/code/concordance/build.mjs",
+    "code/concordance/inspector.css": "snacks/2026-11-29-greek-words-for-wisdom/code/concordance/inspector.css",
+    "code/concordance/inspector.js": "snacks/2026-11-29-greek-words-for-wisdom/code/concordance/inspector.js",
+    "code/concordance/render.mjs": "snacks/2026-11-29-greek-words-for-wisdom/code/concordance/render.mjs",
+    "code/count_aristotle.py": "snacks/2026-11-29-greek-words-for-wisdom/code/count_aristotle.py",
+    "code/forms.json": "snacks/2026-11-29-greek-words-for-wisdom/code/forms.json",
+    "code/query_sketch.py": "snacks/2026-11-29-greek-words-for-wisdom/code/query_sketch.py",
+    "code/reproduce.py": "snacks/2026-11-29-greek-words-for-wisdom/code/reproduce.py",
+    "code/summarise_sketch.py": "snacks/2026-11-29-greek-words-for-wisdom/code/summarise_sketch.py"
   }
 }

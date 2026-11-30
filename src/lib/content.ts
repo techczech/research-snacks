@@ -181,6 +181,12 @@ export function entryHTML(x: Entry): string {
   let rendered = readingSurfaces(renderMarkdown(x._body,x._folder),x.id).html;
   const split = /<h2[^>]*>How this was made<\/h2>/.exec(rendered);
   let argument = split ? rendered.slice(0,split.index) : rendered;
+  const concordance = join(x._folder, 'charts', 'concordance.html');
+  if (existsSync(concordance)) {
+    const marker = /<p><a href="#kwic-inspector" title="Embed concordance">[^<>]+<\/a><\/p>/;
+    if (!marker.test(argument)) throw new Error(`${x.id}: missing concordance embed marker`);
+    argument = argument.replace(marker, () => readFileSync(concordance, 'utf8'));
+  }
   if (isTool) {
     // Only an explicitly marked link to a bundled tool can become an iframe.
     argument = argument.replace(/(<p><a href="(\/tools\/[a-z0-9-]+\/)" title="Embed interactive tool">([^<>]+)<\/a><\/p>)/g,
