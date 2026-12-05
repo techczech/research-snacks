@@ -1,0 +1,106 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "Languages the crawl barely holds, per speaker",
+  "subtitle": "Lowest pages per speaker among recognised languages with 1 million or more speakers; log scale"
+ },
+ "height": {
+  "step": 22
+ },
+ "mark": {
+  "type": "bar",
+  "color": "#2a78d6",
+  "cornerRadiusEnd": 3
+ },
+ "encoding": {
+  "y": {
+   "field": "language",
+   "type": "nominal",
+   "sort": [
+    "Kashmiri",
+    "Kirundi",
+    "Wolof",
+    "Oromo",
+    "Tsonga",
+    "Zhuang",
+    "Akan",
+    "Northern Sotho",
+    "Swazi",
+    "Javanese",
+    "Venda",
+    "Afar",
+    "Aymara",
+    "Sindhi",
+    "Igbo",
+    "Chewa",
+    "Punjabi",
+    "Tswana",
+    "Sundanese",
+    "Yoruba"
+   ],
+   "title": null
+  },
+  "x": {
+   "field": "pages_per_speaker",
+   "type": "quantitative",
+   "scale": {
+    "type": "log",
+    "domain": [
+     1e-05,
+     0.1
+    ]
+   },
+   "title": "Pages per speaker (log)"
+  },
+  "tooltip": [
+   {
+    "field": "language"
+   },
+   {
+    "field": "pages_per_speaker",
+    "title": "Pages per speaker"
+   },
+   {
+    "field": "pages",
+    "title": "Pages",
+    "format": ","
+   },
+   {
+    "field": "speakers_millions",
+    "title": "Speakers (m)"
+   },
+   {
+    "field": "fineweb2_words_per_speaker",
+    "title": "FineWeb-2 words per speaker"
+   }
+  ]
+ },
+ "data": {
+  "url": "charts/5-lowest-per-speaker.csv"
+ }
+}

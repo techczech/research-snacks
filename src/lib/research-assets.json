@@ -272,5 +272,22 @@
     "code/query_sketch.py": "snacks/2026-11-29-greek-words-for-wisdom/code/query_sketch.py",
     "code/reproduce.py": "snacks/2026-11-29-greek-words-for-wisdom/code/reproduce.py",
     "code/summarise_sketch.py": "snacks/2026-11-29-greek-words-for-wisdom/code/summarise_sketch.py"
+  },
+  "2026-12-05-czech-common-crawl-per-speaker": {
+    "data/cc-languages.csv": "snacks/2026-12-05-czech-common-crawl-per-speaker/data/cc-languages.csv",
+    "data/cc-tlds-latest.csv": "snacks/2026-12-05-czech-common-crawl-per-speaker/data/cc-tlds-latest.csv",
+    "data/cldr49-language-population.csv": "snacks/2026-12-05-czech-common-crawl-per-speaker/data/cldr49-language-population.csv",
+    "data/cldr49-territories.csv": "snacks/2026-12-05-czech-common-crawl-per-speaker/data/cldr49-territories.csv",
+    "data/ethnologue2026-via-wikipedia.csv": "snacks/2026-12-05-czech-common-crawl-per-speaker/data/ethnologue2026-via-wikipedia.csv",
+    "data/fineweb2-languages.csv": "snacks/2026-12-05-czech-common-crawl-per-speaker/data/fineweb2-languages.csv",
+    "data/source-checksums.csv": "snacks/2026-12-05-czech-common-crawl-per-speaker/data/source-checksums.csv",
+    "data/wikidata-language-codes.csv": "snacks/2026-12-05-czech-common-crawl-per-speaker/data/wikidata-language-codes.csv",
+    "data/wikipedia-article-counts.csv": "snacks/2026-12-05-czech-common-crawl-per-speaker/data/wikipedia-article-counts.csv",
+    "data/worldbank-internet-users-pct.csv": "snacks/2026-12-05-czech-common-crawl-per-speaker/data/worldbank-internet-users-pct.csv",
+    "data/worldbank-tertiary-enrolment-pct.csv": "snacks/2026-12-05-czech-common-crawl-per-speaker/data/worldbank-tertiary-enrolment-pct.csv",
+    "code/analyse.py": "snacks/2026-12-05-czech-common-crawl-per-speaker/code/analyse.py",
+    "code/charts.py": "snacks/2026-12-05-czech-common-crawl-per-speaker/code/charts.py",
+    "code/fetch.py": "snacks/2026-12-05-czech-common-crawl-per-speaker/code/fetch.py",
+    "code/reproduce.py": "snacks/2026-12-05-czech-common-crawl-per-speaker/code/reproduce.py"
   }
 }

@@ -1,0 +1,21 @@
+rank,language,pages_per_speaker,pages,speakers_millions,group
+1,Czech,1.9798,26205406,13.236,Czech
+2,Latvian,1.9173,2106702,1.099,Other
+3,Slovene,1.7561,3454236,1.967,Other
+4,Lithuanian,1.6385,3941037,2.405,Other
+5,Danish,1.5858,11493366,7.248,Other
+6,Finnish,1.4552,8420417,5.787,Other
+7,Slovak,1.3942,9494153,6.81,Other
+8,Dutch,1.2464,40949656,32.855,Other
+9,Swedish,1.1876,15840075,13.338,Other
+10,Polish,1.0038,41656779,41.501,Other
+11,Hungarian,0.9895,12184483,12.313,Other
+12,Modern Greek,0.9202,11271594,12.249,Other
+13,Japanese,0.9084,106863657,117.645,Other
+14,German,0.905,129396126,142.986,Other
+15,Basque,0.8425,871572,1.034,Other
+16,Italian,0.8155,57470028,70.475,Other
+17,Croatian,0.7401,5025974,6.791,Other
+18,Bulgarian,0.711,5463261,7.684,Other
+19,Romanian,0.704,14111000,20.044,Other
+20,Hebrew,0.6501,6112883,9.403,Other

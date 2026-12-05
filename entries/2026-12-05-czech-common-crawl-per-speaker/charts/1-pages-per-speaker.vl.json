@@ -1,0 +1,108 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "Czech tops pages per speaker, among languages with 1M+ speakers",
+  "subtitle": "Pages in the November 2026 crawl per speaker; languages with 1 million or more speakers"
+ },
+ "height": {
+  "step": 24
+ },
+ "mark": {
+  "type": "bar",
+  "cornerRadiusEnd": 3
+ },
+ "encoding": {
+  "y": {
+   "field": "language",
+   "type": "nominal",
+   "sort": [
+    "Czech",
+    "Latvian",
+    "Slovene",
+    "Lithuanian",
+    "Danish",
+    "Finnish",
+    "Slovak",
+    "Dutch",
+    "Swedish",
+    "Polish",
+    "Hungarian",
+    "Modern Greek",
+    "Japanese",
+    "German",
+    "Basque",
+    "Italian",
+    "Croatian",
+    "Bulgarian",
+    "Romanian",
+    "Hebrew"
+   ],
+   "title": null
+  },
+  "x": {
+   "field": "pages_per_speaker",
+   "type": "quantitative",
+   "title": "Pages per speaker"
+  },
+  "color": {
+   "field": "group",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "Czech",
+     "Other"
+    ],
+    "range": [
+     "#eb6834",
+     "#2a78d6"
+    ]
+   }
+  },
+  "tooltip": [
+   {
+    "field": "language"
+   },
+   {
+    "field": "pages_per_speaker",
+    "title": "Pages per speaker"
+   },
+   {
+    "field": "pages",
+    "title": "Pages",
+    "format": ","
+   },
+   {
+    "field": "speakers_millions",
+    "title": "Speakers (m)"
+   }
+  ]
+ },
+ "data": {
+  "url": "charts/1-pages-per-speaker.csv"
+ }
+}

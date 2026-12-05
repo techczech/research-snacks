@@ -1,0 +1,115 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "More online speakers, more pages: steep and noisy",
+  "subtitle": "Languages with 0.5 million or more speakers; log scales; line is the best fit"
+ },
+ "height": 460,
+ "encoding": {
+  "x": {
+   "field": "online_speakers",
+   "type": "quantitative",
+   "scale": {
+    "type": "log"
+   },
+   "title": "Online speakers",
+   "axis": {
+    "format": "~s"
+   }
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "line",
+    "color": "#a9a8a2",
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "y": {
+     "field": "fitted_pages",
+     "type": "quantitative",
+     "scale": {
+      "type": "log"
+     },
+     "title": "Pages in the crawl"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "circle",
+    "size": 70,
+    "opacity": 0.85
+   },
+   "encoding": {
+    "y": {
+     "field": "pages",
+     "type": "quantitative",
+     "scale": {
+      "type": "log"
+     }
+    },
+    "color": {
+     "field": "group",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "Czech",
+       "English",
+       "Other"
+      ],
+      "range": [
+       "#eb6834",
+       "#0b0b0b",
+       "#2a78d6"
+      ]
+     }
+    },
+    "tooltip": [
+     {
+      "field": "language"
+     },
+     {
+      "field": "online_speakers",
+      "title": "Online speakers",
+      "format": ","
+     },
+     {
+      "field": "pages",
+      "title": "Pages",
+      "format": ","
+     }
+    ]
+   }
+  }
+ ],
+ "data": {
+  "url": "charts/2-pages-vs-online-speakers.csv"
+ }
+}

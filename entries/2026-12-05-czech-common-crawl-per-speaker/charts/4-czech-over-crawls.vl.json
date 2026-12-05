@@ -1,0 +1,115 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "Czech is first to fourth by pages per speaker in every crawl",
+  "subtitle": "Pages per speaker in each crawl; Estonian (under 1M speakers) is above Czech throughout"
+ },
+ "height": 420,
+ "params": [
+  {
+   "name": "pick",
+   "select": {
+    "type": "point",
+    "fields": [
+     "language"
+    ]
+   },
+   "bind": "legend"
+  }
+ ],
+ "mark": {
+  "type": "line",
+  "strokeWidth": 2.5
+ },
+ "encoding": {
+  "x": {
+   "field": "crawl",
+   "type": "ordinal",
+   "title": "Crawl",
+   "axis": {
+    "labelAngle": -60,
+    "labelOverlap": true
+   }
+  },
+  "y": {
+   "field": "pages_per_speaker",
+   "type": "quantitative",
+   "title": "Pages per speaker"
+  },
+  "color": {
+   "field": "language",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "Czech",
+     "Estonian",
+     "Danish",
+     "Dutch",
+     "Polish",
+     "German",
+     "English"
+    ],
+    "range": [
+     "#eb6834",
+     "#1f9d8a",
+     "#2a78d6",
+     "#c99a1d",
+     "#7a5c3e",
+     "#a9a8a2",
+     "#0b0b0b"
+    ]
+   }
+  },
+  "opacity": {
+   "condition": {
+    "param": "pick",
+    "value": 1
+   },
+   "value": 0.2
+  },
+  "tooltip": [
+   {
+    "field": "language"
+   },
+   {
+    "field": "crawl"
+   },
+   {
+    "field": "pages_per_speaker",
+    "title": "Pages per speaker"
+   },
+   {
+    "field": "rank_per_speaker",
+    "title": "Rank (1M+ speakers)"
+   }
+  ]
+ },
+ "data": {
+  "url": "charts/4-czech-over-crawls.csv"
+ }
+}

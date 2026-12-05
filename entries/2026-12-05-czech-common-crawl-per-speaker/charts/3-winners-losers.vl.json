@@ -1,0 +1,126 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "Biggest winners and losers against a simple expectation",
+  "subtitle": "Observed pages ÷ pages expected from online speakers and GDP per head; log scale; 1 million or more speakers"
+ },
+ "height": {
+  "step": 22
+ },
+ "mark": {
+  "type": "bar"
+ },
+ "encoding": {
+  "y": {
+   "field": "language",
+   "type": "nominal",
+   "sort": [
+    "Kirundi",
+    "Lingala",
+    "Malagasy",
+    "Latvian",
+    "Ukrainian",
+    "Macedonian",
+    "Slovene",
+    "Somali",
+    "Czech",
+    "Kinyarwanda",
+    "Slovak",
+    "Lithuanian",
+    "Xhosa",
+    "Quechua",
+    "Aymara",
+    "Venda",
+    "Tswana",
+    "Sundanese",
+    "Swazi",
+    "Scots",
+    "Javanese",
+    "Northern Sotho",
+    "Zhuang",
+    "Kashmiri"
+   ],
+   "title": null
+  },
+  "x": {
+   "field": "times_expected",
+   "type": "quantitative",
+   "scale": {
+    "type": "log",
+    "domain": [
+     0.003,
+     60
+    ]
+   },
+   "title": "Observed ÷ expected pages (1 = as expected)"
+  },
+  "x2": {
+   "field": "baseline"
+  },
+  "color": {
+   "field": "direction",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "Above expectation",
+     "Below expectation"
+    ],
+    "range": [
+     "#eb6834",
+     "#2a78d6"
+    ]
+   }
+  },
+  "tooltip": [
+   {
+    "field": "language"
+   },
+   {
+    "field": "times_expected",
+    "title": "Observed ÷ expected"
+   },
+   {
+    "field": "pages",
+    "title": "Pages",
+    "format": ","
+   },
+   {
+    "field": "expected_pages",
+    "title": "Expected pages",
+    "format": ","
+   },
+   {
+    "field": "speakers_millions",
+    "title": "Speakers (m)"
+   }
+  ]
+ },
+ "data": {
+  "url": "charts/3-winners-losers.csv"
+ }
+}
