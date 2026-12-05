@@ -208,8 +208,8 @@ Among languages the detector recognises, with a million or more speakers, pages 
 | Language | Speakers (millions) | Common Crawl pages per speaker | FineWeb-2 words per speaker | Wikipedia articles |
 |---|---:|---:|---:|---:|
 | Czech (for comparison) | 13.2 | 1.98 | 2,681 | 603,840 |
-| Welsh | 0.9 | 0.28 | 568 | 284,939 |
-| Basque | 1.0 | 0.84 | 688 | 506,692 |
+| Welsh (under 1M speakers, for comparison) | 0.9 | 0.28 | 568 | 284,939 |
+| Basque (regional official, for comparison) | 1.0 | 0.84 | 688 | 506,692 |
 | Hausa | 42.8 | 0.0020 | 6.4 | 122,352 |
 | Yoruba | 31.8 | 0.0012 | 1.9 | 41,392 |
 | Swahili | 194.1 | 0.0013 | 3.0 | 139,892 |
@@ -265,7 +265,7 @@ The plan was not committed before the data were pulled (rigour check 1 not used)
 The research used Claude Code (Claude Sonnet 5.5) with Python and Vega-Lite for the charts. The data came from public statistics pages and APIs, with no other model.
 
 <!-- Agent usage start -->
-The research agent's Claude Code session, covering the first build (first call 21:09 UK time on 5 December; preview at about 21:35) and the revision after the independent review (the same evening). The repository's usage script did not read the Claude Code transcript folder on this machine, so the same per-message count was run inline on the session's own transcript (deduplicated by message identifier). The coordinating thread that commissioned the work and its other turns are and the reviewing model are outside this estimate. No subagents or delegated threads were used.
+The research agent's Claude Code session, covering the first build (first call 21:09 UK time on 5 December; preview at about 21:35) and the revision after the independent review (the same evening). The repository's usage script did not read the Claude Code transcript folder on this machine, so the same per-message count was run inline on the session's own transcript (deduplicated by message identifier). The coordinating thread that commissioned the work and its other turns and the reviewing model are outside this estimate. No subagents or delegated threads were used.
 
 | Agent | Harness | Model | Calls | Input (uncached) | Cached read | Cache write | Reasoning | Output | Total |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
