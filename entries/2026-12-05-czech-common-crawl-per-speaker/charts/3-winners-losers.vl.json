@@ -46,12 +46,12 @@
     "Latvian",
     "Ukrainian",
     "Macedonian",
-    "Slovene",
+    "Bosnian",
+    "Serbian",
     "Somali",
-    "Czech",
+    "Slovene",
     "Kinyarwanda",
-    "Slovak",
-    "Lithuanian",
+    "Czech",
     "Xhosa",
     "Quechua",
     "Aymara",
@@ -73,7 +73,7 @@
    "scale": {
     "type": "log",
     "domain": [
-     0.003,
+     0.0004,
      60
     ]
    },

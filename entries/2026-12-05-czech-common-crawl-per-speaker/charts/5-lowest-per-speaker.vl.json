@@ -43,22 +43,22 @@
    "type": "nominal",
    "sort": [
     "Kashmiri",
-    "Kirundi",
     "Wolof",
+    "Kirundi",
     "Oromo",
     "Tsonga",
     "Zhuang",
-    "Akan",
     "Northern Sotho",
+    "Akan",
     "Swazi",
-    "Javanese",
     "Venda",
+    "Javanese",
     "Afar",
     "Aymara",
     "Sindhi",
-    "Igbo",
-    "Chewa",
     "Punjabi",
+    "Chewa",
+    "Igbo",
     "Tswana",
     "Sundanese",
     "Yoruba"
@@ -72,7 +72,7 @@
     "type": "log",
     "domain": [
      1e-05,
-     0.1
+     0.01
     ]
    },
    "title": "Pages per speaker (log)"
