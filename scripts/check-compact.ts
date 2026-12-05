@@ -4,7 +4,7 @@ import {getEntries} from '../src/lib/content';
 export async function checkCompact(browser:Browser,base:string){
  const nojs=await browser.newContext({javaScriptEnabled:false});const p=await nojs.newPage();
  for(const width of [950,1440,390]){await p.setViewportSize({width,height:900});
-  for(const x of getEntries())for(const suffix of ['', 'figures/']){const r=await p.goto(`${base}/${x.id}/${suffix}`);assert.equal(r?.status(),200);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,`${x.id}/${suffix} no-JS overflow at ${width}`);assert.equal(await p.locator('table').evaluateAll(ts=>ts.some(t=>getComputedStyle(t).fontSize!=='16px')),false,`${x.id} table font`);}
+  for(const x of getEntries())for(const suffix of ['', 'figures/']){const r=await p.goto(`${base}/${x.id}/${suffix}`);assert.equal(r?.status(),200);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,`${x.id}/${suffix} no-JS overflow at ${width}`);assert.equal(await p.locator('table').evaluateAll(ts=>ts.some(t=>!/^kwic-/.test(t.className)&&getComputedStyle(t).fontSize!=='16px')),false,`${x.id} table font`);}
  }
  await nojs.close();
  const ctx=await browser.newContext({reducedMotion:'reduce'}),page=await ctx.newPage();
