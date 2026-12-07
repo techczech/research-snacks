@@ -48,7 +48,11 @@ export async function inspectEntryCharts(browser: Browser, base: string, paths: 
               .flatMap(g => Array.from(g.querySelectorAll('path')).map(p => p.getBoundingClientRect().width)) : [];
             const texts = svg ? Array.from(svg.querySelectorAll('text')) : [];
             const plot = Number(figure.querySelector<HTMLElement>('.vl')?.dataset.plotWidth || 0);
+            const host = figure.querySelector<HTMLElement>('.vl');
+            const hostStyle = host ? getComputedStyle(host) : null;
+            const overflow = host && hostStyle && box ? Math.round(box.width - (host.clientWidth - parseFloat(hostStyle.paddingLeft) - parseFloat(hostStyle.paddingRight))) : 0;
             return {
+              overflow,
               spec: figure.querySelector<HTMLElement>('[data-spec]')?.dataset.spec,
               short: (figure as HTMLElement).dataset.short || '',
               bars: bars.length,
@@ -71,7 +75,8 @@ export async function inspectEntryCharts(browser: Browser, base: string, paths: 
             if (!chart.live || !chart.svg || !chart.exports) errors.push(`${chart.spec}: missing rendered SVG or export controls`);
             if (!chart.copyButton) errors.push(`${chart.spec}: missing Copy image button`);
             if (!/^rs-[a-z2-7]{4}$/.test(chart.short) || !chart.attribution.includes(`semanticmachines.fyi/${chart.short}`) || !chart.attribution.includes('ResearchSnacks·DominikLukeš')) errors.push(`${chart.spec}: attribution footer should read Research Snacks · Dominik Lukeš · semanticmachines.fyi/<short link>`);
-            if (chart.plot && chart.plot < 200) errors.push(`${chart.spec}: plot only ${chart.plot}px wide at ${width}px`);
+            if (width >= 1200 && chart.overflow > 1) errors.push(`${chart.spec}: chart is ${chart.overflow}px wider than its column at ${width}px`);
+            if (chart.plot && chart.plot < 100) errors.push(`${chart.spec}: plot only ${chart.plot}px wide at ${width}px`);
             if (chart.bars && chart.zeroBars / chart.bars > 0.5) errors.push(`${chart.spec}: ${chart.zeroBars} of ${chart.bars} bars are zero width at ${width}px`);
             if (chart.clippedText.length) errors.push(`${chart.spec}: text outside the chart at ${width}px: ${chart.clippedText.join(' | ')}`);
             if (chart.truncated.length) errors.push(`${chart.spec}: truncated labels at ${width}px: ${chart.truncated.join(' | ')}`);

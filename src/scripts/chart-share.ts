@@ -31,18 +31,19 @@ const textWidth = (() => {
 /** The footer lines that fit `room`: one line if possible, else the address on its own line, else three lines. */
 export function footerLines(code: string | undefined, id: string, room: number): string[] {
   const address = code ? `${SHORT_HOST}/${code}` : `${FULL_HOST}/${id}/`;
-  const options = [[`${SITE_NAME} · ${AUTHOR} · ${address}`], [`${SITE_NAME} · ${AUTHOR}`, address], [SITE_NAME, AUTHOR, address]];
+  const options = [[`${SITE_NAME} · ${AUTHOR} · ${address}`], [`${SITE_NAME} · ${AUTHOR} ·`, address], [`${SITE_NAME} ·`, `${AUTHOR} ·`, address]];
   return options.find(o => Math.max(...o.map(l => textWidth(l))) <= room) ?? options[2];
 }
 
 /** vega-embed `patch`: add the footer as a text mark whose text and position are signals set by placeAttribution. */
-export function attributionPatch(spec: any, room: number) {
+export function attributionPatch(spec: any, room: number, tight = false) {
   wrapTitle(spec, room);
   // Never cut a label with an ellipsis: a chart whose labels need more room than the screen has scrolls sideways instead.
   for (const node of [...(spec.axes || []), ...(spec.legends || [])]) { node.labelLimit = 0; node.titleLimit = 0; }
   // Legend entries side by side would run off a phone screen: stack them.
   if (room < 520) for (const legend of spec.legends || []) { legend.direction = 'vertical'; delete legend.columns; }
-  spec.padding = { left: 12, top: 10, right: 12, bottom: 12 }; // so a copied or saved image has a margin around the footer
+  // A margin all round, so a copied or saved image does not crop the footer; `tight` trims the right one when a legend leaves no room.
+  spec.padding = { left: 12, top: 10, right: tight ? 2 : 12, bottom: 12 };
   spec.signals = [...(spec.signals || []), { name: 'rsText', value: '' }, { name: 'rsX', value: 0 }, { name: 'rsY', value: 0 }];
   spec.marks = [...(spec.marks || []), {
     type: 'text', name: 'research-snacks-attribution', aria: false, interactive: false,
@@ -138,31 +139,68 @@ export function addCopyButton(figure: HTMLElement, getBlob: () => Promise<Blob>,
 /** Copy button for a figure that has only its stamped PNG to copy (infographic panels; charts whose libraries did not load). */
 export const addPngCopyButton = (figure: HTMLElement) => addCopyButton(figure, () => stampedPng(figure), figure.dataset.name || 'chart');
 
+/** The unit charts of a spec (a facet's cell, each hconcat child, the spec itself), in the order their widths are scaled. */
+const units = (s: any): any[] => s.hconcat ? s.hconcat.flatMap(units) : s.vconcat ? s.vconcat.flatMap(units) : s.concat ? s.concat.flatMap(units) : s.spec ? units(s.spec) : [s];
+/** The least a plot may be narrowed to: MIN_PLOT, or 70% of its designed width when it was designed narrower than that. */
+const floorFor = (natural: number) => natural < MIN_PLOT ? Math.round(natural * 0.7) : MIN_PLOT;
+const px = (v: string) => parseFloat(v) || 0;
+
 /**
- * Draw one live chart. `vegaEmbed` is the global from the CDN. On a narrow screen a chart whose labels leave the plot
- * narrower than MIN_PLOT is drawn with a fixed plot width instead, so it scrolls sideways inside its figure rather than
- * collapsing; it is redrawn when the window width changes.
+ * Draw one live chart. `vegaEmbed` is the global from the CDN. The chart is fitted to the width of its figure by narrowing
+ * its plot (labels, legends and titles keep their full wording). Only when the plot would fall below MIN_PLOT, as on a
+ * phone, is it drawn at that width and left to scroll sideways inside its figure. It is redrawn when the window width changes.
  */
 export async function mountChart(el: HTMLElement, spec0: any, figure: HTMLElement, id: string, vegaEmbed: any) {
   const code = figure.dataset.short, name = el.dataset.name!;
-  let current: any, drawn = 0, busy = false, timer = 0;
+  let current: any, drawn = 0, busy = false, timer = 0, tight = false;
+  const measure = () => {
+    const cs = getComputedStyle(el);
+    // The svg of a fit-to-container chart is never wider than the figure, so also ask Vega how much it wants to draw.
+    const bounds = current.view.scenegraph().root.items[0].bounds;
+    const content = Math.max(el.querySelector('svg.marks')!.getBoundingClientRect().width, bounds.x2 - bounds.x1 + current.view.padding().left + current.view.padding().right);
+    return { content, avail: el.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight) };
+  };
   const draw = async () => {
-    drawn = el.clientWidth;
-    const embedOne = async (fixed?: number) => {
+    drawn = el.clientWidth; tight = false;
+    const single = spec0.width === 'container' && units(spec0)[0] === spec0; // Vega-Lite ignores width: container on a facet or concatenation itself
+    // `natural` is each unit's designed plot width: from the spec; 0 for a container-width unit, set after it is first drawn.
+    let natural: number[] = units(spec0).map(u => typeof u.width === 'number' ? u.width : u.width === 'container' ? 0 : -1);
+    const embedAt = async (factor: number) => {
       const spec = structuredClone(spec0);
-      if (fixed) { spec.width = fixed; delete spec.autosize; }
+      units(spec).forEach((u, i) => { if (natural[i] > 0) u.width = Math.max(floorFor(natural[i]), Math.round(natural[i] * factor)); });
+      if (units(spec0).some((u, i) => u.width === 'container' && natural[i] > 0)) delete spec.autosize; // numeric widths replace fit-to-container
       current?.finalize(); el.replaceChildren();
-      current = await vegaEmbed(el, spec, { renderer: 'svg', scaleFactor: 2, patch: (vega: any) => attributionPatch(vega, drawn - MENU), actions: { export: true, source: false, compiled: false, editor: true }, downloadFileName: name });
+      current = await vegaEmbed(el, spec, { renderer: 'svg', scaleFactor: 2, patch: (vega: any) => attributionPatch(vega, drawn - MENU, tight), actions: { export: true, source: false, compiled: false, editor: true }, downloadFileName: name });
     };
-    await embedOne();
+    await embedAt(1);
+    let { content, avail } = measure();
     let plot = NaN; try { plot = current.view.signal('width'); } catch { /* facets and concatenations have no single plot width */ }
-    if (spec0.width === 'container') {
-      // Fixed width when the labels leave too little plot, or when something (a long legend entry) is wider than the screen.
-      const bounds = current.view.scenegraph().root.items[0].bounds, content = bounds.x2 - bounds.x1;
-      if (plot < MIN_PLOT || content > drawn - MENU + 1) { plot = Math.max(MIN_PLOT, plot || 0); await embedOne(plot); }
+    if (natural.includes(0)) {
+      natural = natural.map(n => n === 0 ? Math.max(single ? plot || 0 : avail, MIN_PLOT) : n);
+      if (single && plot < MIN_PLOT) { await embedAt(1); ({ content, avail } = measure()); }
     }
-    el.dataset.plotWidth = plot > 0 ? String(Math.round(plot)) : '';
+    let factor = 1, previous: { factor: number; content: number } | null = null;
+    const widths = () => natural.map(n => n > 0 ? Math.max(floorFor(n), Math.round(n * factor)) : 0);
+    for (let pass = 0; pass < 6 && content > avail + 1; pass++) {
+      const before = widths(), here = { factor, content };
+      // First a proportional step, then a secant step on the two measurements so labels and legends (which do not shrink) are allowed for.
+      const slope = previous && previous.factor !== here.factor ? (previous.content - here.content) / (previous.factor - here.factor) : 0;
+      factor = slope > 0 ? Math.max(0.2, here.factor - (here.content - avail + 8) / slope) : here.factor * (avail - 8) / content;
+      previous = here;
+      if (widths().every((w, i) => w === before[i])) break; // every plot is already at its narrowest
+      await embedAt(factor); ({ content, avail } = measure());
+    }
+    const shown = widths()[0];
+    el.dataset.plotWidth = shown > 0 ? String(shown) : '';
     await placeAttribution(current.view, code, id, el);
+    // Placing the footer can widen the drawing a little, and a legend wider than the column cannot be narrowed by the plot:
+    // nudge the plot once more, then trim the right margin.
+    ({ content, avail } = measure());
+    if (content > avail + 1) {
+      const before = widths(); factor *= (avail - 8) / content;
+      if (!widths().every((w, i) => w === before[i])) { await embedAt(factor); el.dataset.plotWidth = String(widths()[0] || ''); await placeAttribution(current.view, code, id, el); ({ content, avail } = measure()); }
+    }
+    if (content > avail + 1 && content - avail <= 12) { tight = true; await embedAt(factor); await placeAttribution(current.view, code, id, el); }
   };
   await draw();
   addCopyButton(figure, async () => { try { return await pngBlob(current.view); } catch { return stampedPng(figure); } }, name);
