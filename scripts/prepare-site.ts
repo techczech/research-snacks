@@ -14,12 +14,16 @@ const dest = join(ROOT,'.generated/public');
 rmSync(dest,{recursive:true,force:true}); mkdirSync(dest,{recursive:true});
 for (const asset of ['style.css','copy.js','_headers','_redirects']) cpSync(join(ROOT,'scripts/assets',asset),join(dest,asset));
 cpSync(join(ROOT,'scripts/assets/tools'),join(dest,'tools'),{recursive:true});
-// A bundled tool that names its entry (data-entry) gets that entry's short link, for the footer of its Copy image PNGs.
-for(const x of entries)for(const tool of existsSync(join(dest,'tools'))?readdirSync(join(dest,'tools')):[]){
-  const page=join(dest,'tools',tool,'index.html');
-  if(!existsSync(page)||!x.shortlink)continue;
-  const html=readFileSync(page,'utf8'),marker=`data-entry="${x.id}"`;
-  if(html.includes(marker))writeFileSync(page,html.replace(marker,`${marker} data-short="${x.shortlink}"`));
+// A bundled tool that ships a copy-image.js gets its script tag here, not in the generated HTML (which is rebuilt from the data
+// repository and would drop it). The tool belongs to the entry whose body embeds it; data-short is that entry's short link.
+for(const x of entries)for(const [,slug] of String(x._body).matchAll(/\]\(\/tools\/([a-z0-9-]+)\//g)){
+  const page=join(dest,'tools',slug,'index.html');
+  if(!existsSync(page)||!existsSync(join(dest,'tools',slug,'copy-image.js')))continue;
+  if(!x.shortlink)throw new Error(`${x.id}: the ${slug} tool needs the entry's shortlink for its Copy image footer`);
+  const html=readFileSync(page,'utf8');
+  if(html.includes('copy-image.js'))continue;
+  if(!html.includes('</body>'))throw new Error(`${slug}: no </body> to add the Copy image script before`);
+  writeFileSync(page,html.replace('</body>',`<script src="copy-image.js" data-short="${x.shortlink}" defer></script></body>`));
 }
 for(const name of ['house','compact'])cpSync(join(ROOT,'src/styles',name+'.css'),join(dest,name+'.css'));
 mkdirSync(join(dest,'data-sources'),{recursive:true});

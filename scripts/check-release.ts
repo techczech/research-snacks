@@ -151,7 +151,19 @@ try {
     assert.equal(png.type,'image/png');assert(png.width>800&&png.height>300&&png.bytes>15000,`medicine chart ${index} PNG looks empty: ${JSON.stringify(png)}`);
   }
   assert.equal(await mp.evaluate(()=>getComputedStyle(document.querySelector('.axis')!).position),'sticky','copying must put the timeline layout back');
-  await med.close();passed('Medicine tool: Copy image on the six-route timeline and the EU duration bars produces a PNG and restores the layout');
+  // The same through the sandboxed iframe the entry page ships (clipboard-write is delegated to it), with the injected script tag checked.
+  const entry=getEntries().find(x=>x.id==='2026-11-22-medicine-training-routes')!;
+  const toolHtml=await (await mp.request.get(current+'/tools/medicine-training-routes/')).text();
+  assert(toolHtml.includes(`<script src="copy-image.js" data-short="${entry.shortlink}" defer></script></body>`),'built medicine tool lacks the injected copy-image script tag');
+  await mp.goto(current+'/2026-11-22-medicine-training-routes/');
+  const toolFrame=mp.locator('iframe.tool-embed');await toolFrame.scrollIntoViewIfNeeded();
+  assert.equal(await toolFrame.getAttribute('allow'),'clipboard-write');
+  const inner=toolFrame.contentFrame();const innerButton=inner.locator('.copy-image:visible').first();await innerButton.waitFor();await innerButton.click();
+  await inner.locator('.copy-status:not(:empty)').first().waitFor({timeout:15000});
+  assert.equal(await innerButton.textContent(),'Copied','Copy image inside the sandboxed iframe fell back instead of copying');
+  const framed=await mp.evaluate(async()=>{const blob=await (await navigator.clipboard.read())[0].getType('image/png');const img=await createImageBitmap(blob);return {type:blob.type,width:img.width,height:img.height,bytes:blob.size};});
+  assert.equal(framed.type,'image/png');assert(framed.width>400&&framed.height>600&&framed.bytes>15000,`framed timeline PNG looks empty: ${JSON.stringify(framed)}`);
+  await med.close();passed('Medicine tool: Copy image on the six-route timeline and the EU duration bars produces a PNG and restores the layout, standalone and inside the sandboxed iframe on the entry page');
   const offline=await browser.newContext();await offline.route('https://cdn.jsdelivr.net/**',r=>r.abort());const f=await offline.newPage();await f.goto(current+'/2026-11-16-one-in-270-jobs/');const fallback=f.locator('figure.ichart .fallback').first();await fallback.scrollIntoViewIfNeeded();await fallback.waitFor({state:'visible'});await f.waitForFunction(()=>{const img=document.querySelector<HTMLImageElement>('figure.ichart .fallback');return img?.complete && img.naturalWidth>0;});assert(await fallback.isVisible());assert.equal(await f.locator('figure.ichart.live').count(),0);await f.waitForFunction(()=>document.querySelectorAll('figure.ichart .chart-copy, figure.infographic .chart-copy').length===document.querySelectorAll('figure[data-png]').length&&document.querySelectorAll('figure[data-png]').length>0);await offline.close();passed('Chart CDN failure retains PNG fallback and every chart or infographic keeps its Copy image button (copying the stamped PNG)');
   records.passed=true;
 } catch(error) {records.passed=false;records.error=String(error);throw error;}

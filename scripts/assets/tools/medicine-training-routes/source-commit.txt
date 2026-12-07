@@ -2,4 +2,4 @@ https://github.com/techczech/research-snacks-data
 3d40066a5158733390ba56dfac78b401f9836d04
 snacks/2026-11-22-medicine-training-routes/code/timeline/build.ts
 Generated tool SHA-256: bf51415ed3297a7a237ec44994710d1d54e3e7589a7ecbb38a52660580a9babe
-Added here after generation (not in build.ts): a `<script src="copy-image.js" data-entry=...>` tag before </body>, and copy-image.js (Copy image buttons for the timeline and the EU duration bars). prepare-site.ts adds data-short from the entry's shortlink.
+index.html here is exactly the generated tool. copy-image.js (Copy image buttons for the timeline and the EU duration bars) is a separate file; prepare-site.ts injects `<script src="copy-image.js" data-short="<entry shortlink>" defer>` before </body> at build time, so regenerating the tool does not drop the buttons.

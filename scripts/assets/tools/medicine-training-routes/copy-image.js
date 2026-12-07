@@ -1,10 +1,10 @@
 // Copy image for the two HTML charts in this tool (the six-route timeline and the EU duration bars).
 // They are built from <div>s, not SVG, so they are painted onto a canvas from the elements' own boxes, colours and text
 // (no foreignObject: Safari cannot export that). The PNG ends with the standard Research Snacks footer, the same text
-// src/scripts/chart-share.ts puts on the live charts. The entry's short link arrives as data-short on this script's tag
-// (prepare-site.ts adds it from the entry's `shortlink` field).
+// src/scripts/chart-share.ts puts on the live charts. prepare-site.ts adds this script's tag to the tool at build time, with
+// data-short set from the entry's `shortlink` field.
 (() => {
-  const tag = document.querySelector('script[data-entry]');
+  const tag = document.querySelector('script[src="copy-image.js"]');
   const SHORT = (tag && tag.dataset.short) || '';
   const SITE = 'Research Snacks', AUTHOR = 'Dominik Lukeš', HOST = 'semanticmachines.fyi';
   const SCALE = 2, PAD = 14, FOOT_FONT = '11px system-ui, sans-serif';
