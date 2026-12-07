@@ -92,7 +92,7 @@ export function readingSurfaces(html:string,entryId:string):Reading {
   return {html:document.body.innerHTML,visuals};
 }
 export function absoluteAssets(html:string,id:string):string {
-  return html.replace(/href="#([^"]+)"/g,`href="/${id}/#$1"`).replace(/\b(href|src|data-spec)="(?![a-z]+:|\/|#)([^"]+)"/gi,(_,attr,url)=>`${attr}="/${id}/${url}"`);
+  return html.replace(/href="#([^"]+)"/g,`href="/${id}/#$1"`).replace(/\b(href|src|data-spec|data-png)="(?![a-z]+:|\/|#)([^"]+)"/gi,(_,attr,url)=>`${attr}="/${id}/${url}"`);
 }
 export function figuresHTML(reading:Reading,id:string):string {
   return reading.visuals.filter(v=>!v.appendix).map(v=>{

@@ -4,7 +4,7 @@ import { initKeyboard, bindSingleKeysSwitch } from './kit/keys';
 import { cycleTheme } from './kit/theme';
 import { initCopy } from './kit/copy';
 import { toast } from './kit/toast';
-import { attributionPatch, placeAttribution, keepAttributionPlaced, addCopyButton, entryIdFromSpec } from './chart-share';
+import { addPngCopyButton, mountChart, entryIdFromSpec } from './chart-share';
 import { scrollToSafe } from './kit/motion';
 import { h, terms, matchesAll, highlight, listboxNav, loadJSON } from './kit/search';
 import { keyMap } from '../lib/keys';
@@ -117,19 +117,20 @@ document.querySelectorAll('.toc-m a').forEach(a=>a.addEventListener('click',()=>
 const header=document.querySelector('header.site')!;
 if('ResizeObserver' in window)new ResizeObserver(()=>document.documentElement.style.setProperty('--header-height',`${header.getBoundingClientRect().height}px`)).observe(header);
 
-// CDN failures leave the server-rendered PNG visible. Keep the published library versions.
+// Every chart figure gets a Copy image button. CDN failures leave the server-rendered PNG visible and its button copies that PNG.
 async function charts() {
-  const elements=Array.from(document.querySelectorAll<HTMLElement>('.vl[data-spec]'));if(!elements.length)return;
+  const figures=Array.from(document.querySelectorAll<HTMLElement>('figure[data-png]'));
+  const liveFigures=figures.filter(f=>f.querySelector('.vl[data-spec]'));
+  figures.filter(f=>!liveFigures.includes(f)).forEach(addPngCopyButton);
+  if(!liveFigures.length)return;
   function load(src:string){return new Promise<void>((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=()=>resolve();s.onerror=reject;document.head.append(s);});}
   try {
     await load('https://cdn.jsdelivr.net/npm/vega@5.30.0');await load('https://cdn.jsdelivr.net/npm/vega-lite@5.21.0');await load('https://cdn.jsdelivr.net/npm/vega-embed@6.26.0');
-    await Promise.all(elements.map(async el=>{try{const r=await fetch(el.dataset.spec!);if(!r.ok)throw new Error('Chart not available');const spec=await r.json();
+    await Promise.all(liveFigures.map(async figure=>{const el=figure.querySelector<HTMLElement>('.vl[data-spec]')!;try{const r=await fetch(el.dataset.spec!);if(!r.ok)throw new Error('Chart not available');const spec=await r.json();
       const entryRoot=new URL(el.dataset.spec!,location.href);entryRoot.pathname=entryRoot.pathname.split('/charts/')[0]+'/';
       const assets=(node:any)=>{if(!node||typeof node!=='object')return;for(const [key,value] of Object.entries(node)){if(key==='url'&&typeof value==='string'&&!/^(https?:|\/|data:)/.test(value))node[key]=new URL(value,entryRoot).href;else if(value&&typeof value==='object')assets(value);}};assets(spec);
-      const embedded=await (window as any).vegaEmbed(el,spec,{renderer:'svg',scaleFactor:2,patch:(vega:any)=>attributionPatch(vega,el.clientWidth-40),actions:{export:true,source:false,compiled:false,editor:true},downloadFileName:el.dataset.name});
-      const figure=el.closest('figure')!,id=entryIdFromSpec(entryRoot);
-      await placeAttribution(embedded.view,id,el);keepAttributionPlaced(embedded.view,id,el);addCopyButton(figure,embedded.view,el.dataset.name!);figure.classList.add('live');}catch{/* PNG fallback remains. */}}));
-  }catch{/* All PNG fallbacks remain. */}
+      await mountChart(el,spec,figure,entryIdFromSpec(entryRoot),(window as any).vegaEmbed);}catch{addPngCopyButton(figure);/* PNG fallback remains. */}}));
+  }catch{liveFigures.forEach(addPngCopyButton);/* All PNG fallbacks remain. */}
 }
 void charts();
 

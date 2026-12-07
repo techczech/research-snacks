@@ -2,6 +2,7 @@
 id: 2026-11-19-canals-nuclear-investment-booms
 title: "Canals and nuclear: smaller booms, long earnings and expensive failures"
 date: 2026-11-19
+shortlink: rs-35hv
 claim: "British canals and civil nuclear power may fill gaps in the historical AI investment comparison; nuclear revenues would be very small."
 claim_source: https://researchsnacks.semanticmachines.fyi/2026-11-19-ai-capex-historical-booms/#limits-of-this-check
 verdict: "Canal period-average spending was about 0.2% of GDP; the retrieved US nuclear series reached about 0.5%, with incomplete national coverage. Nuclear revenue was substantial at operating assets: the very-small-revenue guess is wrong as a general description. Revenue still has to cover construction, operation, financing and replacement."

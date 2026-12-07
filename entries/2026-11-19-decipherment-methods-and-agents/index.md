@@ -2,6 +2,7 @@
 id: "2026-11-19-decipherment-methods-and-agents"
 title: "Which scripts were deciphered, and where could AI agents help?"
 date: "2026-11-19"
+shortlink: rs-a74q
 author: "Dominik Lukeš"
 claim: "Decipherment required combinations of evidence and iterative tests. Which parts could an AI agent automate?"
 claim_source: "https://www.arsinq.com/"

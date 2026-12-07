@@ -3,6 +3,7 @@
   "id": "2026-11-22-medicine-training-routes",
   "title": "How long before a doctor can practise?",
   "date": "2026-11-22",
+  "shortlink": "rs-ukgm",
   "kind": "tool",
   "claim": "How much time do different countries require before someone can work in medicine?",
   "claim_source": "https://researchsnacks.semanticmachines.fyi/2026-11-22-medicine-training-routes/#what-dominik-asked",

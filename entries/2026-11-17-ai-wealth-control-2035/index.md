@@ -2,6 +2,7 @@
 id: 2026-11-17-ai-wealth-control-2035
 title: Could AI control more wealth by 2035 than humans do today?
 date: 2026-11-17
+shortlink: rs-xcfa
 author: Dominik Lukeš
 claim: "davidad predicts that by 2050 AI will control more wealth than humans currently control; Dominik suggests 2035."
 claim_source: https://x.com/davidad

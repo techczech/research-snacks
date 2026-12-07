@@ -2,6 +2,7 @@
 id: 2026-11-17-pace-of-change-1900-2026
 title: Did work change more from 1900 to 1969 than from 1957 to 2026?
 date: 2026-11-17
+shortlink: rs-shj3
 author: Dominik Lukeš
 claim: "2026 is similar to 1957 in a way that 1969 was not from 1900."
 claim_source: https://x.com/emollick/status/2122176524610884061

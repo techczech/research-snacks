@@ -2,6 +2,7 @@
 id: "2026-11-21-roman-numerals-across-periods"
 title: "How do you read Roman numerals across periods?"
 date: "2026-11-21"
+shortlink: rs-m7j5
 kind: tool
 claim: "A calculator for translating Roman numerals across historical periods."
 claim_source: "https://researchsnacks.semanticmachines.fyi/2026-11-21-roman-numerals-across-periods/#what-dominik-asked-for"

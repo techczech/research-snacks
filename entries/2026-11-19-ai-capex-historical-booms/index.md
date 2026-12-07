@@ -2,6 +2,7 @@
 id: 2026-11-19-ai-capex-historical-booms
 title: AI spending, railway booms and the revenue test
 date: 2026-11-19
+shortlink: rs-5rer
 author: Dominik Lukeš
 claim: "There is no twentieth-century US precedent for the infrastructure investment share; AI investment is likely to pay off if revenue keeps growing at the current pace or a little slower."
 claim_source: https://www.understandingai.org/p/19-charts-that-explain-the-state

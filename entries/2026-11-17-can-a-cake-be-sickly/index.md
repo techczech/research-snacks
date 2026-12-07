@@ -2,6 +2,7 @@
 id: 2026-11-17-can-a-cake-be-sickly
 title: Can a cake be sickly?
 date: 2026-11-17
+shortlink: rs-5qjr
 author: Dominik Lukeš
 category: linguistics
 tags: [linguistics, corpus-linguistics, English-usage, sickly]

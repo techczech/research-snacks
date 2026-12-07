@@ -12,6 +12,11 @@ import researchAssets from './research-assets.json';
 export const BASE = 'https://researchsnacks.semanticmachines.fyi';
 export const NAME = 'Research Snacks';
 export const AUTHOR = 'Dominik Lukeš';
+// Short links: https://semanticmachines.fyi/<code> redirects to the entry. The code is the entry's `shortlink` field, assigned once
+// and never changed; it is registered in the root site's shortlinks/shortlinks.json (see AGENTS.md).
+export const SHORT_HOST = 'semanticmachines.fyi';
+export const SHORTLINK_RE = /^rs-[abcdefghjkmnpqrstuvwxyz234567]{4}$/;
+const shortByFolder = new Map<string,string>();
 export const TAGLINE = 'Small research experiments with AI agents: how fast can a claim be checked?';
 export const ROOT = process.cwd();
 export const e = (v: unknown) => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
@@ -72,8 +77,10 @@ export function parseEntry(folder: string): Entry {
   if (Array.isArray(fm.tools) && fm.tools.some((tool: unknown) => /\b(?:Astro|bun|Cloudflare|Chromium|wrangler|Playwright|static[- ]site builder)\b/i.test(String(tool)))) errors.push(`${id}: tools must list research tools, not page build, rendering or publishing tools`);
   if (fm.references != null && (!Array.isArray(fm.references) || fm.references.some((r: any) => !r || Array.isArray(r) || typeof r !== 'object' || !r.title))) errors.push(`${id}: references must be a list of mappings, each with a title`);
   if (!/^https?:\/\//.test(String(fm.claim_source))) errors.push(`${id}: claim_source must be an HTTP URL`);
+  if (fm.shortlink != null && !SHORTLINK_RE.test(String(fm.shortlink))) errors.push(`${id}: shortlink must look like rs-xxxx (4 characters from abcdefghjkmnpqrstuvwxyz234567)`);
   for (const file of files(folder)) if (TEXT_EXT.has(extname(file).toLowerCase())) errors.push(...privacyErrors(readFileSync(file,'utf8'),`${id}/${relative(folder,file)}`));
   if (errors.length) throw new Error(`BUILD FAILED:\n  ${errors.join('\n  ')}`);
+  if (fm.shortlink) shortByFolder.set(folder,String(fm.shortlink));
   const rewriteValue=(value:any):any=>typeof value==='string'?rewriteResearchLinks(value,id):Array.isArray(value)?value.map(rewriteValue):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,rewriteValue(v)])):value;
   return {...rewriteValue(fm), date: String(fm.date), _body:rewriteResearchLinks(m[2].trim(),id), _folder:folder};
 }
@@ -133,11 +140,12 @@ export function referenceText(ref: Record<string,any>): string {
 // Preserve their scripts (the KWIC sorter/export) exactly as the Python build did. Markdown raw HTML is escaped.
 function interactiveFigure(folder: string, path: string, name: string, alt: string): string | null {
   const card = join(folder,'charts',name+'.html');
-  if (existsSync(card)) return `<figure class="infographic" aria-label="${alt}">${readFileSync(card,'utf8')}<figcaption><a href="${path}.png">Image (PNG)</a></figcaption></figure>`;
+  const short = shortByFolder.get(folder), shared = `${short ? ` data-short="${short}"` : ''} data-png="${path}.png" data-name="${name}"`;
+  if (existsSync(card)) return `<figure class="infographic"${shared} aria-label="${alt}">${readFileSync(card,'utf8')}<figcaption>“Copy image” copies this panel as a PNG with the site name, author and short address on it. <a href="${path}.png">Image (PNG)</a></figcaption></figure>`;
   if (!existsSync(join(folder,'charts',name+'.vl.json'))) return null;
   const links = existsSync(join(folder,'charts',name+'.csv')) ? [`<a href="charts/${name}.csv" download>Data (CSV)</a>`] : [];
   links.push(`<a href="${path}.png">Image (PNG)</a>`,`<a href="charts/${name}.vl.json">Chart spec (Vega-Lite)</a>`);
-  return `<figure class="ichart"><div class="vl" data-spec="charts/${name}.vl.json" data-name="${name}" role="img" aria-label="${alt}"></div><img class="fallback" src="${path}.png" alt="${alt}" loading="lazy"><figcaption>Interactive: hover for numbers; click the legend to pick a group. “Copy image” copies the chart as a PNG, with this page’s address on it, ready to paste into a post; the ⋯ menu saves SVG or PNG. ${links.join(' · ')}</figcaption></figure>`;
+  return `<figure class="ichart"${shared}><div class="vl" data-spec="charts/${name}.vl.json" data-name="${name}" role="img" aria-label="${alt}"></div><img class="fallback" src="${path}.png" alt="${alt}" loading="lazy"><figcaption>Interactive: hover for numbers; click the legend to pick a group. “Copy image” copies the chart as a PNG with the site name, author and short address on it, ready to paste into a post; the ⋯ menu saves SVG or PNG. ${links.join(' · ')}</figcaption></figure>`;
 }
 export function renderMarkdown(text: string,folder?: string): string {
   text = text.replaceAll('&','&amp;').replaceAll('<','&lt;');

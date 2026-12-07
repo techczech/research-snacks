@@ -3,6 +3,7 @@
   "id": "2026-11-19-hawks-and-doves",
   "title": "Do political hawks kill political doves?",
   "date": "2026-11-19",
+  "shortlink": "rs-exzr",
   "author": "Dominik Lukeš",
   "category": "linguistics",
   "tags": [

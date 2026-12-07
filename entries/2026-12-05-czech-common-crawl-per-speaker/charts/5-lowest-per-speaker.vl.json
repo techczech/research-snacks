@@ -77,6 +77,9 @@
    },
    "title": "Pages per speaker (log)"
   },
+  "x2": {
+   "datum": 1e-05
+  },
   "tooltip": [
    {
     "field": "language"

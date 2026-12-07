@@ -7,6 +7,7 @@ import { getEntries, ROOT } from '../src/lib/content';
 import { inspectEntryCharts } from './check-charts';
 import {checkCompact} from './check-compact';
 import {checkHome} from './check-home';
+import {shortlinkProblems,registryChecked} from './check-shortlinks';
 const dir=join(ROOT,'.check/release');mkdirSync(dir,{recursive:true});
 const servers:any[]=[];
 function serve(root:string){const s=Bun.serve({hostname:'127.0.0.1',port:0,async fetch(req){let p=decodeURIComponent(new URL(req.url).pathname);if(p.endsWith('/'))p+='index.html';const f=Bun.file(join(root,p));return await f.exists()?new Response(f):new Response('Not found',{status:404});}});servers.push(s);return `http://127.0.0.1:${s.port}`;}
@@ -59,6 +60,8 @@ try {
   await readerPage.close();
   passed('Roman reader at 390px and 1200px: placeholder fits, frame grows and shrinks, source count and film frame agree');
 
+  assert.deepEqual(shortlinkProblems(),[],'Every published entry needs a short link registered on the root site');
+  passed(`Every entry has a unique rs- short link${registryChecked()?' registered on the root site':' (root site registry not beside this checkout, so registration was not checked)'}`);
   await checkCompact(browser,current);
   await checkHome(browser,current);
   records.charts = await inspectEntryCharts(browser,current,getEntries().map(entry=>`/${entry.id}/`));
@@ -139,7 +142,7 @@ try {
   for(const width of [1280,390]){await large.setViewportSize({width,height:900});for(const path of paths){await large.goto(current+path);const normal=await large.evaluate(()=>parseFloat(getComputedStyle(document.body).fontSize));await large.addStyleTag({content:'html{font-size:200%}'});const doubled=await large.evaluate(()=>parseFloat(getComputedStyle(document.body).fontSize));assert.equal(doubled,normal*2);assert.equal(await large.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,`${path} overflows with 200% text at ${width}`);}}
   await large.screenshot({path:join(dir,'text-200-percent-phone.png'),fullPage:true});await enlarged.close();passed('200% browser text: body doubles on six routes; no page overflow at desktop/phone widths');
   const blocked=await browser.newContext();await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage blocked');}}));const b=await blocked.newPage();await b.goto(current);await b.locator('[data-theme-set=dark]').click();assert.equal(await b.locator('html').getAttribute('data-theme'),'dark');await b.locator('[data-open-keys]').click();await b.locator('[data-single-keys]').uncheck();await b.keyboard.press('Escape');await b.keyboard.press('/');assert.equal(await b.locator('dialog[open]').count(),0);await b.keyboard.press('Control+k');assert(await b.locator('#search-dlg').evaluate((d:any)=>d.open));await blocked.close();passed('Throwing storage: theme, page, shortcut off switch and Ctrl+K work');
-  const offline=await browser.newContext();await offline.route('https://cdn.jsdelivr.net/**',r=>r.abort());const f=await offline.newPage();await f.goto(current+'/2026-11-16-one-in-270-jobs/');const fallback=f.locator('figure.ichart .fallback').first();await fallback.scrollIntoViewIfNeeded();await fallback.waitFor({state:'visible'});await f.waitForFunction(()=>{const img=document.querySelector<HTMLImageElement>('figure.ichart .fallback');return img?.complete && img.naturalWidth>0;});assert(await fallback.isVisible());assert.equal(await f.locator('figure.ichart.live').count(),0);await offline.close();passed('Chart CDN failure retains PNG fallback');
+  const offline=await browser.newContext();await offline.route('https://cdn.jsdelivr.net/**',r=>r.abort());const f=await offline.newPage();await f.goto(current+'/2026-11-16-one-in-270-jobs/');const fallback=f.locator('figure.ichart .fallback').first();await fallback.scrollIntoViewIfNeeded();await fallback.waitFor({state:'visible'});await f.waitForFunction(()=>{const img=document.querySelector<HTMLImageElement>('figure.ichart .fallback');return img?.complete && img.naturalWidth>0;});assert(await fallback.isVisible());assert.equal(await f.locator('figure.ichart.live').count(),0);await f.waitForFunction(()=>document.querySelectorAll('figure.ichart .chart-copy, figure.infographic .chart-copy').length===document.querySelectorAll('figure[data-png]').length&&document.querySelectorAll('figure[data-png]').length>0);await offline.close();passed('Chart CDN failure retains PNG fallback and every chart or infographic keeps its Copy image button (copying the stamped PNG)');
   records.passed=true;
 } catch(error) {records.passed=false;records.error=String(error);throw error;}
 finally{writeFileSync(join(dir,'release.json'),JSON.stringify(records,null,2));await browser.close();for(const s of servers)s.stop(true);}

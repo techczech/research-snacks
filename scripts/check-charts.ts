@@ -42,8 +42,20 @@ export async function inspectEntryCharts(browser: Browser, base: string, paths: 
                 !/NaN|Infinity/.test(geometry) &&
                 (mark.tagName !== 'path' || geometry.length > 0);
             }).length;
+            // Measure, not just look: bar widths, text outside the drawing, truncated labels and the plot width.
+            const box = svg?.getBoundingClientRect();
+            const bars = svg ? Array.from(svg.querySelectorAll('g.mark-rect.role-mark')).filter(g => !g.closest('.role-legend, .role-axis, .role-title'))
+              .flatMap(g => Array.from(g.querySelectorAll('path')).map(p => p.getBoundingClientRect().width)) : [];
+            const texts = svg ? Array.from(svg.querySelectorAll('text')) : [];
+            const plot = Number(figure.querySelector<HTMLElement>('.vl')?.dataset.plotWidth || 0);
             return {
               spec: figure.querySelector<HTMLElement>('[data-spec]')?.dataset.spec,
+              short: (figure as HTMLElement).dataset.short || '',
+              bars: bars.length,
+              zeroBars: bars.filter(w => w < 0.5).length,
+              plot,
+              clippedText: box ? texts.filter(t => { const b = t.getBoundingClientRect(); return b.width > 0 && (b.left < box.left - 1 || b.right > box.right + 1); }).map(t => (t.textContent || '').slice(0, 40)) : [],
+              truncated: texts.filter(t => /…$/.test(t.textContent || '')).map(t => (t.textContent || '').slice(0, 40)),
               live: figure.classList.contains('live'),
               svg: !!svg,
               exports: !!figure.querySelector('.vega-actions'),
@@ -57,13 +69,19 @@ export async function inspectEntryCharts(browser: Browser, base: string, paths: 
           }));
           for (const chart of charts) {
             if (!chart.live || !chart.svg || !chart.exports) errors.push(`${chart.spec}: missing rendered SVG or export controls`);
-            const entryId = path.split('/').filter(Boolean)[0];
             if (!chart.copyButton) errors.push(`${chart.spec}: missing Copy image button`);
-            if (!chart.attribution.includes(`researchsnacks.semanticmachines.fyi/${entryId}/`) || !chart.attribution.includes('ResearchSnacks')) errors.push(`${chart.spec}: missing Research Snacks attribution footer`);
+            if (!/^rs-[a-z2-7]{4}$/.test(chart.short) || !chart.attribution.includes(`semanticmachines.fyi/${chart.short}`) || !chart.attribution.includes('ResearchSnacks·DominikLukeš')) errors.push(`${chart.spec}: attribution footer should read Research Snacks · Dominik Lukeš · semanticmachines.fyi/<short link>`);
+            if (chart.plot && chart.plot < 200) errors.push(`${chart.spec}: plot only ${chart.plot}px wide at ${width}px`);
+            if (chart.bars && chart.zeroBars / chart.bars > 0.5) errors.push(`${chart.spec}: ${chart.zeroBars} of ${chart.bars} bars are zero width at ${width}px`);
+            if (chart.clippedText.length) errors.push(`${chart.spec}: text outside the chart at ${width}px: ${chart.clippedText.join(' | ')}`);
+            if (chart.truncated.length) errors.push(`${chart.spec}: truncated labels at ${width}px: ${chart.truncated.join(' | ')}`);
             if (!chart.dataMarks) errors.push(`${chart.spec}: no visible data marks`);
             if (chart.undefinedLabels) errors.push(`${chart.spec}: ${chart.undefinedLabels} undefined labels`);
           }
-          results.push({ path, width, charts, errors });
+          // Infographic panels have no live chart, but they get the same Copy image button (it copies the stamped PNG).
+          const panels = await page.locator('figure.infographic[data-png]').evaluateAll(figures => figures.map(figure => ({ png: (figure as HTMLElement).dataset.png, button: !!figure.querySelector('button.chart-copy') })));
+          for (const panel of panels) if (!panel.button) errors.push(`${panel.png}: infographic is missing the Copy image button`);
+          results.push({ path, width, charts, panels, errors });
         } catch (error) {
           results.push({ path, width, charts: [], errors: [...errors, String(error)] });
         } finally {

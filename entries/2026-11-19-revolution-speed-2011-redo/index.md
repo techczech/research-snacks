@@ -2,6 +2,7 @@
 id: 2026-11-19-revolution-speed-2011-redo
 title: Revolution speed and a 2011 claim
 date: 2026-11-19
+shortlink: rs-y2gu
 author: Dominik Lukeš
 claim: "Faster communication makes little difference to how quickly regimes fall: Egypt in 2011 took 17 days
   and Czechoslovakia in 1989 took 23."

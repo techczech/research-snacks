@@ -2,6 +2,7 @@
 id: 2026-11-16-one-in-270-jobs
 title: Is only 1 of 270 jobs from 1950 obsolete?
 date: 2026-11-16
+shortlink: rs-ukxd
 author: Dominik Lukeš
 claim: "Only 1 job out of 270 in the 1950 census is now obsolete (elevator operator)"
 claim_source: https://x.com/emollick/status/2122176524610884061

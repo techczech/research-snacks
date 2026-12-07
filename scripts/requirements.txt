@@ -1,0 +1,2 @@
+# Needed only to stamp chart PNGs (scripts/stamp-charts.py); `--check` and the site build need no Python packages.
+pillow==11.1.0

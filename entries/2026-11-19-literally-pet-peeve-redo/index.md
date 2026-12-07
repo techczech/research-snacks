@@ -2,6 +2,7 @@
 id: 2026-11-19-literally-pet-peeve-redo
 title: 'Literally: how close was I in 2011?'
 date: 2026-11-19
+shortlink: rs-zdan
 author: Dominik Lukeš
 category: linguistics
 tags: [linguistics, corpus-linguistics, English-usage, literally, retrospective]

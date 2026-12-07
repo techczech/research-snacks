@@ -2,6 +2,7 @@
 id: 2026-11-29-greek-words-for-wisdom
 title: Greek words for wisdom in Aristotle and on the web
 date: 2026-11-29
+shortlink: rs-tk6f
 author: Dominik Lukeš
 claim: "What if wisdom is only the ability to make pronouncements that are essentially empty of content on which one could base behavior?"
 claim_source: https://metaphorhacker.net/2020/01/potemkin-wisdoms-phronesis-and-pixar-how-wise-sayings-protect-us-from-meaning/
