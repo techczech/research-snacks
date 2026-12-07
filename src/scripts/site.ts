@@ -4,6 +4,7 @@ import { initKeyboard, bindSingleKeysSwitch } from './kit/keys';
 import { cycleTheme } from './kit/theme';
 import { initCopy } from './kit/copy';
 import { toast } from './kit/toast';
+import { attributionPatch, placeAttribution, keepAttributionPlaced, addCopyButton, entryIdFromSpec } from './chart-share';
 import { scrollToSafe } from './kit/motion';
 import { h, terms, matchesAll, highlight, listboxNav, loadJSON } from './kit/search';
 import { keyMap } from '../lib/keys';
@@ -125,7 +126,9 @@ async function charts() {
     await Promise.all(elements.map(async el=>{try{const r=await fetch(el.dataset.spec!);if(!r.ok)throw new Error('Chart not available');const spec=await r.json();
       const entryRoot=new URL(el.dataset.spec!,location.href);entryRoot.pathname=entryRoot.pathname.split('/charts/')[0]+'/';
       const assets=(node:any)=>{if(!node||typeof node!=='object')return;for(const [key,value] of Object.entries(node)){if(key==='url'&&typeof value==='string'&&!/^(https?:|\/|data:)/.test(value))node[key]=new URL(value,entryRoot).href;else if(value&&typeof value==='object')assets(value);}};assets(spec);
-      await (window as any).vegaEmbed(el,spec,{renderer:'svg',actions:{export:true,source:false,compiled:false,editor:true},downloadFileName:el.dataset.name});el.closest('figure')!.classList.add('live');}catch{/* PNG fallback remains. */}}));
+      const embedded=await (window as any).vegaEmbed(el,spec,{renderer:'svg',scaleFactor:2,patch:(vega:any)=>attributionPatch(vega,el.clientWidth-40),actions:{export:true,source:false,compiled:false,editor:true},downloadFileName:el.dataset.name});
+      const figure=el.closest('figure')!,id=entryIdFromSpec(entryRoot);
+      await placeAttribution(embedded.view,id,el);keepAttributionPlaced(embedded.view,id,el);addCopyButton(figure,embedded.view,el.dataset.name!);figure.classList.add('live');}catch{/* PNG fallback remains. */}}));
   }catch{/* All PNG fallbacks remain. */}
 }
 void charts();

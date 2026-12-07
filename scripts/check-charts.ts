@@ -32,7 +32,7 @@ export async function inspectEntryCharts(browser: Browser, base: string, paths: 
           }
           const charts = await page.locator('figure.ichart').evaluateAll(figures => figures.map(figure => {
             const svg = figure.querySelector('svg.marks');
-            const marks = svg ? Array.from(svg.querySelectorAll('.role-mark > path, .role-mark > rect, .role-mark > circle, .role-mark > line, .role-mark > polygon, .role-mark > text, .role-mark > image')) : [];
+            const marks = svg ? Array.from(svg.querySelectorAll('.role-mark:not(.research-snacks-attribution) > path, .role-mark:not(.research-snacks-attribution) > rect, .role-mark:not(.research-snacks-attribution) > circle, .role-mark:not(.research-snacks-attribution) > line, .role-mark:not(.research-snacks-attribution) > polygon, .role-mark:not(.research-snacks-attribution) > text, .role-mark:not(.research-snacks-attribution) > image')) : [];
             const dataMarks = marks.filter(mark => {
               const box = (mark as SVGGraphicsElement).getBBox();
               const style = getComputedStyle(mark);
@@ -47,6 +47,9 @@ export async function inspectEntryCharts(browser: Browser, base: string, paths: 
               live: figure.classList.contains('live'),
               svg: !!svg,
               exports: !!figure.querySelector('.vega-actions'),
+              copyButton: !!figure.querySelector('button.chart-copy'),
+              // The attribution lines may be split across <tspan>s on a narrow chart, so join them.
+              attribution: (figure.querySelector('.research-snacks-attribution text')?.textContent || '').replace(/\s+/g,''),
               dataMarks,
               // Inspect all SVG labels: this includes both facet headers and axis text.
               undefinedLabels: svg ? Array.from(svg.querySelectorAll('text')).filter(text => text.textContent?.trim() === 'undefined').length : 0,
@@ -54,6 +57,9 @@ export async function inspectEntryCharts(browser: Browser, base: string, paths: 
           }));
           for (const chart of charts) {
             if (!chart.live || !chart.svg || !chart.exports) errors.push(`${chart.spec}: missing rendered SVG or export controls`);
+            const entryId = path.split('/').filter(Boolean)[0];
+            if (!chart.copyButton) errors.push(`${chart.spec}: missing Copy image button`);
+            if (!chart.attribution.includes(`researchsnacks.semanticmachines.fyi/${entryId}/`) || !chart.attribution.includes('ResearchSnacks')) errors.push(`${chart.spec}: missing Research Snacks attribution footer`);
             if (!chart.dataMarks) errors.push(`${chart.spec}: no visible data marks`);
             if (chart.undefinedLabels) errors.push(`${chart.spec}: ${chart.undefinedLabels} undefined labels`);
           }
