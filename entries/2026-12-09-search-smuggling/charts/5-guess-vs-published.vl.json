@@ -1,0 +1,114 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "Six guessed values, from a third too low to 59% too high",
+  "subtitle": "Six distinct values typed into queries in one build session, as a multiple of the figure the snack later published (1 = same). Years differ where noted."
+ },
+ "height": {
+  "step": 34
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "rule",
+    "color": "#52514e",
+    "strokeDash": [
+     4,
+     3
+    ]
+   },
+   "encoding": {
+    "x": {
+     "datum": 1
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 160,
+    "color": "#eb6834"
+   },
+   "encoding": {
+    "y": {
+     "field": "label",
+     "type": "nominal",
+     "sort": [
+      "US railroad investment around 1880: guessed 2.5, published 3.78 (% of GDP); queried c.1880 to 1882; published 1881",
+      "Apollo programme at its peak: guessed 0.4, published 0.48 (% of GDP); queried 1966; published peak year 1964",
+      "Manhattan Project spending in 1944: guessed 906, published 939.4 ($ million); queried 1944; published 1944",
+      "UK railway investment in 1847: guessed 6.7, published 6.48 (% of GDP); queried 1847; published 1847",
+      "Manhattan Project spending in 1944: guessed 1072, published 939.4 ($ million); queried 1944; published 1944",
+      "US railroad investment around 1880: guessed 6, published 3.78 (% of GDP); queried 1880 and 1882; published 1881"
+     ],
+     "title": null,
+     "axis": {
+      "labelLimit": 420
+     }
+    },
+    "x": {
+     "field": "guessed_over_published",
+     "type": "quantitative",
+     "title": "Guessed value ÷ published figure",
+     "scale": {
+      "domain": [
+       0,
+       2
+      ]
+     }
+    },
+    "tooltip": [
+     {
+      "field": "quantity",
+      "title": "Quantity"
+     },
+     {
+      "field": "guessed",
+      "title": "Guessed"
+     },
+     {
+      "field": "published",
+      "title": "Published"
+     },
+     {
+      "field": "difference_pct",
+      "title": "Difference %"
+     },
+     {
+      "field": "period_note",
+      "title": "Years"
+     }
+    ]
+   }
+  }
+ ],
+ "data": {
+  "url": "charts/5-guess-vs-published.csv"
+ }
+}

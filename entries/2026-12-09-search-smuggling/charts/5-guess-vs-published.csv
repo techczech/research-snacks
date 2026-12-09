@@ -1,0 +1,7 @@
+label,quantity,unit,guessed,published,guessed_over_published,difference_pct,period_note
+"US railroad investment around 1880: guessed 2.5, published 3.78 (% of GDP); queried c.1880 to 1882; published 1881",US railroad investment around 1880,% of GDP,2.5,3.78,0.66,-34,queried c.1880 to 1882; published 1881
+"Apollo programme at its peak: guessed 0.4, published 0.48 (% of GDP); queried 1966; published peak year 1964",Apollo programme at its peak,% of GDP,0.4,0.48,0.83,-17,queried 1966; published peak year 1964
+"Manhattan Project spending in 1944: guessed 906, published 939.4 ($ million); queried 1944; published 1944",Manhattan Project spending in 1944,$ million,906.0,939.4,0.96,-4,queried 1944; published 1944
+"UK railway investment in 1847: guessed 6.7, published 6.48 (% of GDP); queried 1847; published 1847",UK railway investment in 1847,% of GDP,6.7,6.48,1.03,3,queried 1847; published 1847
+"Manhattan Project spending in 1944: guessed 1072, published 939.4 ($ million); queried 1944; published 1944",Manhattan Project spending in 1944,$ million,1072.0,939.4,1.14,14,queried 1944; published 1944
+"US railroad investment around 1880: guessed 6, published 3.78 (% of GDP); queried 1880 and 1882; published 1881",US railroad investment around 1880,% of GDP,6.0,3.78,1.59,59,queried 1880 and 1882; published 1881

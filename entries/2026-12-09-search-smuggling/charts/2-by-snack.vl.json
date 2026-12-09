@@ -1,0 +1,130 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "Smuggling appeared in four of 13 groups of sessions",
+  "subtitle": "Web searches by snack: 22 smuggling and 35 borderline of 1,022. Hover a bar for counts."
+ },
+ "height": {
+  "step": 26
+ },
+ "mark": {
+  "type": "bar"
+ },
+ "params": [
+  {
+   "name": "pick",
+   "select": {
+    "type": "point",
+    "fields": [
+     "status"
+    ]
+   },
+   "bind": "legend"
+  }
+ ],
+ "encoding": {
+  "y": {
+   "field": "group",
+   "type": "nominal",
+   "sort": [
+    "Snacks not yet on the site (six)",
+    "Decipherment methods and agents",
+    "Medicine training routes",
+    "AI spending and historical booms",
+    "Revolution speed",
+    "Hawks and doves",
+    "Canals and nuclear investment booms",
+    "Roman numerals across periods",
+    "Skill, site and infrastructure sessions",
+    "AI wealth control by 2035",
+    "Greek words for wisdom",
+    "Is only 1 of 270 jobs obsolete?",
+    "Literally"
+   ],
+   "title": null,
+   "axis": {
+    "labelLimit": 300
+   }
+  },
+  "x": {
+   "field": "searches",
+   "type": "quantitative",
+   "title": "Web searches",
+   "stack": "zero"
+  },
+  "color": {
+   "field": "status",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "Smuggling",
+     "Borderline",
+     "Not flagged"
+    ],
+    "range": [
+     "#eb6834",
+     "#e3b341",
+     "#dddcd6"
+    ]
+   }
+  },
+  "order": {
+   "field": "status",
+   "type": "nominal",
+   "sort": "descending"
+  },
+  "opacity": {
+   "condition": {
+    "param": "pick",
+    "value": 1
+   },
+   "value": 0.2
+  },
+  "tooltip": [
+   {
+    "field": "group",
+    "title": "Snack"
+   },
+   {
+    "field": "status",
+    "title": "Judged"
+   },
+   {
+    "field": "searches",
+    "title": "Searches"
+   },
+   {
+    "field": "total_searches",
+    "title": "All searches for this snack"
+   }
+  ]
+ },
+ "data": {
+  "url": "charts/2-by-snack.csv"
+ }
+}

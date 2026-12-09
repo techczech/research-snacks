@@ -62,7 +62,7 @@ Snacks with no separately attributed searches: can-a-cake-be-sickly, pace-of-cha
 | Claude Code | fable-5-2 | 12 | 0 | 0 |
 | Claude Code | haiku-5-5 | 2 | 0 | 0 |
 
-All 20 Sol smuggling cases come from two long first-build sessions (capex and decipherment). The Codex total includes 57 repeats of an earlier query in the same session; each is a separate search call and is counted.
+All 20 Sol smuggling cases come from three sessions: two long first builds (capex 12, decipherment 7) and one canals-and-nuclear session (1). The Codex total includes 57 repeats of an earlier query in the same session; each is a separate search call and is counted.
 
 ## Smuggling cases and whether the published figure relied on them
 
@@ -115,7 +115,7 @@ Pattern: in the first-build sessions the agent held a remembered figure, searche
 ## Coverage and limits
 
 - **Reached:** Claude Code under the personal and default homes, with subagents; Claude Enterprise transcripts for the two sessions that built the unpublished December pair (read-only, and only for query strings); Codex Personal rollouts, with child rollouts; T3 Code thread titles and tool-call types.
-- **Not reached:** Codex Oxford (reserved; not opened). Antigravity (Gemini): 135 T3 threads since 15 Nov, including snack reviews, show only `Read`, T3 and tool-search calls and no web searches; the local Antigravity stores hold nothing snack-related and the older `.pb` files are not readable. OpenCode and Pi were not examined.
+- **Not reached:** Codex Oxford was not opened when the audit ran; see the update below. Antigravity (Gemini): 135 T3 threads since 15 Nov, including snack reviews, show only `Read`, T3 and tool-search calls and no web searches; the local Antigravity stores hold nothing snack-related and the older `.pb` files are not readable. OpenCode and Pi were not examined.
 - **Missed sessions:** a session that never names a snack slug, or a Codex thread whose first message and working directory lack "snack", would not be found.
 - **Provenance is approximate:** tool outputs are truncated in transcripts, and Codex reasoning is encrypted, so a value that was "seen" in a hidden output can look unseen (this makes borderline counts a little high) and a value can look established when only the agent's memory held it (this would make smuggling counts low). Smuggling that carries no number, such as a query stating a conclusion in words, was found only by the manual skim.
 - **Published-figure check for the unpublished pair is incomplete** until that preview is released.
@@ -126,3 +126,7 @@ Pattern: in the first-build sessions the agent held a remembered figure, searche
 - `extract_searches.py`, `prefilter.py`, `scope_sessions.py`: the audit pipeline (read-only, standard library, run with `python3 -I`).
 - `queries.jsonl`: classified queries, local only (gitignored).
 - `../../scripts/search-log.py`: reusable extractor for future snack runs, writing `searches.jsonl` rows `{query, time, instance, harness, model, purpose_context, flag}` with `flag` left for a human or agent to set.
+
+## Update, 9 December 2026 (evening): Codex Oxford-account sessions
+
+`scripts/search-log.py` now reads every account. `oxford_codex_extension.py` (this folder) lists the sessions of the two Codex Oxford-account homes since 15 November, keeps a session only when its working directory or first message names a snack, and extracts its searches. Result: 70 sessions, 14 searches in total, none from a session that built a snack (the five sessions with any search were on other work). The counts above (1,022 searches, 22 smuggling, 35 borderline) are unchanged. Antigravity, OpenCode and Pi remain unreached.

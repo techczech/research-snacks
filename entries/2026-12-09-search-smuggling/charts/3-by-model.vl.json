@@ -1,0 +1,135 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "GPT-6.1 Sol made 20 of the 22, and 78% of all searches",
+  "subtitle": "Share of each model's web searches judged smuggling or borderline. Seven of the eight made under 80 searches."
+ },
+ "transform": [
+  {
+   "fold": [
+    "smuggling_share_pct",
+    "borderline_share_pct"
+   ],
+   "as": [
+    "kind",
+    "pct"
+   ]
+  },
+  {
+   "calculate": "datum.kind == 'smuggling_share_pct' ? 'Smuggling' : 'Borderline'",
+   "as": "status"
+  }
+ ],
+ "height": {
+  "step": 30
+ },
+ "mark": {
+  "type": "bar"
+ },
+ "params": [
+  {
+   "name": "pick",
+   "select": {
+    "type": "point",
+    "fields": [
+     "status"
+    ]
+   },
+   "bind": "legend"
+  }
+ ],
+ "encoding": {
+  "y": {
+   "field": "model",
+   "type": "nominal",
+   "sort": [
+    "GPT-6.1 Sol",
+    "Claude Opus 5.5",
+    "GPT-6.2 Sol",
+    "GPT-6.2 Astra",
+    "GPT-6 Astra",
+    "Claude Sonnet 5.5",
+    "Claude Fable 5.2",
+    "Claude Haiku 5.5"
+   ],
+   "title": null
+  },
+  "x": {
+   "field": "pct",
+   "type": "quantitative",
+   "title": "% of the model's searches",
+   "stack": "zero"
+  },
+  "color": {
+   "field": "status",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "Smuggling",
+     "Borderline"
+    ],
+    "range": [
+     "#eb6834",
+     "#e3b341"
+    ]
+   }
+  },
+  "opacity": {
+   "condition": {
+    "param": "pick",
+    "value": 1
+   },
+   "value": 0.2
+  },
+  "tooltip": [
+   {
+    "field": "model",
+    "title": "Model"
+   },
+   {
+    "field": "harness",
+    "title": "Harness"
+   },
+   {
+    "field": "searches",
+    "title": "All searches"
+   },
+   {
+    "field": "smuggling",
+    "title": "Smuggling"
+   },
+   {
+    "field": "borderline",
+    "title": "Borderline"
+   }
+  ]
+ },
+ "data": {
+  "url": "charts/3-by-model.csv"
+ }
+}

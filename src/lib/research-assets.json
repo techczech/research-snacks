@@ -289,5 +289,14 @@
     "code/charts.py": "snacks/2026-12-05-czech-common-crawl-per-speaker/code/charts.py",
     "code/fetch.py": "snacks/2026-12-05-czech-common-crawl-per-speaker/code/fetch.py",
     "code/reproduce.py": "snacks/2026-12-05-czech-common-crawl-per-speaker/code/reproduce.py"
+  },
+  "2026-12-09-search-smuggling": {
+    "data/audit-sessions.csv": "snacks/2026-12-09-search-smuggling/data/audit-sessions.csv",
+    "data/audit-smuggling-cases.csv": "snacks/2026-12-09-search-smuggling/data/audit-smuggling-cases.csv",
+    "data/guess-vs-published.csv": "snacks/2026-12-09-search-smuggling/data/guess-vs-published.csv",
+    "data/shapiro-published.csv": "snacks/2026-12-09-search-smuggling/data/shapiro-published.csv",
+    "code/charts.py": "snacks/2026-12-09-search-smuggling/code/charts.py",
+    "code/export_counts.py": "snacks/2026-12-09-search-smuggling/code/export_counts.py",
+    "code/reproduce.py": "snacks/2026-12-09-search-smuggling/code/reproduce.py"
   }
 }
