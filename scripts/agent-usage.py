@@ -19,7 +19,8 @@ import argparse, datetime as dt, glob, json, os, sqlite3, sys, urllib.parse
 
 HOME = os.path.expanduser("~")
 CODEX_ROOTS = [os.path.join(HOME, ".codex-t3", "sessions"), os.path.join(HOME, ".codex", "sessions")]
-CLAUDE_ROOTS = [os.path.join(HOME, ".claude_personal", "projects"), os.path.join(HOME, ".claude", "projects")]
+CLAUDE_ROOTS = [os.path.join(HOME, ".claude_personal", "projects"), os.path.join(HOME, ".claude", "projects"),
+                os.path.join(HOME, ".claude_enterprise", "projects")]
 T3_DB = os.path.join(HOME, ".t3", "userdata", "statev2.sqlite")
 FIELDS = ["calls", "input_uncached", "cached_read", "cache_write", "reasoning", "output", "total"]
 HEAD = ["Agent", "Harness", "Model", "Calls", "Input (uncached)", "Cached read", "Cache write",
@@ -47,7 +48,8 @@ def in_window(ts, since, until):
 
 def forbidden(path):
     p = os.path.realpath(path)
-    return "/.codex-enterprise" in p or "/.claude_enterprise" in p
+    # Codex Oxford only. Claude Enterprise is read like the other Claude homes (Dominik, 9 Dec 2026).
+    return "/.codex-enterprise" in p
 
 
 def read_jsonl(path):
@@ -272,7 +274,7 @@ def t3_instances(query, db_path):
                                       "where thread_id = ?", (tid,)):
             p = json.loads(payload or "{}")
             ref = p.get("nativeThreadRef") or {}
-            if "enterprise" in (p.get("providerInstanceId") or ""):
+            if (p.get("providerInstanceId") or "") == "codex-enterprise":
                 continue
             if ref.get("nativeId"):
                 refs.append((p.get("driver") or ref.get("driver"), ref["nativeId"]))
