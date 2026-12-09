@@ -1,0 +1,141 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "With no minimum size, Czech is sixth per speaker",
+  "subtitle": "Pages per speaker, November 2026 crawl. Top 20 of the 152 languages with a speaker count and a page. Bars are cut at 4.6."
+ },
+ "height": {
+  "step": 24
+ },
+ "mark": {
+  "type": "bar",
+  "cornerRadiusEnd": 3,
+  "clip": true
+ },
+ "encoding": {
+  "y": {
+   "field": "language",
+   "type": "nominal",
+   "sort": [
+    "Latin",
+    "Manx",
+    "Sanskrit",
+    "Estonian",
+    "Icelandic",
+    "Czech",
+    "Latvian",
+    "Slovene",
+    "Faroese",
+    "Lithuanian",
+    "Danish",
+    "Norwegian",
+    "Finnish",
+    "Slovak",
+    "Dutch",
+    "Swedish",
+    "Polish",
+    "Hungarian",
+    "Modern Greek",
+    "Japanese"
+   ],
+   "title": null
+  },
+  "x": {
+   "field": "axis_value",
+   "type": "quantitative",
+   "title": "Pages per speaker (bars cut at 4.6)",
+   "scale": {
+    "domain": [
+     0,
+     5.3
+    ]
+   }
+  },
+  "color": {
+   "field": "group",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "Czech",
+     "1M+ speakers",
+     "Under 1M speakers"
+    ],
+    "range": [
+     "#eb6834",
+     "#2a78d6",
+     "#bcd6f5"
+    ]
+   }
+  },
+  "stroke": {
+   "field": "group",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "Czech",
+     "1M+ speakers",
+     "Under 1M speakers"
+    ],
+    "range": [
+     "#eb6834",
+     "#2a78d6",
+     "#2a78d6"
+    ]
+   },
+   "legend": null
+  },
+  "strokeWidth": {
+   "value": 1.4
+  },
+  "tooltip": [
+   {
+    "field": "language"
+   },
+   {
+    "field": "label",
+    "title": "Pages per speaker"
+   },
+   {
+    "field": "pages",
+    "title": "Pages",
+    "format": ","
+   },
+   {
+    "field": "speakers_millions",
+    "title": "Speakers (m)"
+   },
+   {
+    "field": "group",
+    "title": "Group"
+   }
+  ]
+ },
+ "data": {
+  "url": "charts/6-pages-per-speaker-all-sizes.csv"
+ }
+}

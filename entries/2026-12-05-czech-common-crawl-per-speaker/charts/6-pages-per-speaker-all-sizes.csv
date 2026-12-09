@@ -1,0 +1,21 @@
+rank,language,pages_per_speaker,axis_value,pages,speakers_millions,group,label
+1,Latin,2546.0,4.6,2087645,0.001,Under 1M speakers,"2,546 (off the scale)"
+2,Manx,7.364,4.6,12230,0.002,Under 1M speakers,7.36 (off the scale)
+3,Sanskrit,5.204,4.6,87999,0.017,Under 1M speakers,5.20 (off the scale)
+4,Estonian,3.878,3.878,3311029,0.854,Under 1M speakers,3.88
+5,Icelandic,2.196,2.196,799396,0.364,Under 1M speakers,2.20
+6,Czech,1.98,1.98,26205406,13.236,Czech,1.98
+7,Latvian,1.917,1.917,2106702,1.099,1M+ speakers,1.92
+8,Slovene,1.756,1.756,3454236,1.967,1M+ speakers,1.76
+9,Faroese,1.729,1.729,126201,0.073,Under 1M speakers,1.73
+10,Lithuanian,1.638,1.638,3941037,2.405,1M+ speakers,1.64
+11,Danish,1.586,1.586,11493366,7.248,1M+ speakers,1.59
+12,Norwegian,1.457,1.457,8032318,5.511,1M+ speakers,1.46
+13,Finnish,1.455,1.455,8420417,5.787,1M+ speakers,1.46
+14,Slovak,1.394,1.394,9494153,6.81,1M+ speakers,1.39
+15,Dutch,1.246,1.246,40949656,32.855,1M+ speakers,1.25
+16,Swedish,1.188,1.188,15840075,13.338,1M+ speakers,1.19
+17,Polish,1.004,1.004,41656779,41.501,1M+ speakers,1.00
+18,Hungarian,0.9895,0.9895,12184483,12.313,1M+ speakers,0.99
+19,Modern Greek,0.9202,0.9202,11271594,12.249,1M+ speakers,0.92
+20,Japanese,0.9084,0.9084,106863657,117.645,1M+ speakers,0.91
