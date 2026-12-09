@@ -20,12 +20,12 @@ Counts per harness go to stderr. Standard library only; no network.
 
 Searches found: Claude Code WebSearch calls, WebFetch calls of a search-engine URL, and search MCP
 tools; Codex web_search_call items and `tools.web__run({search_query:[{q:...}]})` inside exec calls
-(how GPT-6 Sol/Astra/Luna search). Codex Oxford (its own home and the default Codex home) is refused; Claude
-Enterprise is read like the other Claude homes; Codex Personal is the .codex-t3 home."""
+(how GPT-6 Sol/Astra/Luna search). Every account is read: Claude Personal, Teams and Enterprise;
+Codex Personal (.codex-t3) and Codex Oxford (its own home and the default Codex home)."""
 import argparse, datetime as dt, glob, json, os, re, sqlite3, subprocess, sys, urllib.parse
 
 HOME = os.path.expanduser("~")
-CODEX_ROOTS = [os.path.join(HOME, ".codex-t3")]
+CODEX_ROOTS = [os.path.join(HOME, ".codex-t3"), os.path.join(HOME, ".codex"), os.path.join(HOME, ".codex-enterprise")]
 CLAUDE_ROOTS = [os.path.join(HOME, ".claude_personal", "projects"), os.path.join(HOME, ".claude", "projects"),
                 os.path.join(HOME, ".claude_enterprise", "projects")]
 T3_DB = os.path.join(HOME, ".t3", "userdata", "statev2.sqlite")
@@ -52,12 +52,9 @@ def in_window(ts, since, until):
 
 
 def forbidden(path):
-    p = os.path.realpath(path)
-    # Codex Oxford (codex-enterprise home and the default Codex home). Claude Enterprise is read like
-    # the other Claude homes (Dominik, 9 Dec 2026).
-    default_home = os.path.join(HOME, ".codex")
-    return ("/.codex-enterprise" in p
-            or p == default_home or p.startswith(default_home + os.sep))
+    # Every account is counted, Oxford ones included (Dominik, 9 Dec 2026). Kept as a hook for future
+    # exclusions.
+    return False
 
 
 def read_text(path):
@@ -268,7 +265,7 @@ def t3_instances(query, db_path):
                                       "where thread_id = ?", (tid,)):
             p = json.loads(payload or "{}")
             ref = p.get("nativeThreadRef") or {}
-            if (p.get("providerInstanceId") or "") == "codex-enterprise" or not ref.get("nativeId"):
+            if not ref.get("nativeId"):
                 continue
             driver = p.get("driver") or ref.get("driver")
             if driver == "codex":
