@@ -27,7 +27,7 @@
  },
  "title": {
   "text": "A median query's electricity would be 0.2% to 4.6% of an illustrative API bill",
-  "subtitle": "US industrial rate, fixed example bill of 500 input + 500 output tokens at GPT-5.6 July list prices; a calculation, not an observed share"
+  "subtitle": "ChatGPT and Codex energy priced at the US industrial rate against hypothetical GPT-5.6 API bills (500 input + 500 output tokens, July list prices); a calculation, not an observed share"
  },
  "height": {
   "step": 44

@@ -26,8 +26,8 @@
   }
  },
  "title": {
-  "text": "The 2 December API-price estimate: 6.4 times OpenAI's median, 0.73 times its mean",
-  "subtitle": "Wh per query. Estimate assumes a 500-token answer; the line is 250 to 1,000 tokens. Not a matched comparison."
+  "text": "Claude-price estimate against OpenAI's median and mean per query",
+  "subtitle": "Wh per query. Claude Opus 5.5 price-based estimate at a stipulated 500 billable output tokens (line: 250 to 1,000) against OpenAI's pooled July ChatGPT and Codex query electricity. Not a matched comparison."
  },
  "height": 230,
  "encoding": {
@@ -36,7 +36,7 @@
    "type": "nominal",
    "sort": [
     "OpenAI median",
-    "Price-based estimate (500-token answer)",
+    "Price-based estimate (500 output tokens)",
     "OpenAI 90th percentile",
     "OpenAI mean"
    ],

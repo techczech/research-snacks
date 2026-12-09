@@ -26,8 +26,8 @@
   }
  },
  "title": {
-  "text": "In a model of a GPU server, electricity is the thinnest slice of the cost",
-  "subtitle": "US dollars per million answer tokens, three sets of assumptions; not anyone's actual cost"
+  "text": "In a modelled GPU server, electricity is the smallest of three expenses",
+  "subtitle": "Modelled cost per million answer tokens on an owned eight-GPU server, three sets of assumptions, calibrated to OpenAI's median energy per query; not anyone's actual cost"
  },
  "height": 380,
  "mark": {
