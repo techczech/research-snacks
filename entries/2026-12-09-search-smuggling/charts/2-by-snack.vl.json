@@ -1,6 +1,10 @@
 {
  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
  "width": "container",
+ "autosize": {
+  "type": "fit",
+  "contains": "padding"
+ },
  "config": {
   "font": "Inter, system-ui, sans-serif",
   "view": {
@@ -27,7 +31,7 @@
  },
  "title": {
   "text": "Smuggling appeared in four of 13 groups of sessions",
-  "subtitle": "Web searches by snack: 22 smuggling and 35 borderline of 1,022. Hover a bar for counts."
+  "subtitle": "Web searches by snack: 22 smuggling and 35 borderline of 1,022. Six unpublished snacks are pooled. Hover a bar for counts."
  },
  "height": {
   "step": 26

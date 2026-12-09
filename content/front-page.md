@@ -52,6 +52,10 @@ entries:
     subject: economic-history
     question: Is only one of 270 jobs from 1950 obsolete?
     finding: 'The original count concerns jobs eliminated by automation. At least 15 more have gone; “obsolete” is a different claim.'
+  2026-12-09-search-smuggling:
+    subject: other-research
+    question: How often did our research agents guess an answer before searching?
+    finding: 'Rarely: 22 of 1,022 searches (2.2%), and none became a published figure. Dan Shapiro’s 14.3% measures something different.'
 ---
 
 These are editorial summaries for choosing what to read, not replacements for the original aims or findings. The exact frontmatter is preserved in the research inventory. The purpose is to let an outside reader recognise a question and its finding without knowledge of the author's previous posts.

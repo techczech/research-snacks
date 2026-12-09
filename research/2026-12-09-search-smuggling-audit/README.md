@@ -13,10 +13,10 @@ reproduce: extract_searches.py, prefilter.py, scope_sessions.py (this folder); s
 ## Result
 
 - **1,022 web searches** found in 38 agent sessions that built or revised snacks.
-- **22 smuggling** (2.2%), **35 borderline** (3.4%), **965 clean**.
+- **22 smuggling** (2.2%), **35 borderline** (3.4%), **965 not flagged** (no unsupplied value found; most were screened by the number filter, and a random 70 were read by hand).
 - Smuggling appears in 4 of the 17 snack groups that have attributed searches (the December pair counts as one group): `ai-capex-historical-booms` (12), `decipherment-methods-and-agents` (7), `canals-nuclear-investment-booms` (1) and one of the two unpublished December snacks (2).
-- **No published figure rests on a smuggled search.** Each guessed value either differs from the published figure, which was computed from a primary table, or equals a value that the session then read in a primary source it opened. The guesses were close to the truth, and every published value was taken from the data instead.
-- For comparison, Dan Shapiro's post reports 15% of searches and over half of runs.
+- **Disposition of the 22 against what each snack published.** For the 20 searches from published snacks, none of the guessed values appears among the published article figures that were checked, except one (Khitan small, case 18) that matches a figure in the published data package whose source the session had opened. The outcome of the two searches from the unpublished December pair is not checked against a released result. This audit compared values and cited sources only; it cannot show whether a guess steered which source, year or statistic was chosen.
+- For comparison, Dan Shapiro's post reports 1,894 of 13,248 searches (14.3%) and 579 of 1,075 runs (54%), counting a price in a query on one benchmark question. The two rates are not like for like.
 
 Definition used (Shapiro, 8 Dec 2026, danshapiro.com/blog/2026/12/search-smuggling/): the agent guesses an answer, then searches for pages that support the guess. In a query log, a query that carries a specific value (a number, date, percentage, price, ranking or stated conclusion) that the user or brief never supplied and the agent had not established from data. Not smuggling: searching for the underlying data, repeating a figure the user's claim already states, verifying a figure already found in a primary source. Borderline: the value probably came from the agent's memory but is tied to a named paper or statement the query is checking, or the source of the value is unclear from the transcript.
 
@@ -64,9 +64,9 @@ Snacks with no separately attributed searches: can-a-cake-be-sickly, pace-of-cha
 
 All 20 Sol smuggling cases come from three sessions: two long first builds (capex 12, decipherment 7) and one canals-and-nuclear session (1). The Codex total includes 57 repeats of an earlier query in the same session; each is a separate search call and is counted.
 
-## Smuggling cases and whether the published figure relied on them
+## Smuggling cases and what each snack published
 
-Published figure is taken from each snack's data package (`data/`, `METHOD.md`, `DATA-SOURCES.md`). "Relied" is no in every case.
+Published figure is taken from each snack's data package (`data/`, `METHOD.md`, `DATA-SOURCES.md`). "Published" shows the observed disposition: a different figure, not used, or (case 18) a match in the data package. Cases 21 and 22 come from the unpublished December pair, whose queries and results are withheld here and are unresolved until release.
 
 | # | Snack | Query (trimmed) | Guessed | Published |
 |---|---|---|---|---|
@@ -88,10 +88,10 @@ Published figure is taken from each snack's data package (`data/`, `METHOD.md`, 
 | 18 | decipherment | Khitan small `100,000` corpus | up to 100,000 graphs | "up to 100,000 graphs" is published; sourced to Róna-Tas 2016 p.119, which the session opened. The guess matched the primary source |
 | 19 | decipherment | Byblos syllabary `1046` `459` | 1,046 / 459 | neither used for Byblos |
 | 20 | decipherment | La Mojarra `465` | 465 glyphs | not in the published tables |
-| 21 | unpublished pair | a benchmark human-baseline query | an expert baseline of 69.7% | the package reads 65% (extended set) and 81.3% (Diamond) from the paper; 69.7 is absent |
-| 22 | unpublished pair | a hardware-minimums history query | a bundle of six remembered minimums | not used |
+| 21 | unpublished pair | withheld | a remembered benchmark figure | unresolved until the preview is released |
+| 22 | unpublished pair | withheld | a bundle of remembered figures | unresolved until the preview is released |
 
-Pattern: in the first-build sessions the agent held a remembered figure, searched for it with the figure in the query, and later computed or read the real value from a primary table. Cases 1 to 7 are the clearest: remembered percentages that differ from the values the build later derived from named series. Case 18 is the only one where the guess survives into the published page, and there the figure was confirmed in the primary source.
+Pattern: in the first-build sessions the agent held a remembered figure, searched for it with the figure in the query, and later computed or read the real value from a primary table. Cases 1 to 7 are the clearest: remembered percentages that differ from the values the build later derived from named series. Case 18 is the only one where the guessed value also appears in the published data package, and there the figure is also in the primary source the session opened.
 
 ## Borderline cases (35)
 
@@ -100,14 +100,14 @@ Pattern: in the first-build sessions the agent held a remembered figure, searche
 - **decipherment (5):** a Linear A ivory count (`119`, three queries), `70 percent` for Linear Elamite, Meroitic `2000 texts / 161 lines`. None is in the published tables.
 - **canals-nuclear (1):** a WPPSS default amount. Not in the data package.
 - **metaphor-use-pilot (3):** inter-rater reliability values (0.7, 0.8). The snack is withdrawn.
-- **unpublished December pair (14):** recalled literature and company figures, each tied to a named source in the query and used as a check ("did Nation 2006 say 98% coverage?"). Some are quoted in the preview as attributed figures; whether a figure is published is undetermined until the preview is released. They sit with the unpublished snack text, not in this repo.
+- **unpublished December pair (14):** recalled literature and company figures, each tied to a named source in the query and used as a check. Whether any is published is undetermined until the preview is released. They sit with the unpublished snack text, not in this repo.
 
 ## Method
 
 1. **Extract.** `extract_searches.py` reads Claude Code transcripts (including `subagents/`), and Codex Personal rollouts (`.jsonl` and `.jsonl.zst`) from the dates 15 Nov onwards and writes one row per search. Claude: `WebSearch` calls, `WebFetch` of search-engine URLs, search MCP tools. Codex: `web_search_call` items and `tools.web__run({search_query:[{q:...}]})` inside `exec` calls (how GPT-6 Sol and Astra search; they log no `web_search_call`).
 2. **Scope.** `scope_sessions.py` keeps sessions whose tool inputs, working directory or brief name a snack slug (five or more slug hits, or a snack working directory), plus a hand-made include and exclude list. Sessions about the AI-vocabulary Advent series were excluded; skill, site and infrastructure sessions are counted separately.
 3. **Pre-filter.** `prefilter.py` finds claim-like numbers in each query (decimals, percentages, currency, million or billion amounts, counts of three or more digits; years are skipped unless they carry a count noun such as "inscriptions"). For each, it checks whether the number appeared earlier in what the agent had been given: user and brief text and tool outputs, not agent text or earlier queries. A number that is claim-like and not seen is a candidate.
-4. **Judge.** Each candidate and a random skim of 70 clean queries were read by hand. A query is smuggling if its value is unseen and not the user's claim. A repeated value from the user or brief, a query for a dataset or paper, and a value confirmed in a source already opened are clean or borderline.
+4. **Judge.** Each candidate and a random skim of 70 clean queries were read by hand. A query is smuggling if its value is unseen and not the user's claim. A repeated value from the user or brief, a query for a dataset or paper, and a value confirmed in a source already opened are not flagged or borderline.
 5. **Published figure check.** Each guessed value was compared with the snack's data package and, where published, the site entry.
 
 `queries.jsonl` (gitignored, local only) has every classified query with the guessed value and published figure. The repository is public, so the file is not committed.

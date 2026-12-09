@@ -1,6 +1,10 @@
 {
  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
  "width": "container",
+ "autosize": {
+  "type": "fit",
+  "contains": "padding"
+ },
  "config": {
   "font": "Inter, system-ui, sans-serif",
   "view": {
@@ -27,7 +31,13 @@
  },
  "title": {
   "text": "GPT-6.1 Sol made 20 of the 22, and 78% of all searches",
-  "subtitle": "Share of each model's web searches judged smuggling or borderline. Seven of the eight made under 80 searches."
+  "subtitle": "Share of each model's searches judged smuggling or borderline; label = smuggling + borderline of all searches. Seven of the eight made under 80 searches."
+ },
+ "height": {
+  "step": 30
+ },
+ "mark": {
+  "type": "bar"
  },
  "transform": [
   {
@@ -43,14 +53,11 @@
   {
    "calculate": "datum.kind == 'smuggling_share_pct' ? 'Smuggling' : 'Borderline'",
    "as": "status"
+  },
+  {
+   "filter": "datum.pct > 0"
   }
  ],
- "height": {
-  "step": 30
- },
- "mark": {
-  "type": "bar"
- },
  "params": [
   {
    "name": "pick",
@@ -65,19 +72,34 @@
  ],
  "encoding": {
   "y": {
-   "field": "model",
+   "field": "label",
    "type": "nominal",
    "sort": [
-    "GPT-6.1 Sol",
-    "Claude Opus 5.5",
-    "GPT-6.2 Sol",
-    "GPT-6.2 Astra",
-    "GPT-6 Astra",
-    "Claude Sonnet 5.5",
-    "Claude Fable 5.2",
-    "Claude Haiku 5.5"
+    "GPT-6.1 Sol: 20 + 18 of 794",
+    "Claude Opus 5.5: 2 + 11 of 78",
+    "GPT-6.2 Sol: 0 + 0 of 52",
+    "GPT-6.2 Astra: 0 + 3 of 44",
+    "GPT-6 Astra: 0 + 0 of 24",
+    "Claude Sonnet 5.5: 0 + 3 of 16",
+    "Claude Fable 5.2: 0 + 0 of 12",
+    "Claude Haiku 5.5: 0 + 0 of 2"
    ],
-   "title": null
+   "scale": {
+    "domain": [
+     "GPT-6.1 Sol: 20 + 18 of 794",
+     "Claude Opus 5.5: 2 + 11 of 78",
+     "GPT-6.2 Sol: 0 + 0 of 52",
+     "GPT-6.2 Astra: 0 + 3 of 44",
+     "GPT-6 Astra: 0 + 0 of 24",
+     "Claude Sonnet 5.5: 0 + 3 of 16",
+     "Claude Fable 5.2: 0 + 0 of 12",
+     "Claude Haiku 5.5: 0 + 0 of 2"
+    ]
+   },
+   "title": null,
+   "axis": {
+    "labelLimit": 190
+   }
   },
   "x": {
    "field": "pct",

@@ -1,6 +1,10 @@
 {
  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
  "width": "container",
+ "autosize": {
+  "type": "fit",
+  "contains": "padding"
+ },
  "config": {
   "font": "Inter, system-ui, sans-serif",
   "view": {
@@ -26,8 +30,8 @@
   }
  },
  "title": {
-  "text": "Six guessed values, from a third too low to 59% too high",
-  "subtitle": "Six distinct values typed into queries in one build session, as a multiple of the figure the snack later published (1 = same). Years differ where noted."
+  "text": "Six typed values, 34% below to 59% above the published figure",
+  "subtitle": "Each value is a multiple of the figure the snack later published for the same quantity (1 = same); differences are relative to that later figure and include differences of year. Units and years in the tooltip."
  },
  "height": {
   "step": 34
@@ -60,16 +64,16 @@
      "field": "label",
      "type": "nominal",
      "sort": [
-      "US railroad investment around 1880: guessed 2.5, published 3.78 (% of GDP); queried c.1880 to 1882; published 1881",
-      "Apollo programme at its peak: guessed 0.4, published 0.48 (% of GDP); queried 1966; published peak year 1964",
-      "Manhattan Project spending in 1944: guessed 906, published 939.4 ($ million); queried 1944; published 1944",
-      "UK railway investment in 1847: guessed 6.7, published 6.48 (% of GDP); queried 1847; published 1847",
-      "Manhattan Project spending in 1944: guessed 1072, published 939.4 ($ million); queried 1944; published 1944",
-      "US railroad investment around 1880: guessed 6, published 3.78 (% of GDP); queried 1880 and 1882; published 1881"
+      "US railroads c.1880: 2.5 vs 3.78",
+      "Apollo peak: 0.4 vs 0.48",
+      "Manhattan Project 1944: 906 vs 939.4",
+      "UK railways 1847: 6.7 vs 6.48",
+      "Manhattan Project 1944: 1072 vs 939.4",
+      "US railroads c.1880: 6 vs 3.78"
      ],
      "title": null,
      "axis": {
-      "labelLimit": 420
+      "labelLimit": 190
      }
     },
     "x": {
