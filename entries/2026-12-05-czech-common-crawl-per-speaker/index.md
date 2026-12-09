@@ -6,12 +6,12 @@ shortlink: rs-pnqt
 author: Dominik Lukeš
 claim: "I think I found, if I remember correctly, that Czech was the most represented language per capita of the country or native speakers."
 claim_source: https://commoncrawl.github.io/cc-crawl-statistics/plots/languages
-verdict: Partly. Among languages with a million or more speakers Czech has the most Common Crawl pages per speaker, but only narrowly. That line was drawn after a first ranking had put Estonian, which has almost twice as many pages per speaker as Czech, on top, and it is the line that leaves Estonian out. Online speakers explain about 40% of the differences between languages; wealth and national official status explain much of the rest.
+verdict: Partly. Among languages with a million or more speakers Czech has the most Common Crawl pages per speaker, but only narrowly, and that cut-off was chosen after Estonian, with almost twice Czech's figure, had come out on top. Online speakers explain about 40% of the differences between languages; wealth and national official status explain much of the rest.
 time_taken: "About 25 minutes of agent time from the request to the first preview (5 December, UK time), then about 20 minutes to revise after an independent review."
 human_time: "About one minute to pose the question (estimate). Excludes reading the preview."
 tools: [Claude Code (Claude Sonnet 5.5), Python, Vega-Lite]
 data_sources: [Common Crawl crawl statistics, Unicode CLDR 49, World Bank Open Data, FineWeb-2 language distribution, Wikipedia editions, Wikidata, Ethnologue 2026 (via Wikipedia)]
-summary: "In the November 2026 Common Crawl, Czech has 26.2 million pages, 1.19% of the crawl, or 1.98 pages per speaker. That is the highest of 120 languages with a million or more speakers, ahead of Latvian (1.92) and Slovene (1.76). Estonian, which that cut-off leaves out, has 3.88; the cut-off was chosen after a first ranking had shown Estonian ahead. Among languages with a million or more speakers, Czech ranked first to fourth in all 79 crawls since 2018. Online speakers, national wealth, tertiary enrolment and national official status together account for 78% of the variation in log page counts across 121 languages; that is an association, not a cause."
+summary: "In the November 2026 Common Crawl, Czech has 26.2 million pages, 1.19% of the crawl, or 1.98 pages per speaker. That is the highest of 120 languages with a million or more speakers, ahead of Latvian (1.92) and Slovene (1.76), but the cut-off was set after a first ranking had shown Estonian (3.88, under a million speakers) ahead. Among those languages Czech ranked first to fourth in all 79 crawls since 2018. Online speakers, wealth, education and official status together account for 78% of the variation in pages between 121 languages."
 references:
   - type: webpage
     authors: [Common Crawl]
