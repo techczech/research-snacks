@@ -6,9 +6,9 @@ shortlink: rs-aq53
 author: Dominik Lukeš
 claim: '"Median: 0.33 watt-hours, about as much as a TV uses in 15 seconds. Average: 2.9 watt-hours."'
 claim_source: https://openai.com/index/how-much-water-and-electricity-does-ai-use/
-verdict: "The 2 December estimate was never published. At 500 assumed output tokens it gives 2.11 Wh per query, between OpenAI's median (0.33 Wh) and mean (2.9 Wh) for ChatGPT and Codex, but the paper has no per-model data, so it cannot show how far off the estimate was. A median query's electricity costs about 0.003 US cents; no model's margin can be recovered."
-time_taken: "TBC"
-human_time: "TBC"
+verdict: "The 2 December estimate was never published. At 500 assumed output tokens it gives 2.11 watt-hours per query, between OpenAI's median (0.33) and mean (2.9) for ChatGPT and Codex, but the paper has no per-model data, so it cannot show how far off the estimate was. A median query's electricity costs about 0.003 US cents; no model's margin can be recovered."
+time_taken: "About an hour of agent time: the research run took about 10 minutes (22:05 to 22:15 UK time on 9 December) and the build, two independent reviews, three cold reads and the revisions about 55 minutes (22:43 to about 23:40)"
+human_time: "Estimated at 5 minutes of Dominik's time: two questions and one yes (not measured)"
 tools: [Claude Code (Claude Sonnet 5.5), Claude Opus 5.5 (writer), Claude Haiku 5.5 (cold reader), Codex (GPT-6.2 Sol; research and independent review), Python, Vega-Lite]
 data_sources: [OpenAI Inference Water and Energy Use (2026), OpenAI GPT-5.6 launch and July price update, US EIA Electric Power Monthly Tables 5.3 and 5.6.A, NVIDIA DGX B200 user guide, Lenovo Press LP2368, Anthropic PBC final prospectus (424B4)]
 summary: "OpenAI's paper puts the median ChatGPT or Codex query in July 2026 at 0.33 watt-hours of electricity and the mean at 2.9. An unpublished 2 December estimate made from Claude's price gives 2.11 watt-hours at an assumed 500 billable output tokens, between the two. The paper has no per-model data, so it cannot say how far off the estimate was or what any model's margin is."
@@ -271,6 +271,21 @@ The research run (GPT-6.2 Sol, 9 December 2026) logged 81 requests: 11 web searc
 
 The research run used Codex with GPT-6.2 Sol for retrieval, archiving and the calculations. Claude Code (Claude Sonnet 5.5) coordinated the work, built the data package, charts and page, and ran the checks; Claude Opus 5.5 wrote the first draft of the page text; Claude Haiku 5.5 acted as a cold reader who said back what each part meant; and Codex with GPT-6.2 Sol reviewed the draft independently. Python made the calculations and Vega-Lite the interactive charts.
 
-TODO: add the token table from the site repository's usage script, with one sentence on how the agent instances were found.
+The table lists each agent instance that ran for this page, taken from the build thread's own session and the threads it started. The Codex session that did the research (22:05 to 22:15 UK time on 9 December) could not be located on this machine, so its tokens are not recorded; the first reviewer's session was found in an archive and added by hand. Input is uncached input; cached reads and writes are shown separately.
+
 <!-- Agent usage start -->
+| Agent | Harness | Model | Calls | Input (uncached) | Cached read | Cache write | Reasoning | Output | Total |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Snacks ▸ Build: OpenAI water and electricity snack | Claude Code | claude-sonnet-5-5 | 171 | 350 | 38,525,434 | 553,628 | 53,052 | 164,890 | 39,244,302 |
+| Write OpenAI electricity snack page | Claude Code | claude-opus-5-5 | 11 | 22 | 894,918 | 135,802 | 17,974 | 35,528 | 1,066,270 |
+| Cold reader say-back round 3 | Claude Code | claude-haiku-5-5 | 3 | 6 | 110,726 | 77,354 | 4,485 | 5,900 | 193,986 |
+| Cold reader say-back round 2 | Claude Code | claude-haiku-5-5 | 3 | 6 | 110,788 | 76,861 | 3,389 | 5,088 | 192,743 |
+| Cold reader say-back | Claude Code | claude-haiku-5-5 | 5 | 10 | 232,393 | 76,241 | 4,534 | 6,850 | 315,494 |
+| OpenAI electricity ▸ Review: snack draft (critic, round 1) | Codex | gpt-6.2-sol | 22 | 177,362 | 2,552,704 | 0 | 2,530 | 22,083 | 2,752,149 |
+| OpenAI electricity ▸ Review: snack draft (critic, round 2) | Codex | gpt-6.2-sol | 16 | 150,542 | 1,566,336 | 0 | 2,379 | 13,706 | 1,730,584 |
+| **Subtotal claude-haiku-5-5** |  | **claude-haiku-5-5** | **11** | **22** | **453,907** | **230,456** | **12,408** | **17,838** | **702,223** |
+| **Subtotal gpt-6.2-sol** |  | **gpt-6.2-sol** | **38** | **327,904** | **4,119,040** | **0** | **4,909** | **35,789** | **4,482,733** |
+| **Total** |  |  | **231** | **328,298** | **43,993,299** | **919,886** | **88,343** | **254,045** | **45,495,528** |
 <!-- Agent usage end -->
+
+**How this was calculated.** Each row sums the token counts that the model's session file records for that instance (calls, uncached input, cached read, cache write, reasoning, output; total = input + cached read + cache write + output, with reasoning counted inside output). The script is `scripts/agent-usage.py` in the site repository; its raw output is `usage.json` in the data package. Sessions with no readable record are left out of the table, not estimated.
