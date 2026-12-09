@@ -1,0 +1,3 @@
+# queries.jsonl holds every search string verbatim, including from unpublished work: keep it local
+queries.jsonl
+__pycache__/
