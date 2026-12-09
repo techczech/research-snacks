@@ -26,8 +26,8 @@
   }
  },
  "title": {
-  "text": "Electricity is a small slice of an API bill: 0.2% to 4.6% at the median query",
-  "subtitle": "US industrial rate, 500 input + 500 output tokens at GPT-5.6 July list prices; the mean-query bars overstate the share"
+  "text": "A median query's electricity would be 0.2% to 4.6% of an illustrative API bill",
+  "subtitle": "US industrial rate, fixed example bill of 500 input + 500 output tokens at GPT-5.6 July list prices; a calculation, not an observed share"
  },
  "height": {
   "step": 44
@@ -66,7 +66,7 @@
    "scale": {
     "domain": [
      "Median query (0.33 Wh)",
-     "Mean query (2.9 Wh), not like for like"
+     "Mean query (2.9 Wh), same bill"
     ],
     "range": [
      "#2a78d6",

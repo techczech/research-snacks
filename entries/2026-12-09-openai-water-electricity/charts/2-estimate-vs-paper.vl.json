@@ -26,7 +26,7 @@
   }
  },
  "title": {
-  "text": "Our API-price estimate: 6.4 times OpenAI's median, 0.73 times its mean",
+  "text": "The 2 December API-price estimate: 6.4 times OpenAI's median, 0.73 times its mean",
   "subtitle": "Wh per query. Estimate assumes a 500-token answer; the line is 250 to 1,000 tokens. Not a matched comparison."
  },
  "height": 230,
