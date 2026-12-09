@@ -151,6 +151,7 @@ export function renderMarkdown(text: string,folder?: string): string {
   text = text.replaceAll('&','&amp;').replaceAll('<','&lt;');
   let html = micromark(text,{extensions:[gfm()],htmlExtensions:[gfmHtml()]});
   html = html.replace(/<(td|th)([^>]*)>([−\-–+]?[\d,.]+%?(?: \(\d{4}\))?|–|0)<\/\1>/g,'<$1$2 class="num">$3</$1>');
+  html = html.replace(/<p>(<strong>How this was calculated\.<\/strong>)/g,'<p class="calc-note">$1');
   html = html.replace(/<img ([^>]*?)src="([^"]+)"([^>]*?)\s*\/?>/g,'<a class="imglink" href="$2"><img $1src="$2"$3 loading="lazy"></a>');
   html = html.replace(/<p>(<a class="imglink"[\s\S]*?<\/a>)<\/p>/g,'$1');
   if (folder) html = html.replace(/<a class="imglink" href="(charts\/([^"/]+))\.png"><img [^>]*?alt="([^"]*)"[^>]*><\/a>/g,(whole,path,name,alt) => interactiveFigure(folder,path,name,alt) || whole);

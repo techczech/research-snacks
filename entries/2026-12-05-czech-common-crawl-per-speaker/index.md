@@ -82,11 +82,17 @@ The claim has two parts. The fact: is Czech first for pages per speaker? The mea
 
 Czech is first among languages with a million or more speakers: 26.2 million pages in the November 2026 crawl (CC-MAIN-2026-47), 1.19% of all pages, and 1.98 pages per speaker. English has 0.54. The lead is narrow. Latvian has 1.92 and Slovene 1.76.
 
+**How this was calculated.** Pages are Common Crawl's own count, for the crawl CC-MAIN-2026-47, of pages whose main language, as labelled by the CLD2 detector, is the language named (Norwegian Nynorsk pages are added to Norwegian). Share is those pages divided by all pages in the crawl, including the 3.0% with no confident language. Speakers come from Unicode CLDR 49: for each territory, its population times the share who use the language, added up over territories, second-language users included. Pages per speaker is pages divided by speakers. The rank is among the 120 languages with a million or more speakers and at least one page.
+
 It is not the highest overall. Estonian has 3.88 pages per speaker, nearly twice the Czech figure, and Icelandic (2.20) also passes Czech. Both have under a million speakers. Estonian beat Czech in all 79 crawls since 2018-34. On domains the picture is similar: the country domain .ee has 3.31 pages per resident, .is 3.06 and .cz 2.32, with no language detection involved.
 
 Czech's rank among languages with a million or more speakers was first in 36 of those 79 crawls, and fourth or better in all of them.
 
+**How this was calculated.** Estonian and Icelandic are measured exactly like Czech but are not ranked, because CLDR gives them under a million speakers. For the crawl comparison, pages per speaker is worked out in each of the 79 crawls from CC-MAIN-2018-34 to CC-MAIN-2026-47 with one fixed speaker count per language (today's), and Czech is ranked among the languages with a million or more speakers; for Estonian against Czech the two ratios are compared directly. For domains, pages under the two-letter domain in the latest crawl are divided by the country's population in CLDR.
+
 ![Bar chart of the 20 languages with the most Common Crawl pages per speaker among languages with a million or more speakers; Czech is first at 1.98](charts/1-pages-per-speaker.png)
+
+**How this was calculated.** The 20 highest pages-per-speaker values among the 120 languages with a million or more speakers and at least one page, latest crawl, as defined above.
 
 | Rank | Language | Pages | Speakers (millions) | Pages per speaker |
 |---:|---|---:|---:|---:|
@@ -98,6 +104,8 @@ Czech's rank among languages with a million or more speakers was first in 36 of 
 | 6 | Norwegian (Bokmål and Nynorsk) | 8,032,318 | 5.5 | 1.46 |
 | – | Estonian (under 1 million speakers) | 3,311,029 | 0.9 | 3.88 |
 | – | English | 943,715,040 | 1,733 | 0.54 |
+
+**How this was calculated.** Rows 1 to 6 are the top six of that ranking. Estonian and English are added for comparison and carry no rank. Speakers are rounded to 0.1 million here; pages per speaker uses the unrounded counts. Norwegian adds Nynorsk pages and counts each speaker once.
 
 The [full table of 758 language rows](https://github.com/techczech/research-snacks-data/blob/main/snacks/2026-12-05-czech-common-crawl-per-speaker/expected/languages-latest.csv) is in the checking package; 324 have a million or more speakers.
 
@@ -115,9 +123,13 @@ Czech's rank depends on where the line is drawn and on the denominator. Seven ch
 | Mean of the last four crawls | 1 | 120 | Czech, Latvian, Slovene |
 | Country view: pages per resident of the main territory (60%+ of speakers there; territories of 1M+ residents, which admits Estonia) | 2 | 120 | Estonian, Czech, Danish |
 
+**How this was calculated.** Each row repeats the ranking with one change. The cut-off is the smallest number of speakers a language needs to be ranked. Per internet-using speaker divides pages by speakers times the World Bank internet-use rate of the territories where the language is spoken. The four-crawl row uses the average pages of the last four crawls. The country view divides pages by the population of the one territory that holds 60% or more of the language's speakers, for territories of a million or more residents. Czech's rank is its place in each list.
+
 So the memory is right for "per speaker among sizeable languages" and wrong for "per capita of the country" unless Estonia is left out (and, on country domains, Iceland). Czech is second in the country view because Estonian is.
 
 ![Line chart of pages per speaker in each crawl from 2018-34 to 2026-47 for Czech, Estonian, Danish, Dutch, Polish, German and English; Estonian is highest throughout and Czech second among the seven languages plotted](charts/4-czech-over-crawls.png)
+
+**How this was calculated.** Pages per speaker for seven languages in each crawl from 2018-34 to 2026-47, each divided by one fixed speaker count from CLDR 49, so changes come from pages, not people.
 
 ### What decides a language's share?
 
@@ -131,9 +143,13 @@ The second part of the claim is about meaning: why would Czech do so well? A sim
 | D: C plus national official status | 121 | 0.78 | A language that is an official or de facto official language of some country has about ten times more pages than one that is not, holding the rest fixed. |
 | D2: C plus official status including regional | 121 | 0.69 | Counting regional official languages (Basque, Welsh, Marathi and others) as official gives a much smaller gain: the 0.78 depends on how "official" is defined. |
 
+**How this was calculated.** Each row is an ordinary least-squares fit of log10 pages (latest crawl) for the 121 languages with half a million or more speakers, at least one page and complete data. Online speakers is speakers times internet use. GDP per head is CLDR territory GDP (purchasing-power parity) divided by population. Tertiary enrolment is the World Bank gross rate. All three are averaged over the territories where the language is spoken, weighted by speakers. R² is the share of the variation in log pages that the model accounts for. D adds a yes-or-no for being an official or de facto official language of some territory; D2 also counts regional official status.
+
 "Online speakers" is speakers multiplied by internet use in the territories where the language is spoken. These are associations in one crawl, not causes, and the models are descriptive.
 
 ![Scatter plot of pages in the crawl against online speakers on log scales, with a fitted line; Czech sits well above the line and English at the top right](charts/2-pages-vs-online-speakers.png)
+
+**How this was calculated.** Each point is one of the 121 modelled languages: pages in the latest crawl against online speakers, both on log scales. The line is model A.
 
 Seven hypotheses, and what the check could say about each:
 
@@ -147,6 +163,8 @@ Seven hypotheses, and what the check could say about each:
 | The detector (CLD2) creates the pattern | Compare Common Crawl and FineWeb-2 (a different detector, same crawls) ranks per speaker; check country domains | The top does not depend on it (ranks agree, Spearman 0.96; .ee and .is above .cz without detection). Among tiny languages the two disagree sharply (below). |
 | Czech and Estonian specifics: local publishing culture, domain registrations, e-commerce, machine-translated sites, the crawler's seed list | Not tested | Open. The domain data point to local sites: .cz holds 25.1 million pages, close to the 26.2 million that the detector calls Czech. |
 
+**How this was calculated.** Results are read from models A to D2 above, the correlation between model B's residuals and FineWeb-2's Bible ratio (Pearson, the 66 languages that have a ratio), the Spearman rank correlations in the section on low footprints, and the country-domain table below. The last row was not tested.
+
 The ccTLD figures are one measurement the language statistics cannot supply: they attribute pages to a country rather than a language. Territories under 300,000 residents and domains sold mainly as generic names (.io, .ai, .tv, .me and similar) are left out; Common Crawl's table lists only the larger domains.
 
 | Country domain | Pages | Residents (CLDR) | Pages per resident |
@@ -159,6 +177,8 @@ The ccTLD figures are one measurement the language statistics cannot supply: the
 | .ch | 14,486,200 | 8,860,570 | 1.64 |
 | .sk | 9,047,020 | 5,563,650 | 1.63 |
 
+**How this was calculated.** Pages under each two-letter domain in the latest crawl (Common Crawl lists the larger domains only) divided by the country's population in CLDR. Left out: countries under 300,000 residents, and 24 domains sold mainly as generic names. The table shows the top 7 of 64 domains. No language detection is involved.
+
 ## Winners and losers
 
 ### Against what the model expects
@@ -166,6 +186,8 @@ The ccTLD figures are one measurement the language statistics cannot supply: the
 Model B predicts each language's page count from online speakers and income. The chart and table show the twelve biggest gaps in each direction among the 116 modelled languages with a million or more speakers, with ranks. A value of ×10 means ten times as many pages as predicted.
 
 ![Bar chart on a log scale of observed pages as a multiple of expected pages for the twelve largest over-performers and twelve largest under-performers; Kirundi at 21.6 times and Kashmiri at 0.003 times](charts/3-winners-losers.png)
+
+**How this was calculated.** Each bar is a language's pages divided by the pages model B expects from its online speakers and its territories' GDP per head, for the 116 languages with a million or more speakers: the twelve highest and the twelve lowest, on a log scale.
 
 | | Rank of 116 | Language | Pages | Expected | Times expected | Speakers (millions) |
 |---|---:|---|---:|---:|---:|---:|
@@ -194,6 +216,8 @@ Model B predicts each language's page count from online speakers and income. The
 |  | 115 | Zhuang | 1,694 | 235,381 | 0.0072 | 4.4 |
 |  | 116 | Kashmiri | 159 | 51,053 | 0.00311 | 6.0 |
 
+**How this was calculated.** Expected is model B's prediction in pages; times expected is pages divided by expected; rank is among the 116 languages with a million or more speakers, 1 being the furthest above expectation. Estonian, which has fewer than a million speakers, is outside this table; its figure is 24.9 times expected, the largest of the 121 modelled languages.
+
 Two groups of winners: central and eastern European languages (Latvian, Ukrainian, Macedonian, Bosnian, Serbian, Slovene, Czech; Lithuanian and Slovak follow just below) and some African languages (Kirundi, Lingala, Malagasy, Somali, Kinyarwanda). The African winners sit on low expected counts (from a few hundred to about twelve thousand pages), so one website or a detector slip could account for them. This check did not look at the pages.
 
 The losers are mostly languages with large speaker numbers and weak web publication: Indonesian regional languages (Javanese, Sundanese), South African languages (Northern Sotho, Tswana, Venda, Swazi, Xhosa), Andean languages (Quechua, Aymara) and Kashmiri. Hindi, Chinese, Arabic and Tagalog sit at 0.47, 0.53, 0.72 and 0.21 times what the model expects, while Vietnamese, Persian and Indonesian are above it (7.1, 5.4 and 3.8). The model's expectations for the very largest languages are the least certain, because few languages are near them.
@@ -205,6 +229,8 @@ The losers are mostly languages with large speaker numbers and weak web publicat
 Among languages the detector recognises, with a million or more speakers, pages per speaker fall to about a thousandth of Czech's or lower:
 
 ![Bar chart on a log scale of the 20 lowest pages per speaker among recognised languages with a million or more speakers](charts/5-lowest-per-speaker.png)
+
+**How this was calculated.** The 20 lowest pages-per-speaker values among languages that have a Common Crawl category and a million or more speakers, latest crawl, on a log scale.
 
 | Language | Speakers (millions) | Common Crawl pages per speaker | FineWeb-2 words per speaker | Wikipedia articles |
 |---|---:|---:|---:|---:|
@@ -219,7 +245,11 @@ Among languages the detector recognises, with a million or more speakers, pages 
 | Wolof | 13.2 | 0.0003 | 0.3 | 1,766 |
 | Cebuano | 28.4 | 0.0018 | 4.7 | 6,116,380 |
 
+**How this was calculated.** Pages per speaker is as defined above. FineWeb-2 words per speaker is the words in the language's FineWeb-2 training data (all scripts) divided by its CLDR speakers. Wikipedia articles is the article count of its Wikipedia edition. The rows were picked by hand from a longer lookup; Czech, Welsh and Basque are for comparison.
+
 Some languages have no detector category at all. 204 languages with a million or more speakers appear in the speaker data but have no page count in Common Crawl's statistics. Many look like varieties that the detector would count under a larger language (Egyptian, Algerian and Sudanese Arabic; Yue, Wu and Hakka Chinese; languages of northern India such as Awadhi and Bhojpuri), so absence there may reflect the detector's categories more than an absent web; this was not checked page by page. Fula (9.0 million speakers) has no category but a Wikipedia edition with 22,897 articles.
+
+**How this was calculated.** The 204 is the number of languages with a million or more speakers in CLDR that have no row in Common Crawl's language table for the latest crawl.
 
 ### Three footprints disagree at the margin
 
@@ -228,6 +258,8 @@ Wikipedia gives a second footprint that does not depend on Common Crawl. FineWeb
 The Wikipedia ranking is led by languages with huge editions of a different kind (Cebuano and Waray editions are widely reported to be largely bot-created; not checked here): Cebuano has 6.1 million articles for 28.4 million speakers and 0.0018 Common Crawl pages per speaker; Waray has 1.27 million articles and 0.0096. Basque is first on Wikipedia and sixteenth on Common Crawl.
 
 Where Common Crawl and FineWeb-2 disagree most, Common Crawl ranks the language much higher than FineWeb-2 does: Waray (64th against 113th), Sango, Guarani, Scots (69th against 90th) and Quechua.
+
+**How this was calculated.** Languages are ranked by pages per speaker (Common Crawl), words per speaker (FineWeb-2) and Wikipedia articles per million speakers, among the 114 languages with a million or more speakers that have all three. The Spearman correlation compares two such rankings. The disagreement is Common Crawl's rank minus FineWeb-2's. The ranks, counts and correlations in the three paragraphs above come from this one table.
 
 ## Limits of this check
 
@@ -257,7 +289,7 @@ Where Common Crawl and FineWeb-2 disagree most, Common Crawl ranks the language 
 
 The footprint is Common Crawl's own count of pages by primary language in crawl CC-MAIN-2026-47, with all crawls since 2018-34 for the over-time chart. Speakers, territory income and literacy come from Unicode CLDR release 49. Internet use and tertiary enrolment come from the World Bank (latest value 2015 to 2024). FineWeb-2 and Wikipedia are secondary footprints. Wikidata links the ISO 639-1, ISO 639-3 and Wikimedia language codes.
 
-The code is plain Python. The judgement steps are the 1 million speaker threshold, the code matching between sources, the country assignment (60% or more of speakers in one territory), the mapping of domains to territories (and the choice to leave out territories under 300,000 residents and generic-use domains), the merging of script variants and of Nynorsk into Norwegian, and the choice of model variables. They are described in the [method note](https://github.com/techczech/research-snacks-data/blob/main/snacks/2026-12-05-czech-common-crawl-per-speaker/METHOD.md).
+The code is plain Python. The judgement steps are the 1 million speaker threshold, the code matching between sources, the country assignment (60% or more of speakers in one territory), the mapping of domains to territories (and the choice to leave out territories under 300,000 residents and generic-use domains), the merging of script variants and of Nynorsk into Norwegian, and the choice of model variables. They are described in the [method note](https://github.com/techczech/research-snacks-data/blob/main/snacks/2026-12-05-czech-common-crawl-per-speaker/METHOD.md). Two further records list what was tried: [queries.jsonl](https://github.com/techczech/research-snacks-data/blob/pilot/analysis-logs/snacks/2026-12-05-czech-common-crawl-per-speaker/queries.jsonl) holds every web search (none) and every request to a data source (85, of which 1 is marked because its filter named two languages the run had not yet found in the data), and [ANALYSIS-LOG.md](https://github.com/techczech/research-snacks-data/blob/pilot/analysis-logs/snacks/2026-12-05-czech-common-crawl-per-speaker/ANALYSIS-LOG.md) holds the 36 calculations run, 3 of them dropped or replaced, and 7 choices made outside a calculation, each marked as made before or after its result was seen.
 
 The plan was not committed before the data were pulled (rigour check 1 not used). Added after seeing first results, and so exploratory: the country-domain check, model D (national official status) and the regional-status variant D2, the Bible-ratio test and the rank-by-crawl column. Checks that ran: a check-log entry; the data-hygiene script on every table (FineWeb-2 dashes in the word column read as zero words, others kept as missing); a source-number check of CLDR speakers against Ethnologue totals for 37 languages; a small multiverse on Czech's rank (seven choices); a cross-check against two other footprints; and a detector-free check by country domain. No second coder was used, as nothing was hand-coded, and there was no blind rerun. No model council was used.
 
