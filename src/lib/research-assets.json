@@ -289,5 +289,20 @@
     "code/charts.py": "snacks/2026-12-05-czech-common-crawl-per-speaker/code/charts.py",
     "code/fetch.py": "snacks/2026-12-05-czech-common-crawl-per-speaker/code/fetch.py",
     "code/reproduce.py": "snacks/2026-12-05-czech-common-crawl-per-speaker/code/reproduce.py"
+  },
+  "2026-12-09-openai-water-electricity": {
+    "data/anthropic-financials.csv": "snacks/2026-12-09-openai-water-electricity/data/anthropic-financials.csv",
+    "data/api-prices.csv": "snacks/2026-12-09-openai-water-electricity/data/api-prices.csv",
+    "data/local-benchmark-laptop.jsonl": "snacks/2026-12-09-openai-water-electricity/data/local-benchmark-laptop.jsonl",
+    "data/local-benchmark-spark.jsonl": "snacks/2026-12-09-openai-water-electricity/data/local-benchmark-spark.jsonl",
+    "data/old-estimate-inputs.csv": "snacks/2026-12-09-openai-water-electricity/data/old-estimate-inputs.csv",
+    "data/paper-table1.csv": "snacks/2026-12-09-openai-water-electricity/data/paper-table1.csv",
+    "data/server-constants.csv": "snacks/2026-12-09-openai-water-electricity/data/server-constants.csv",
+    "data/server-scenarios.csv": "snacks/2026-12-09-openai-water-electricity/data/server-scenarios.csv",
+    "data/source-checksums.csv": "snacks/2026-12-09-openai-water-electricity/data/source-checksums.csv",
+    "data/tariffs.csv": "snacks/2026-12-09-openai-water-electricity/data/tariffs.csv",
+    "code/analyse.py": "snacks/2026-12-09-openai-water-electricity/code/analyse.py",
+    "code/charts.py": "snacks/2026-12-09-openai-water-electricity/code/charts.py",
+    "code/reproduce.py": "snacks/2026-12-09-openai-water-electricity/code/reproduce.py"
   }
 }

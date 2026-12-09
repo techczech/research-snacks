@@ -1,0 +1,97 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "In a model of a GPU server, electricity is the thinnest slice of the cost",
+  "subtitle": "US dollars per million answer tokens, three sets of assumptions; not anyone's actual cost"
+ },
+ "height": 380,
+ "mark": {
+  "type": "bar",
+  "width": 70
+ },
+ "encoding": {
+  "x": {
+   "field": "scenario",
+   "type": "nominal",
+   "sort": [
+    "Lower",
+    "Reference",
+    "Higher"
+   ],
+   "title": null,
+   "axis": {
+    "labelAngle": 0
+   }
+  },
+  "y": {
+   "field": "usd_per_million_answer_tokens",
+   "type": "quantitative",
+   "title": "US dollars per million answer tokens"
+  },
+  "color": {
+   "field": "component",
+   "type": "nominal",
+   "sort": [
+    "Electricity",
+    "Server hardware (straight-line)",
+    "Colocation and maintenance"
+   ],
+   "scale": {
+    "domain": [
+     "Electricity",
+     "Server hardware (straight-line)",
+     "Colocation and maintenance"
+    ],
+    "range": [
+     "#eb6834",
+     "#2a78d6",
+     "#a9a8a2"
+    ]
+   }
+  },
+  "order": {
+   "field": "component",
+   "sort": "ascending"
+  },
+  "tooltip": [
+   {
+    "field": "scenario"
+   },
+   {
+    "field": "component"
+   },
+   {
+    "field": "usd_per_million_answer_tokens",
+    "title": "USD per million answer tokens"
+   }
+  ]
+ },
+ "data": {
+  "url": "charts/4-server-cost-scenarios.csv"
+ }
+}

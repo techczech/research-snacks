@@ -10,13 +10,13 @@ test('research links share one mapping in authored text, HTML and Files lists',(
  expect(researchAssetURL(url,id)).toBe(url);
  expect(()=>researchAssetURL('data/not-published.csv',id)).toThrow('no public research-file mapping');
  expect(renderMarkdown('[Totals](data/source-totals.csv)','entries/'+id)).toContain(`href="${url}"`);
- expect(getEntries().flatMap(x=>researchFiles(x.id))).toHaveLength(263);
+ expect(getEntries().flatMap(x=>researchFiles(x.id))).toHaveLength(276);
  const redirects=readFileSync('scripts/assets/_redirects','utf8');
  const rules=redirects.trim().split('\n').map(line=>line.split(' '));
  expect(rules.length).toBeLessThanOrEqual(100);
  for(const entry of getEntries())for(const file of researchFiles(entry.id)){
   const path=`/${entry.id}/${file.path}`;
-  if(['2026-11-29-greek-words-for-wisdom','2026-12-05-czech-common-crawl-per-speaker'].includes(entry.id)){
+  if(['2026-11-29-greek-words-for-wisdom','2026-12-05-czech-common-crawl-per-speaker','2026-12-09-openai-water-electricity'].includes(entry.id)){
    // These entries use direct repository URLs: the redirect file is at its 100-rule limit.
    expect(researchAssetURL(path,entry.id)).toBe(file.url);
    continue;

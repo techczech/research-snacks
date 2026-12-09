@@ -1,0 +1,5 @@
+measure,median,p90,mean,unit,scope
+Facility electricity,0.33,2.7,2.9,Wh per query,Sampled global sites
+Onsite water consumption,0.002,1.0,0.97,mL per query,Sampled global sites
+Electricity-generation water consumption,0.91,11,11,mL per query,US only; hydro evaporation counted
+Electricity-generation water consumption excluding hydropower,0.55,4.9,5.7,mL per query,US only; hydro assigned zero
