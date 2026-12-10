@@ -4,9 +4,9 @@ title: AI spending, railway booms and the revenue test
 date: 2026-11-19
 shortlink: rs-5rer
 author: Dominik Lukeš
-aim: "Check whether the US has a twentieth-century precedent for today's AI infrastructure investment share, and whether current revenue growth would justify it."
-prompted_by: {title: "Understanding AI: 19 charts that explain the state of AI", url: "https://www.understandingai.org/p/19-charts-that-explain-the-state"}
-finding: "There is a close twentieth-century precedent: US railways reached 2.19% of GDP in 1910, just below the reproduced 2.3% global-company proxy. Fast revenue growth and estimated in-service cost coverage support optimism, conditional on asset life, costs and future demand."
+aim: "Check the article's claim that the US has no twentieth-century precedent for today's level of AI infrastructure investment, by setting AI capital spending (on equipment and buildings) as a share of US GDP beside railways, electricity, broadband, the interstate highways, Apollo and the Manhattan Project. Then look at what current revenue growth says about whether the investment will pay off."
+prompted_by: {title: "Kai Williams, 19 charts that explain the state of AI (Understanding AI)", url: "https://www.understandingai.org/p/19-charts-that-explain-the-state", background: "On 18 November 2026 Understanding AI published an article by Kai Williams, “19 charts that explain the state of AI”. It says: “There is no 20th Century precedent for this level of infrastructure investment in the United States.” It already concedes the post-Civil-War railway boom, and argues that the investment is likely to pay off if revenue keeps growing at the current pace, or a little slower."}
+finding: "Partly. US railway spending reached 2.19% of GDP in 1910, just below the article's 2.3%, which divides five firms' worldwide spending by US GDP; nineteenth-century railway booms were much larger. AI revenue is growing faster than the spending, and in Exponential View's model it already covers the yearly cost of the equipment in service. Whether the investment pays off still depends on how long the equipment lasts, on costs and on future demand."
 time_taken: "27.6 minutes from session start to the completed research draft and usage snapshot; release checks and deployment followed"
 human_time: "About 5–10 minutes to specify the questions and supply the screenshot (estimate); no additional human research time measured."
 tools: ["Codex (gpt-6.1-sol)", Web search, Python, Poppler, Vega-Lite, vl-convert]

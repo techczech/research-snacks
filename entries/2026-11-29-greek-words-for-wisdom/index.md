@@ -4,9 +4,9 @@ title: Greek words for wisdom in Aristotle and on the web
 date: 2026-11-29
 shortlink: rs-tk6f
 author: Dominik Lukeš
-aim: "Explore whether wisdom could be only the ability to make empty pronouncements, by looking at Greek words for wisdom in Aristotle and on the web."
-prompted_by: {title: "Potemkin wisdoms, phronesis and Pixar (2020 post)", url: "https://metaphorhacker.net/2020/01/potemkin-wisdoms-phronesis-and-pixar-how-wise-sayings-protect-us-from-meaning/"}
-finding: "Aristotle distinguishes judgement about what to do from theoretical wisdom. He discusses the power of wise-sounding generalisations under a separate word, γνώμη. Related Greek words survive on the modern web, where they have several different uses."
+aim: "Explore the Greek words behind the 2020 post on wise sayings: how Aristotle separates practical judgement (phronēsis) from theoretical wisdom (sophia) and from the maxim (gnōmē), and how the same words are used in classical drama and on the modern Greek web. The snack counts the words across Aristotle's works and reads samples of their modern uses."
+prompted_by: {title: "Potemkin wisdoms, phronesis and Pixar (2020 post)", url: "https://metaphorhacker.net/2020/01/potemkin-wisdoms-phronesis-and-pixar-how-wise-sayings-protect-us-from-meaning/", background: "In a 2020 post, Dominik Lukeš used Ed Catmull's example of film studios that repeat the same advice about story: a studio can agree with a saying even if the saying makes no difference to its decisions. The post called the capacity to judge what to do phronēsis, practical wisdom acquired through experience informed by knowledge, and asked what remains of wisdom when a saying serves mainly to signal agreement."}
+finding: "Aristotle separates judgement about what to do (phronēsis) from theoretical wisdom (sophia), mostly in Book VI of the Nicomachean Ethics, which holds about a third of his uses of phronēsis. He explains the appeal of wise-sounding sayings elsewhere, in the Rhetoric, under a separate word, gnōmē: listeners like hearing stated as a general truth what they already believe. On the modern Greek web the words survive with overlapping senses, though gnōmē now usually means an opinion."
 time_taken: "About 25 minutes from the question to the local preview checkpoint."
 human_time: "About one minute to pose the question. Estimate excludes reading the preview."
 tools: [Codex (GPT-6.2 Sol), Claude Code (Claude Opus 5.5), Sketch Engine read-only API, Python, Vega-Lite, web search]

@@ -78,6 +78,7 @@ export function parseEntry(folder: string): Entry {
   if (fm.references != null && (!Array.isArray(fm.references) || fm.references.some((r: any) => !r || Array.isArray(r) || typeof r !== 'object' || !r.title))) errors.push(`${id}: references must be a list of mappings, each with a title`);
   if (!fm.prompted_by || typeof fm.prompted_by !== 'object' || Array.isArray(fm.prompted_by) || !String(fm.prompted_by.title || '').trim()) errors.push(`${id}: prompted_by must be a mapping with a title`);
   else if (!/^https?:\/\//.test(String(fm.prompted_by.url))) errors.push(`${id}: prompted_by.url must be an HTTP URL`);
+  else if (!String(fm.prompted_by.background || '').trim()) errors.push(`${id}: prompted_by.background must say what prompted the snack`);
   if (fm.shortlink != null && !SHORTLINK_RE.test(String(fm.shortlink))) errors.push(`${id}: shortlink must look like rs-xxxx (4 characters from abcdefghjkmnpqrstuvwxyz234567)`);
   for (const file of files(folder)) if (TEXT_EXT.has(extname(file).toLowerCase())) errors.push(...privacyErrors(readFileSync(file,'utf8'),`${id}/${relative(folder,file)}`));
   if (errors.length) throw new Error(`BUILD FAILED:\n  ${errors.join('\n  ')}`);
@@ -187,7 +188,7 @@ export function entryHTML(x: Entry): string {
   const isTool = x.kind === 'tool';
   const entryURL = `${BASE}/${x.id}/`;
   const promptURL = x.prompted_by.url.startsWith(entryURL + '#') ? x.prompted_by.url.slice(entryURL.length) : x.prompted_by.url;
-  const facts = `<dl class="facts"><dt>Aim</dt><dd>${e(x.aim)}</dd><dt>Prompted by</dt><dd><a href="${e(promptURL)}">${e(x.prompted_by.title)}</a></dd><dt>${isTool ? 'Result' : 'Finding'}</dt><dd>${e(x.finding)}</dd><dt>Time taken</dt><dd>${e(x.time_taken)}</dd><dt>Human time</dt><dd>${e(x.human_time)}</dd><dt>Tools</dt><dd>${ul(x.tools)}</dd><dt>Data sources</dt><dd>${ul(x.data_sources)}</dd></dl>`;
+  const facts = `<dl class="facts"><dt>Aim</dt><dd>${e(x.aim)}</dd><dt>Prompted by</dt><dd>${e(x.prompted_by.background)} (<a href="${e(promptURL)}">${e(x.prompted_by.title)}</a>)</dd><dt>${isTool ? 'Result' : 'Finding'}</dt><dd>${e(x.finding)}</dd><dt>Time taken</dt><dd>${e(x.time_taken)}</dd><dt>Human time</dt><dd>${e(x.human_time)}</dd><dt>Tools</dt><dd>${ul(x.tools)}</dd><dt>Data sources</dt><dd>${ul(x.data_sources)}</dd></dl>`;
   let rendered = readingSurfaces(renderMarkdown(x._body,x._folder),x.id).html;
   const split = /<h2[^>]*>How this was made<\/h2>/.exec(rendered);
   let argument = split ? rendered.slice(0,split.index) : rendered;

@@ -4,9 +4,9 @@ title: Revolution speed and a 2011 claim
 date: 2026-11-19
 shortlink: rs-y2gu
 author: Dominik Lukeš
-aim: "Check whether faster communication makes little difference to how quickly regimes fall, using Egypt in 2011 (17 days) and Czechoslovakia in 1989 (23 days)."
-prompted_by: {title: "The natural logistics of life (2011 post)", url: "https://metaphorhacker.net/2011/05/the-natural-logistics-of-life-the-internet-really-changes-almost-nothing/"}
-finding: "Partly. The warning against equating communication speed with political speed holds up. The gap was six days, not five; neither two cases nor this selected wider comparison establishes that technology has no effect."
+aim: "Check the comparison in my 2011 post between the Velvet Revolution and the fall of Mubarak (23 days against 17, which I called a gap of five), and the claim it supported: that faster communication changes little about how quickly people and institutions act. The check recounts the days, sets a selected list of other leaders' departures beside them, and looks at how often campaigns succeeded in NAVCO, a dataset of mass campaigns with aims such as regime change, independence or secession."
+prompted_by: {title: "The natural logistics of life (2011 post)", url: "https://metaphorhacker.net/2011/05/the-natural-logistics-of-life-the-internet-really-changes-almost-nothing/", background: "In a post in May 2011 I compared the Velvet Revolution with the fall of Hosni Mubarak: “The Egyptians have the Czechs beat in their demonstration to resignation time by 5 days (17 v 23).” I used the comparison to question the idea of a ‘Twitter revolution’: “the communication will happen at a human speed”."}
+finding: "Partly. The day counts were right but the subtraction was wrong: Egypt was six days quicker, not five. The warning against equating faster messages with faster political change holds up, but the claim that communication technology made no difference goes beyond what two cases or the selected wider list can show: quick departures happened long before mobile phones, and slow ones after the internet. In NAVCO, campaigns succeeded less often in the 2010s than in the 1990s and 2000s, which cannot be put down to the internet."
 time_taken: 16.7 minutes from session start to saved draft and usage snapshot; reproduction, release checks
   and deployment followed
 human_time: About 5–10 minutes to formulate the research brief (estimate); no additional human research time measured.

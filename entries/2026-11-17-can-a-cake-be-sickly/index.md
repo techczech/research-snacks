@@ -6,9 +6,9 @@ shortlink: rs-5qjr
 author: Dominik Lukeš
 category: linguistics
 tags: [linguistics, corpus-linguistics, English-usage, sickly]
-aim: "Find out whether “sickly” can describe food and other inanimate things as the only adjective, and whether British and American usage differ."
-prompted_by: {title: "Original study method note", url: "https://github.com/techczech/research-snacks-data/blob/main/snacks/2026-11-17-can-a-cake-be-sickly/METHOD.md"}
-finding: "Yes, both uses occur without another adjective. The American sample is too sparse to establish a British–American difference."
+aim: "Find out how “sickly” is used of food and other inanimate things: whether it can be the only adjective, both before a noun (“a sickly cake”) and after a verb (“the cake is sickly”), and whether British and American English differ."
+prompted_by: {title: "Method note of the 7 October 2026 corpus study", url: "https://github.com/techczech/research-snacks-data/blob/main/snacks/2026-11-17-can-a-cake-be-sickly/METHOD.md", background: "In “sickly sweet”, “sickly” modifies “sweet”, so that phrase does not show whether “sickly” can describe a cake on its own. The question was investigated in a corpus study on 7 October 2026, using the British National Corpus and the Open American National Corpus; this snack condenses that study."}
+finding: "Both uses occur with “sickly” as the only adjective; one web passage calls the same cake “a very sickly cake” and then says “that cake was so sickly!” Of food it can mean cloying, over-rich or unpleasantly intense, and it is also used of colour, light and, by extension, things such as an economy. The American sample is too small to show whether British and American English differ."
 time_taken: 19.1 minutes to the usage snapshot on 17 November 2026; subsequent publication and live checks excluded. Original study duration was not recorded.
 human_time: Not measured for repackaging; the human supplied the question, existing report and publication brief.
 tools: ['Codex (gpt-6.1-sol)', Python, Sketch Engine (original study), Vega-Lite]

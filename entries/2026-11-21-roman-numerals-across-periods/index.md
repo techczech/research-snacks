@@ -4,9 +4,9 @@ title: "How do you read Roman numerals across periods?"
 date: "2026-11-21"
 shortlink: rs-m7j5
 kind: tool
-aim: "Build a calculator for reading Roman numerals across historical periods."
-prompted_by: {title: "Reader request for a Roman numeral calculator", url: "https://researchsnacks.semanticmachines.fyi/2026-11-21-roman-numerals-across-periods/#what-dominik-asked-for"}
-finding: "The reader compares possible values using the period, the writing and the kind of document. The checked build returned the reported value for 46 of 48 selected historical examples."
+aim: "Build a reader that takes a Roman numeral as written and gives its possible values, depending on the period and the conventions of the writing, with the evidence behind each reading. It is also meant to show how a more complex tool can be built on sourced evidence, and to show the complexity behind converting Roman numerals."
+prompted_by: {title: "Dominik's request for a Roman numeral calculator", url: "https://researchsnacks.semanticmachines.fyi/2026-11-21-roman-numerals-across-periods/#what-dominik-asked-for", background: "On 21 November 2026 Dominik asked for “a calculator for translating roman numerals across historical periods so that I can reliably enter a roman numeral and get various possible translations into arabic numerals depending on the likely period and possible idiosyncrasies”. The same marks can give different numbers: two strokes before X can subtract together, a bar can mark a numeral or multiply it, and raised letters can change the value of the group before them."}
+finding: "For a numeral as written, the reader lists the possible values, ranks them by how usual each convention was in the chosen period and kind of document, and links each reading to its sources. For 46 of 48 examples taken from sources, the value the source reports was among its candidates. The ratings behind the ranking are editorial judgements from partial reading, not counts, and a specialist should revise them."
 time_taken: "Reader request at 09:31, evidence-based build committed at 10:42 and the audience update at 10:56 on 21 November (UK time, GMT). The revised preview followed."
 human_time: "A few minutes, estimated from the brief and follow-ups. Reading and preview review time were not measured."
 tools: ["Claude Opus 5.5", "GPT-6.2 Sol", "Claude Haiku 5.5", "Gemini 4 Neon", "Web search and source retrieval", "JavaScript and Node.js", "Python, Vega-Lite and vl-convert"]

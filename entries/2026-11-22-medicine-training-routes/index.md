@@ -5,9 +5,9 @@
   "date": "2026-11-22",
   "shortlink": "rs-ukgm",
   "kind": "tool",
-  "aim": "Build a tool that compares how long the routes into medicine take in different countries.",
-  "prompted_by": {"title": "Question about medical training routes", "url": "https://researchsnacks.semanticmachines.fyi/2026-11-22-medicine-training-routes/#what-dominik-asked"},
-  "finding": "The selected routes reach a general medical licence after 5½ to 9 post-school years. First registration and completion of GP or family-medicine training are different milestones. These requirements do not establish a minimum needed for competence.",
+  "aim": "Build an interactive comparison of how long selected routes into medicine take in California, England, Bavaria, Japan, India and Singapore, counting the school years before university too. It keeps first registration, a general licence and completion of GP or family-medicine training apart, because each marks a different point in a doctor's training. It also looks at what European data on training length can and cannot add.",
+  "prompted_by": {"title": "Dominik's question about how long professional training takes", "url": "https://researchsnacks.semanticmachines.fyi/2026-11-22-medicine-training-routes/#what-dominik-asked", "background": "Dominik asked how much time different countries require before someone can work in a profession, and whether familiar education routes are treated as normal, or even as the minimum the work needs. He wanted Asian systems in the comparison and the years before university included. Medicine was the first profession compared."},
+  "finding": "The selected routes reach a general medical licence 5½ to 9 years after leaving school, but the licence means different things: in Japan it comes before the required clinical training, and in California it can come before family-medicine residency is finished. In the EU database most countries list six years of basic medical education. The required years show what each system demands, not the minimum a doctor needs to be competent.",
   "time_taken": "Medicine-only source pass: 12:57:37 GMT to the first data commit at 13:31:09 on 22 November (33 minutes 32 seconds elapsed). The first packaged preview was committed at 13:31:24. Later review and snack preparation followed; active work and human review were not separately timed.",
   "human_time": "Briefing, route selection and preview review: not timed. Several short decisions and reviews; no precise total is available.",
   "tools": [

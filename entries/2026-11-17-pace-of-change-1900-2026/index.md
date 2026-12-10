@@ -4,9 +4,9 @@ title: Did work change more from 1900 to 1969 than from 1957 to 2026?
 date: 2026-11-17
 shortlink: rs-shj3
 author: Dominik Lukeš
-aim: "Check whether 2026 is similar to 1957 in a way that 1969 was not from 1900, by comparing how much work changed in each period."
-prompted_by: {title: "Post by Ethan Mollick on the pace of change", url: "https://x.com/emollick/status/2122176524610884061"}
-finding: "Yes, but only when work is counted in the job categories of 1950: then 1900–1970 changed 1.3 to 1.6 times as much as 1950–2024 or 1960–2024. Counted in today's finer categories, the later span changed about as much, and women's work, college, professional work and immigration changed more."
+aim: "Check the third line of Ethan Mollick's post, that “2026 is similar to 1957 in a way that 1969 was not from 1900”, on the parts that census data can measure: the jobs people did, the industries they worked in, and some facts about how they lived. The census years closest to the claim give two spans, 1900 to 1970 and 1960 to 2024, with 1950 to 2024 as a span of similar length."
+prompted_by: {title: "Post by Ethan Mollick on the pace of change", url: "https://x.com/emollick/status/2122176524610884061", background: "In the same post of 16 November 2026 that gave the 1-in-270 jobs figure, Ethan Mollick wrote: “2026 is similar to 1957 in a way that 1969 was not from 1900.” Both spans are 69 years long, so the claim is that the second changed people's lives and work much less than the first. The best-known statement of the same idea is the economist Robert Gordon's The Rise and Fall of American Growth (2016), which argues that the century from 1870 to 1970 was a one-off."}
+finding: "Partly. Counted in the job categories of 1950, 1900–1970 changed 1.3 to 1.6 times as much as 1950–2024 or 1960–2024. Counted in today's finer categories, the later span changed about as much, and it changed more in married women's work, college education, professional work and immigration."
 time_taken: About an hour from question to first charts
 human_time: A few minutes of steering, plus saving one paper to a reference manager
 tools: ["Claude Code (Claude Opus 5.5)", IPUMS USA API, Python, Google Books Ngram Viewer, Vega-Lite]

@@ -4,9 +4,9 @@ title: Is Czech the most represented language in Common Crawl per speaker?
 date: 2026-12-05
 shortlink: rs-pnqt
 author: Dominik Lukeš
-aim: "Check whether Czech is the most represented language in Common Crawl per speaker."
-prompted_by: {title: "Common Crawl language statistics", url: "https://commoncrawl.github.io/cc-crawl-statistics/plots/languages"}
-finding: "Partly. Among languages with a million or more speakers Czech has the most Common Crawl pages per speaker, but only narrowly, and that cut-off was chosen after Estonian, with almost twice Czech's figure, had come out on top. Online speakers explain about 40% of the differences between languages; wealth and national official status explain much of the rest."
+aim: "Check whether Czech is the most represented language in Common Crawl per speaker, set other languages beside it, and see how far online speakers, wealth, education and official status explain how many pages a language has."
+prompted_by: {title: "Common Crawl language statistics", url: "https://commoncrawl.github.io/cc-crawl-statistics/plots/languages", background: "Dominik remembered from an earlier look at Common Crawl, a public archive of monthly crawls of the web, that “Czech was the most represented language per capita of the country or native speakers”. The figures he saw were not recorded, so the claim had to be measured afresh. Common Crawl's statistics count pages by language but carry no speaker numbers, so a per-speaker comparison needs a second source."}
+finding: "Partly. Among languages with a million or more speakers Czech has the most Common Crawl pages per speaker, but only narrowly, and that cut-off was chosen after Estonian, with almost twice Czech's figure, had come out on top. Online speakers explain about 40% of the differences between languages; wealth and national official status explain much of the rest, and education adds almost nothing."
 time_taken: "About 25 minutes of agent time from the request to the first preview (5 December, UK time), then about 20 minutes to revise after an independent review."
 human_time: "About one minute to pose the question (estimate). Excludes reading the preview."
 tools: [Claude Code (Claude Sonnet 5.5), Python, Vega-Lite]

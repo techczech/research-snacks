@@ -4,9 +4,9 @@ title: "Which scripts were deciphered, and where could AI agents help?"
 date: "2026-11-19"
 shortlink: rs-a74q
 author: "Dominik Lukeš"
-aim: "Find out which scripts were deciphered, what evidence made it possible, and which parts an AI agent could automate."
-prompted_by: {title: "Arsinq", url: "https://www.arsinq.com/"}
-finding: "Every accepted language recovery in this sample had a readable parallel or key, including names, or a known language or close relative, usually both. Names were the usual way in. No agent advantage has been demonstrated."
+aim: "Explore how the deciphered scripts were cracked, what evidence the decipherers had to work with (parallel texts, proper names, a known or related language), and which open problems a tool-using AI agent could help with. The open cases are sorted by the kind of checkable task they offer; no agent was run on any of them."
+prompted_by: {title: "Ars Inquirendi, Oxford, 20–22 November 2026", url: "https://www.arsinq.com/", background: "While preparing for Ars Inquirendi in Oxford (20–22 November 2026), I asked what a tool-using AI agent could contribute to deciphering ancient scripts."}
+finding: "Every accepted language recovery in this sample had a readable parallel text or key, often names, or a known language or close relative, usually both; names were the usual way in. Most open scripts are held back by missing evidence, not by a lack of labour. An agent could help with narrow, checkable tasks, such as applying a published proposal as fixed rules to texts its authors did not use; no agent was run, so no advantage has been shown."
 time_taken: "Initial survey measured from 14:12:35 UK on 19 November; source-review and council revisions followed. Council revision timing is recorded separately; reviewer time and usage were not supplied."
 human_time: "No additional human research timed in the initial compilation; coordinator commissioned the independent review and revision. Human commissioning/reading time not measured."
 tools: ["Codex (gpt-6.1-sol)", "Gemini 4 Neon (coordinator-commissioned source review)", "Web search and primary-source retrieval", "Python and uv", "Vega-Lite and vl-convert"]

@@ -4,9 +4,9 @@ title: Could AI control more wealth by 2035 than humans do today?
 date: 2026-11-17
 shortlink: rs-xcfa
 author: Dominik Lukeš
-aim: "Check whether AI could plausibly control more wealth by 2035 than humans do today."
-prompted_by: {title: "davidad's prediction about AI and wealth", url: "https://x.com/davidad"}
-finding: "2035 is plausible as an aggressive scenario for delegated capital allocation. Historical transitions do not establish a global wealth crossover or support almost-sure confidence."
+aim: "Explore whether 2035 is a plausible date for AI to control more wealth than humans control today. A prediction cannot be verified, so the snack defines what would count as effective control and as wealth, and looks at how fast earlier handovers of economic functions to machines went, among them factory electrification, automatic telephone switching, index funds and Brazil's Pix payment system."
+prompted_by: {title: "davidad's prediction about AI and wealth", url: "https://x.com/davidad", background: "A post by davidad predicts: “By 2050, more wealth will be under effective AI control than is currently under human control, almost surely.” I replied: “My timeline for that is 2035 for my definition of 'effective' and 'wealth' at least.” The original post's date and URL could not be found, so the link goes to davidad's profile."}
+finding: "2035 is plausible as an aggressive scenario, if AI is given discretion over investment decisions within human mandates. Machines have taken over particular functions within months where a shared system was ready, while installed systems took decades to convert. Neither pattern shows that AI will control more net wealth than humans control today, or justifies “almost surely”."
 time_taken: "14.9 minutes from start to the first complete draft and usage snapshot; publication checks followed"
 human_time: "A few minutes to specify the question and supply the earlier work (estimate); the earlier exploration is additional, unmeasured time."
 tools: ["Codex (gpt-6.1-sol)", Web search, Python, Poppler, Vega-Lite, vl-convert]

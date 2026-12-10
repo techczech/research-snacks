@@ -13,9 +13,9 @@
     "corpus-linguistics",
     "monetary-policy"
   ],
-  "aim": "Check whether political hawks and doves never acquire other bird behaviour, especially hawks hunting or killing doves, and whether most public metaphors are elaborated.",
-  "prompted_by": {"title": "Why don't metaphorical hawks kill metaphorical doves? (2011 post)", "url": "https://metaphorhacker.net/2011/04/why-dont-metaphorical-hawks-kill-metaphorical-doves/"},
-  "finding": "Partly. My 2011 post overstated the lack of elaboration: feathers, calls, flight and a chase image existed. Killing or eating political doves remains unfound here, and the claim about most metaphors is untested.",
+  "aim": "Check my 2011 claim that the political metaphor of hawks and doves never extended beyond aggression and peacefulness, and in particular that hawks never hunt or kill doves. Also check the comparison the post made: that “most metaphors in public discourse get dissected every which way”.",
+  "prompted_by": {"title": "Why don't metaphorical hawks kill metaphorical doves? (2011 post)", "url": "https://metaphorhacker.net/2011/04/why-dont-metaphorical-hawks-kill-metaphorical-doves/", "background": "In a post on 3 April 2011 I asked why political hawks never hunted or killed political doves. I said I had searched without finding an extension of the metaphor beyond aggression and peacefulness, and contrasted it with metaphors that are elaborated, such as Iraq as Vietnam, Saddam as Hitler and Sarah Palin's crosshairs. The post reported the search but gave no sources, queries or counts."},
+  "finding": "Partly. My 2011 post overstated the lack of elaboration: before 2011, political hawks and doves already cooed, fluttered, changed plumage, grew talons and chased each other. No political hawk killing or eating a political dove was found, and the claim about most metaphors was not tested.",
   "time_taken": "24.1 minutes of recorded research and drafting on 19 November 2026; later verification and publication excluded.",
   "human_time": "Estimated zero minutes of additional human research during the recorded run; time preparing the question and brief was not measured.",
   "tools": [

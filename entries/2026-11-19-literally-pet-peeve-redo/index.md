@@ -6,9 +6,9 @@ shortlink: rs-zdan
 author: Dominik Lukeš
 category: linguistics
 tags: [linguistics, corpus-linguistics, English-usage, literally, retrospective]
-aim: "Check how much of my 2011 argument about “literally” survives a new look at the evidence."
-prompted_by: {title: "Literally: triumph of pet peeve over matter (2011 post)", url: "https://metaphorhacker.net/2011/02/literally-triumph-of-pet-peeve-over-matter/"}
-finding: "Partly. I was right about established emphatic usage and overlapping functions, and too categorical about register and grammar. The old frequency comparisons and claims about confusion remain unproved."
+aim: "Check how much of my 2011 argument about “literally” survives a new look at the evidence: that it is primarily an intensifier and secondarily a disambiguator, that the emphatic use is established in edited English, and that complaints about overuse and confusion lacked evidence."
+prompted_by: {title: "Literally: triumph of pet peeve over matter (2011 post)", url: "https://metaphorhacker.net/2011/02/literally-triumph-of-pet-peeve-over-matter/", background: "In a post on 23 February 2011 I took on a common pet peeve, the complaint that people misuse “literally”. I wrote: “‘Literally’ is primarily an intensifier and secondarily a disambiguator.” I backed this with three corpora, collections of text that can be searched word by word (the BNC, COCA and TIME), and with Google search-result estimates. The post kept examples and some counts, but not the full searches behind them."}
+finding: "Partly. Emphasis is common in new samples, including in statements presented as true, and the emphatic use goes back to the eighteenth century. But I was too categorical about grammar and about formal writing, my Google counts could not rank annoyance, and the claims about frequency trends and confusion remain unproved."
 time_taken: '21.4 minutes to the research and draft snapshot on 19 November 2026; later clean-clone, release and publication checks excluded.'
 human_time: 'Not measured. Estimated at 5–10 minutes to select the post and prepare the research brief; no human annotation or review was supplied during this run.'
 tools: ['Codex (gpt-6.1-sol)', Python, 'Sketch Engine API', 'Google Books Ngram Viewer', Vega-Lite]

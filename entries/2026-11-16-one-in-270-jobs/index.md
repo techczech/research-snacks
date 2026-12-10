@@ -4,9 +4,9 @@ title: Is only 1 of 270 jobs from 1950 obsolete?
 date: 2026-11-16
 shortlink: rs-ukxd
 author: Dominik Lukeš
-aim: "Check whether only 1 of the 270 jobs in the 1950 US census is now obsolete."
-prompted_by: {title: "Post by Ethan Mollick on 1950 jobs", url: "https://x.com/emollick/status/2122176524610884061"}
-finding: "Partly. The number comes from a paper that counted jobs eliminated by automation, not jobs that are obsolete. At least 15 more 1950 jobs are gone, many more collapsed, and most of today's work did not exist in 1950, so the figure understates how much work has changed."
+aim: "Check Ethan Mollick's claim that only 1 of the 270 jobs in the 1950 US census is now obsolete, and the use he makes of it as evidence that people working in the West have lived through a stable period. The check traces where the number comes from, counts in census data which 1950 jobs disappeared or collapsed, and looks at the new work that a list of 1950 jobs cannot show."
+prompted_by: {title: "Post by Ethan Mollick on 1950 jobs", url: "https://x.com/emollick/status/2122176524610884061", background: "On 16 November 2026 Ethan Mollick posted: “I think often about the fact that almost everyone working in the West has lived in a quite stable socio-technical period”. As evidence he gave: “Only 1 job out of 270 in the 1950 census is now obsolete (elevator operator)”. The post gave no source for the number, and the job list is its evidence for the claim about stability."}
+finding: "No. The number comes from a paper that counted the jobs eliminated by automation, not the jobs that are obsolete, and the paper itself says many 1950 occupations were eliminated for other reasons. In census data at least 15 more 1950 jobs are gone or nearly gone and many more collapsed, and most of today's work did not exist in 1950, so the period does not look stable."
 time_taken: About 30 minutes from question to charts; 45 with the first follow-up; about an hour more for the revision with the 1972 film
 human_time: About 5 minutes (registering for a free IPUMS account), plus reading the outputs and steering
 tools: ["Claude Code (Claude Opus 5.5, with Claude Sonnet 5.5 and Claude Haiku 5.5 subagents)", IPUMS USA API, Python, yt-dlp]
