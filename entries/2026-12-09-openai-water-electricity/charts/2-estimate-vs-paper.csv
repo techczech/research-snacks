@@ -1,5 +1,0 @@
-label,source,wh_per_query,low_250_tokens,high_1000_tokens
-OpenAI median,OpenAI measurement,0.33,,
-Price-based estimate (500 output tokens),Price-based estimate,2.11,1.05,4.21
-OpenAI 90th percentile,OpenAI measurement,2.7,,
-OpenAI mean,OpenAI measurement,2.9,,

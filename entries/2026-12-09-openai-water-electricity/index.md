@@ -1,17 +1,17 @@
 ---
 id: 2026-12-09-openai-water-electricity
-title: How far off was an estimate of AI electricity from API prices?
+title: How much electricity does an AI model use? An estimate from its price
 date: 2026-12-09
 shortlink: rs-aq53
 author: Dominik Lukeš
-time_taken: "About an hour of agent time: the research run took about 10 minutes (22:05 to 22:15 UK time on 9 December) and the build, two independent reviews, three cold reads and the revisions about 55 minutes (22:43 to about 23:40)"
-human_time: "Estimated at 5 minutes of Dominik's time: two questions and one yes (not measured)"
-tools: [Claude Code (Claude Sonnet 5.5), Claude Opus 5.5 (writer), Claude Haiku 5.5 (cold reader), Codex (GPT-6.2 Sol; research and independent review), Python, Vega-Lite]
-data_sources: [OpenAI Inference Water and Energy Use (2026), OpenAI GPT-5.6 launch and July price update, US EIA Electric Power Monthly Tables 5.3 and 5.6.A, NVIDIA DGX B200 user guide, Lenovo Press LP2368, Anthropic PBC final prospectus (424B4)]
-aim: "Compare the estimate of AI electricity we made on 2 December from API prices, about 2.1 watt-hours for a 500-token answer from Claude Opus 5.5, with OpenAI's measured figures for ChatGPT and Codex. Then work out what the electricity in a query costs, how it compares with hardware in a model of one GPU server, and whether OpenAI's paper can say anything about any model's margin."
-prompted_by: {title: "OpenAI, Inference Water and Energy Use (9 December 2026)", url: "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf", background: "On 9 December 2026 OpenAI published a technical paper, Inference Water and Energy Use, with a post summarising it. It reports the electricity and water used by ChatGPT and Codex queries in July 2026: 0.33 watt-hours for the median query and 2.9 for the mean. A week earlier, for a talk to engineers, we had estimated AI electricity by working backwards from the API price, so the paper gave published figures to set that estimate against."}
-finding: "Partly. The estimate is in the right range: 2.1 watt-hours for a 500-token answer sits between OpenAI's median query (0.33) and mean (2.9). But the paper has no figures per model or per token, so it cannot test the estimate, and the comparison moves with the assumed answer length. A median query's electricity costs about 0.003 US cents, hardware in the server model costs far more than its electricity, and no model's margin can be worked out from the paper."
-summary: "On 2 December we estimated AI electricity from API prices, assuming an 80% margin and electricity at 10% of serving costs: about 2.1 watt-hours for a 500-token answer from Claude Opus 5.5. OpenAI's new paper puts ChatGPT and Codex queries at 0.33 watt-hours (median) and 2.9 (mean). The estimate is in range, but the paper has no per-model data to test it, or to give any model's margin."
+time_taken: "About 50 minutes of agent time on 10 December (16:03 to about 16:50 UK time), with two independent models built in parallel in about 11 minutes; the first version on 9 December took about an hour more"
+human_time: "Estimated at 5 minutes of Dominik's time: the reframing and a request for independent models (not measured)"
+tools: [Claude Code (Claude Opus 5.5; model, page build), Claude Fable 5.2 (independent model), Codex (GPT-6.2 Astra; independent model), Claude Opus 5.5 (writer), Python, Vega-Lite]
+data_sources: [OpenAI Inference Water and Energy Use (2026), API price pages of Anthropic, Google and OpenAI (10 December 2026), US EIA Electric Power Monthly Tables 5.3 and 5.6.A, NVIDIA DGX B200 user guide, Lenovo Press LP2368, Anthropic PBC final prospectus (424B4), OpenAI usage paper (Chatterji et al. 2025), OpenAI revenue and user announcements (2026)]
+aim: "Estimate how much electricity any AI model uses from its API price. The price is split into the provider's serving cost, the electricity share of that cost and the price of electricity, each with a range. OpenAI's measured electricity for ChatGPT and Codex then checks the result, and the estimate is applied to 13 models from Anthropic, Google and OpenAI. Two other modellers built their own versions of the same estimate, and their results are shown beside this one."
+prompted_by: {title: "OpenAI, Inference Water and Energy Use (9 December 2026)", url: "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf", background: "On 9 December 2026 OpenAI published a technical paper, Inference Water and Energy Use, with the electricity used by ChatGPT and Codex queries in July 2026: 0.33 watt-hours for the median query and 2.9 for the mean. It gives no figures for any single model, and none for API traffic. On 2 December, for a talk to engineers, we had estimated a model's electricity by working backwards from its API price. OpenAI's mean gives a measured figure to check that kind of estimate against, and so to estimate, with an interval, the electricity of any model that has a published price."}
+finding: "Yes. From its price, Claude Opus 5.5 uses an estimated 2.0 kWh per million output tokens (90% interval 0.68 to 5.8). Any model's API use comes to about 0.10 kWh of electricity per dollar spent (0.04 to 0.23). OpenAI's measured figures narrow that interval from 13-fold to 5.5-fold without moving its centre."
+summary: "A model's electricity can be estimated from its API price: the share of the price that pays for serving, times the share of serving cost that is electricity, divided by the price of electricity. Checked against OpenAI's measured figures for ChatGPT and Codex, this gives about 0.10 kWh per dollar of API spend (90% interval 0.04 to 0.23) and 2.0 kWh per million output tokens for Claude Opus 5.5 (0.68 to 5.8). Our 2 December figure of 4.21 is high but inside the interval."
 references:
   - type: report
     authors: [Steven Chun, Robert Donnelly, Ali Mohammad, Renaud Gaubert]
@@ -30,17 +30,38 @@ references:
     title: Pricing (Claude API documentation)
     url: https://platform.claude.com/docs/en/about-claude/pricing
   - type: webpage
+    authors: [Google]
+    corporate: true
+    title: Gemini API pricing
+    url: https://ai.google.dev/gemini-api/docs/pricing
+  - type: webpage
+    authors: [OpenAI]
+    corporate: true
+    title: API pricing
+    url: https://platform.openai.com/docs/pricing
+  - type: webpage
     authors: [OpenAI]
     corporate: true
     title: GPT-5.6 launch
     date: 2026-07-09
     url: https://openai.com/index/gpt-5-6/
-  - type: webpage
-    authors: [OpenAI]
+  - type: report
+    authors: [Anthropic PBC]
     corporate: true
-    title: GPT-5.6 pricing update
-    date: 2026-07-30
-    url: https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/
+    title: Final prospectus (Form 424B4)
+    date: 2026-11-19
+    url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  - type: webpage
+    authors: [Lenovo Press]
+    corporate: true
+    title: "LP2368, On-Premise vs Cloud: Generative AI Total Cost of Ownership, 2026 edition"
+    year: 2026
+    url: https://lenovopress.lenovo.com/lp2368-on-premise-vs-cloud-generative-ai-total-cost-of-ownership-2026-edition
+  - type: webpage
+    authors: [NVIDIA]
+    corporate: true
+    title: DGX B200 user guide, power specifications
+    url: https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html#power-specifications
   - type: dataset
     authors: [US Energy Information Administration]
     corporate: true
@@ -53,241 +74,254 @@ references:
     title: Electric Power Monthly, Table 5.6.A
     date: 2026-11-24
     url: https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_06_a
-  - type: webpage
-    authors: [NVIDIA]
-    corporate: true
-    title: DGX B200 user guide, power specifications
-    url: https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html#power-specifications
-  - type: webpage
-    authors: [Lenovo Press]
-    corporate: true
-    title: "LP2368, On-Premise vs Cloud: Generative AI Total Cost of Ownership, 2026 edition"
-    year: 2026
-    url: https://lenovopress.lenovo.com/lp2368-on-premise-vs-cloud-generative-ai-total-cost-of-ownership-2026-edition
   - type: report
-    authors: [Anthropic PBC]
+    authors: [Chatterji, Cunningham, Deming, Hitzig, et al.]
+    title: How People Use ChatGPT
+    year: 2025
+    url: https://cdn.openai.com/pdf/a253471f-8260-40c6-a2cc-aa93fe9f142e/economic-research-chatgpt-usage-paper.pdf
+  - type: webpage
+    authors: [OpenAI]
     corporate: true
-    title: Final prospectus (Form 424B4)
-    date: 2026-11-19
-    url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+    title: Accelerating the next phase of AI
+    date: 2026-03-31
+    url: https://openai.com/index/accelerating-the-next-phase-ai/
+  - type: webpage
+    authors: [Sarah Friar]
+    title: A business that scales with the value of intelligence
+    date: 2026-01-18
+    url: https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/
+  - type: webpage
+    authors: [Bloomberg]
+    corporate: true
+    title: OpenAI third-quarter revenue soars nearly 50% to $10 billion
+    url: https://news.bloombergtax.com/private-equity/openai-third-quarter-revenue-soars-nearly-50-to-10-billion
+  - type: report
+    authors: [Elsworth et al.]
+    title: Measuring the environmental impact of delivering AI at Google Scale
+    year: 2025
+    url: https://arxiv.org/abs/2508.15734
 ---
 
-## The claim
+## The question
 
-### What was assumed
+### What is estimated
 
-For a talk to engineers on 2 December, we estimated how much electricity an AI answer uses by working backwards from the API price, the price developers pay per million tokens. A token is a fragment of a word: the unit models read and write, and the unit they are charged by. The estimate rested on three assumptions:
+Can the electricity used by any provider's AI model be estimated from its API price? The API price is what developers pay to use a model directly, quoted per million tokens. A token is a fragment of a word: the unit models read and write, and the unit they are charged by. Output tokens are the ones a model generates, reasoning included, and they cost more than input tokens.
 
-- about 20% of the price is the provider's cost of serving the model (a gross margin of 80%, taken from press reports);
-- electricity is about 10% of that cost;
-- electricity costs $0.095 per kilowatt-hour (kWh, 1,000 watt-hours).
+On 2 December we estimated Claude Opus 5.5's electricity this way, from its [price](https://platform.claude.com/docs/en/about-claude/pricing) of $20 per million output tokens: 4.21 kWh (kilowatt-hours) per million output tokens. This page turns that single calculation into an estimate with a range for 13 models, and checks it against the electricity OpenAI measured for ChatGPT and Codex.
 
-### What the first calculation gave
+### From price to electricity
 
-Claude Opus 5.5 cost [$20 per million output tokens](https://platform.claude.com/docs/en/about-claude/pricing), the tokens a model generates, reasoning included (called answer tokens on this page). The calculation was $20 × 0.20 × 0.10 ÷ $0.095 = 4.21 kWh per million answer tokens. For an answer of 500 tokens, a length assumed rather than measured, that is about 2.1 watt-hours (Wh). Put another way, the assumptions make electricity 2% of the price.
+The estimate rests on one chain. Part of every dollar a provider earns pays for serving the model; the rest is gross margin, the share of revenue left after the cost of serving customers. Part of the serving cost is electricity. Dividing the money spent on electricity by the price of electricity gives the electricity itself:
+
+> electricity per dollar of API spend (kWh per $) = (1 − gross margin) × electricity share of serving cost ÷ price of electricity
+
+A model's electricity is then that figure times its price. For a million output tokens, the price used is the output price only, as in the 2 December estimate. For a whole query, it is the bill for a reference query of 1,000 input and 500 output tokens at list prices, with no caching.
+
+The 2 December estimate used one value for each link: $20 × (1 − 0.80) × 0.10 ÷ $0.095 = 4.21 kWh per million output tokens, or 0.21 kWh per dollar. Here each link gets a range instead, and OpenAI's figures check the result.
 
 ## The answer
 
 ### In short
 
-The estimate is in the right range, but OpenAI's paper cannot say how accurate it is. At 2.1 Wh for a 500-token answer, it sits between OpenAI's median query (0.33 Wh, the one in the middle) and its mean (2.9 Wh, the plain average) for ChatGPT and Codex. The paper gives no figures per model or per token, so there is no like-for-like comparison, and the result moves with the assumed answer length: at 1,000 tokens the estimate is above OpenAI's mean.
+Claude Opus 5.5 uses an estimated 2.0 kWh per million output tokens, with a 90% interval of 0.68 to 5.8 kWh. A 90% interval is the range the estimate gives a 90% chance of holding the true value: 5% below it, 5% above. For any model, API use comes to about 0.10 kWh per dollar (0.04 to 0.23). A query of 1,000 input and 500 output tokens to a model priced like Claude Sonnet 5.5 or GPT-6.2 Sol uses about 0.7 Wh (watt-hours; a kilowatt-hour is 1,000 of them).
 
-Electricity is a small part of the price. A median query's electricity costs about three thousandths of a US cent. Against an example bill of 500 input and 500 output tokens at OpenAI's GPT-5.6 prices, that is 0.2% to 4.6%, the same order as the 2% the estimate assumed, though the two are calculated on different bills. The paper cannot give any model's margin, because it has no costs or revenue by model. Anthropic's prospectus gives a company-wide gross margin of 85.5% for the nine months to September 2026, above the 80% the estimate assumed.
+The 2 December figure of 4.21 kWh for Claude Opus 5.5 is high, but inside the interval. The main reason it is high is its 10% electricity share of serving cost, against 4% to 6% in a model of one GPU server (below).
 
+![Infographic: Claude Opus 5.5 uses an estimated 2.0 kWh per million output tokens (90% interval 0.68 to 5.8); any model about 0.10 kWh per dollar of API spend (0.04 to 0.23); OpenAI's figures narrow the 90% interval from 13-fold to 5.5-fold](charts/1-headline.png)
 
-## What OpenAI measured
+**How this was calculated.** The model draws 400,000 sets of values for every assumption on this page and weights each set by how well it reproduces OpenAI's measured mean query (below). The Opus figure is the weighted median, 5th and 95th percentile of electricity per dollar × a model's own factor × $20. The per-dollar figure is the same for electricity per dollar alone. The interval width is the 95th percentile divided by the 5th, before weighting (13.3) and after (5.46).
 
-### The paper
+### What OpenAI's figures add
 
-On 9 December 2026 OpenAI published a technical paper, [Inference Water and Energy Use](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf), by Steven Chun, Robert Donnelly, Ali Mohammad and Renaud Gaubert, and a post summarising it, [How much water and electricity does AI use?](https://openai.com/index/how-much-water-and-electricity-does-ai-use/). Both report the electricity and water used by ChatGPT and Codex (OpenAI's chat and coding products) in July 2026. A "query" in the paper is one user interaction together with all the requests needed to answer it, possibly across several models (Section 3.1.3). The headline is the median query, the one in the middle: half of all queries used less. It used 0.33 watt-hours (Wh) of electricity, which the paper puts at "about 15 seconds of TV watching". A watt-hour is the energy a device drawing one watt uses in an hour; the paper's illustrative TV draws 81 watts. The mean query, the plain average, used 2.9 Wh, "about 2 minutes and 9 seconds" of TV. The post explains the gap: the two differ "because a small share of long, demanding jobs … use a lot more power than the typical query. This brings the average up, in some cases even above the 90th percentile." For water, the paper estimates that the median query consumed 0.002 millilitres (mL) at the data centre ("about the volume of a sesame seed") and 0.91 mL in generating its electricity at US sites; that second figure counts evaporation from hydropower reservoirs, and counting hydropower as zero gives 0.55 mL, with the true value expected between the two (Section 4.1).
+OpenAI's figures narrow the estimate without moving its centre. Before checking against them, electricity per dollar of API spend has a median of 0.104 kWh and a 90% interval from 0.027 to 0.358, 13-fold from bottom to top. After, the median is 0.0995 and the interval runs from 0.0425 to 0.232, 5.5-fold. In what follows, "prior" means the estimate before checking against OpenAI's figures, and "posterior" the estimate after.
 
-The paper's method (Sections 3.1 to 3.5) starts from a 0.1% sample of ChatGPT and Codex user interactions in July 2026, including text, image and audio. Each sampled interaction was traced to the requests it triggered and the servers that handled them. The energy of the GPUs (the chips that run the models) was measured directly every hour for each engine, a deployment of accelerators serving a model, and assigned to the requests the engine served in proportion to their active tokens, so a per-query figure is an allocation, not a meter reading. A token is a fragment of a word: the unit models read and write, and the unit APIs charge by. Active tokens are the uncached context (text the system had to process afresh) plus the generated tokens, including reasoning. The paper then scaled GPU energy up to all the site's computing equipment (processors, memory, networking, spare and idle machines) and applied each site's or region's power usage effectiveness (PUE), the ratio of a data centre's total electricity to what its computing equipment uses, to add cooling and electrical losses. Codex queries were underrepresented in the sample and were upweighted, with ChatGPT downweighted (Section 3.4). The energy and water dataset used data from three cloud providers and covered "over 27%" of OpenAI's inference capacity (the servers that answer users). An external reviewer, John Bistline, reviewed the method (Section 3.5) without access to the data or code; the review did not verify the results independently.
+What OpenAI's figures pin down is the product of the three links, electricity per dollar, and not each link separately. A higher margin with a higher electricity share predicts the same electricity per dollar as a lower margin with a lower share, and OpenAI's figures cannot tell the two apart. The ranges on the margin, the electricity share and the price of electricity therefore barely change, while the range on their product narrows.
 
-![Infographic of OpenAI's July 2026 figures per query: median 0.33 Wh, 90th percentile 2.7 Wh, mean 2.9 Wh, median water 0.002 mL at the data centre and 0.91 mL to generate the electricity at US sites](charts/1-headline.png)
+## Estimates by model
 
-**How this was calculated.** The figures are transcribed from Table 1 and Section 4 of OpenAI's paper, which covers a sample of ChatGPT and Codex queries from July 2026. Electricity is facility electricity: the servers plus cooling, electrical losses and idle equipment. Each figure is computed separately for each measure, so the medians describe different distributions and cannot be added. Water used to generate the electricity covers US sites only.
+### Per million output tokens
 
+The estimate scales with price, so models at the same price get the same estimate. Claude Fable 5.2 and GPT-6.2 Astra, both at $40 per million output tokens, come out at 4.0 kWh per million output tokens. Claude Haiku 5.5 and GPT-6 Luna, both at $0.50, come out at 0.050 kWh. The 2 December figure for Claude Opus 5.5 is marked on the chart.
 
-### The figures per query
+![Dot and range chart of estimated electricity per million output tokens for 13 models, from Claude Fable 5.2 and GPT-6.2 Astra at 4.0 kWh down to GPT-6 Luna and Claude Haiku 5.5 at 0.05 kWh, with the 2 December figure of 4.21 for Claude Opus 5.5 marked](charts/3-models.png)
 
-OpenAI's typical query is small, but the mean is higher than the 90th percentile. The 90th percentile is the level that nine in ten queries stay at or below: 2.7 Wh. The mean is 2.9 Wh, 8.8 times the median and above the 90th percentile; the post attributes this to long, demanding jobs, and the three statistics alone cannot show how much of the electricity those jobs account for. The table separates IT electricity, used by the computing equipment itself, from facility electricity, which adds cooling and electrical losses.
+**How this was calculated.** For each model: electricity per dollar × the model's own factor × its output price per million tokens, in kWh. Each model's factor is drawn separately, so models at the same price differ slightly by chance. The dot is the posterior median and the line the 90% interval. Prices are the providers' list prices on 10 December 2026; GPT-5.6 Sol is at its [July 2026 price](https://openai.com/index/gpt-5-6/), the month OpenAI measured.
 
-| Per query | Median | 90th percentile | Mean |
+The table gives both measures for every model: electricity per million output tokens, and per reference query of 1,000 input and 500 output tokens. Prices are from the [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), [Google](https://ai.google.dev/gemini-api/docs/pricing) and [OpenAI](https://platform.openai.com/docs/pricing) price pages.
+
+| Model | Price per million tokens, input / output | kWh per million output tokens, median (90% interval) | Wh per reference query, median (90% interval) |
 |---|---:|---:|---:|
-| Facility electricity | 0.33 Wh | 2.7 Wh | 2.9 Wh |
-| IT electricity (part of the above) | 0.25 Wh | 2.5 Wh | 2.5 Wh |
-| Water consumed at the data centre | 0.002 mL | 1.0 mL | 0.97 mL |
-| Water consumed generating the electricity, US sites only | 0.91 mL | 11 mL | 11 mL |
+| Claude Fable 5.2 | $8 / $40 | 4.0 (1.37–11.7) | 2.8 (0.96–8.2) |
+| GPT-6.2 Astra | $8 / $40 | 3.97 (1.35–11.6) | 2.78 (0.95–8.1) |
+| GPT-5.6 Sol, July 2026 | $5 / $30 | 2.98 (1.02–8.64) | 1.98 (0.68–5.76) |
+| Gemini 4 Carbon | $4 / $20 | 2.0 (0.68–5.82) | 1.40 (0.47–4.08) |
+| Claude Opus 5.5 | $4 / $20 | 1.99 (0.68–5.81) | 1.39 (0.48–4.06) |
+| Gemini 4 Neon | $3 / $15 | 1.5 (0.51–4.39) | 1.05 (0.36–3.07) |
+| GPT-6.2 Sol | $2 / $10 | 1.0 (0.34–2.89) | 0.70 (0.24–2.02) |
+| Claude Sonnet 5.5 | $2 / $10 | 0.99 (0.34–2.92) | 0.70 (0.24–2.04) |
+| Gemini 4 Hydrogen | $1.50 / $7.50 | 0.745 (0.255–2.2) | 0.52 (0.18–1.54) |
+| GPT-6.1 Terra | $1 / $5 | 0.50 (0.17–1.46) | 0.35 (0.12–1.02) |
+| Gemini 3.8 Flash, price until 31 December 2026 | $0.75 / $3.75 | 0.373 (0.128–1.09) | 0.26 (0.09–0.76) |
+| GPT-6 Luna | $0.10 / $0.50 | 0.050 (0.017–0.147) | 0.035 (0.012–0.10) |
+| Claude Haiku 5.5 | $0.10 / $0.50 | 0.050 (0.017–0.145) | 0.035 (0.012–0.10) |
 
-**How this was calculated.** Transcribed from Table 1 (printed p. 11) and Section 4 of the [paper](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf#page=11). Each figure is reported separately for its own measure, so one row's median cannot be added to another's: the sum of medians is not the median of the sums, and the rows cover different sites. Water figures are modelled estimates of water consumed; the paper could not always separate withdrawals from consumption and says the 0.002 mL onsite median may include domestic withdrawals; the 0.91 mL counts reservoir evaporation for hydropower, and treating hydropower as zero gives 0.55 mL (Section 4.1).
+**How this was calculated.** Posterior median and 90% interval for each model, from the same draws as the chart above. The kWh column uses the output price only. The Wh column multiplies electricity per dollar and the model's factor by the bill for 1,000 uncached input and 500 output tokens at list prices, (1,000 × input price + 500 × output price) ÷ 1,000,000 dollars, and converts kWh to Wh.
 
-### What the figures leave out
+### Per query
 
-The paper's figures cover inference (answering users) for ChatGPT and Codex only. API traffic, the queries developers send directly to OpenAI's models, is excluded; the paper says it is under 10% of total token volume. So are post-training and fine-tuning, onsite or backup generation, and the making of chips, buildings and devices. The paper gives a separate figure for pretraining (the original training run) of one recent model and recommends against adding it to the inference figures. It has no results for any named model, no traffic mix by model, and no median count of input, cached or output tokens. It gives no number for the fleet's PUE. Its figure is each query's allocated share of the site's electricity, including idle equipment, and is not the extra electricity one more query would take.
+For a single query, the estimates sit on both sides of the two published medians. OpenAI's median ChatGPT or Codex query used 0.33 Wh in July 2026. Google's median Gemini Apps text prompt used 0.24 Wh ([Elsworth et al. 2025](https://arxiv.org/abs/2508.15734)). Those are the middle queries of each product's real traffic, while the estimates here are for one fixed query of 1,000 input and 500 output tokens. Mid-priced models such as GPT-6.2 Sol and Claude Sonnet 5.5 come out at 0.70 Wh for that query. The cheapest, Claude Haiku 5.5 and GPT-6 Luna at $0.50 per million output tokens, come out at 0.035 Wh, hundredths of a watt-hour.
 
-## How close was the estimate?
+![Dot and range chart of estimated electricity for one query of 1,000 input and 500 output tokens for 13 models, from 2.8 Wh for Claude Fable 5.2 and GPT-6.2 Astra to 0.035 Wh for GPT-6 Luna and Claude Haiku 5.5, with lines at OpenAI's median of 0.33 Wh and Google's of 0.24 Wh](charts/4-reference-query.png)
 
-### The estimate against OpenAI's figures
+**How this was calculated.** The Wh column of the table above: posterior median and 90% interval for a query of 1,000 uncached input and 500 output tokens at each model's list price. The two dashed lines are published medians per query, OpenAI's from Table 1 of its paper and Google's from Elsworth et al. (2025).
 
-The assumed answer length decides whether the estimate looks high or low. To compare, the estimate is turned into Wh per query: 4.21 kWh per million answer tokens is 4.21 Wh per thousand, so a query with N answer tokens comes to 4.21 × N ÷ 1,000 Wh. OpenAI's figures can be turned the other way: hold N fixed and charge all of a query's facility electricity, including the work of reading the prompt, to its answer tokens. At 500 tokens OpenAI's median becomes 0.33 × 1,000 ÷ 500 = 0.66 kWh per million answer tokens. The 500 is a stipulated number of billable output tokens, reasoning included, and not the visible length of an answer.
+## How the estimate is built
 
-| Assumed answer tokens per query | Estimate per query | OpenAI median / 90th percentile / mean, per million answer tokens | Estimate ÷ median | Estimate ÷ 90th percentile | Estimate ÷ mean |
-|---:|---:|---|---:|---:|---:|
-| 250 tokens | 1.05 Wh | 1.32 / 10.8 / 11.6 kWh | 3.19 | 0.39 | 0.36 |
-| 500 tokens | 2.11 Wh | 0.66 / 5.4 / 5.8 kWh | 6.38 | 0.78 | 0.73 |
-| 1,000 tokens | 4.21 Wh | 0.33 / 2.7 / 2.9 kWh | 12.76 | 1.56 | 1.45 |
+### Before checking: three links with ranges
 
-**How this was calculated.** The estimate is $20 × 0.20 × 0.10 ÷ $0.095 = 4.2105 kWh per million answer tokens, which is 4.2105 × N ÷ 1,000 Wh for N answer tokens (kWh per million is Wh per thousand). OpenAI's Table 1 values are converted the other way, kWh per million = Wh × 1,000 ÷ N, charging all facility electricity to the answer tokens. Each ratio is the estimate divided by OpenAI's statistic at that length, from the unrounded estimate.
+Each link in the chain gets a median and a 90% range, set from published figures. Multiplying them out over many random draws gives the prior for electricity per dollar: a median of 0.104 kWh, with 90% of draws between 0.027 and 0.358.
 
-![Bar chart of electricity per query: OpenAI median 0.33 Wh, 90th percentile 2.7 Wh, mean 2.9 Wh, and the price-based estimate at 2.11 Wh for a 500-token answer with a range line from 1.05 to 4.21 Wh](charts/2-estimate-vs-paper.png)
+| Link | Median | 90% range | Basis |
+|---|---:|---:|---|
+| Gross margin | 80% | 56% to 93% | Anthropic's [final prospectus](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) (19 November 2026) gives revenue of $33.242bn and cost of revenue of $4.812bn for the nine months to September 2026, a gross margin of 85.52% (pp. F-8, F-41); for the 2025 financial year, 39.52%. The range is centred a little below the filed company figure, with a long lower tail. |
+| Electricity share of serving cost | 4.5% | 2% to 10% | A model of one owned server with eight NVIDIA B200 GPUs ([Lenovo's price](https://lenovopress.lenovo.com/lp2368-on-premise-vs-cloud-generative-ai-total-cost-of-ownership-2026-edition) $550,475.10; [NVIDIA's](https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html#power-specifications) maximum power 14.3 kW) puts electricity at 3.94%, 4.21% and 6.46% of the hourly cost in three scenarios. Renting from a cloud and other items in the cost of revenue lower it. The 2 December estimate used 10%. |
+| Price of electricity | $0.085 per kWh | $0.055 to $0.13 | US industrial averages from the Energy Information Administration: 9.77 cents for the US in July 2026 ([Table 5.3](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_03)); 6.81 cents in Tennessee and 24.17 cents in California in September 2026 ([Table 5.6.A](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_06_a)). |
 
-**How this was calculated.** The blue bars are OpenAI's Table 1 figures. The orange bar is the estimate at a 500-token answer (4.2105 kWh per million × 500 ÷ 1,000 = 2.11 Wh); its line is a sensitivity to the assumed answer length, running from 250 tokens (1.05 Wh) to 1,000 tokens (4.21 Wh). It does not show the lower and upper cases of the estimate's inputs.
+**How this was calculated.** The medians, ranges and bases are from `data/priors.csv` in the data package. The margin is drawn from a logit-normal distribution and the other two from lognormal distributions, each set so that its median and 5th and 95th percentiles match the table. The three server scenarios are in `expected/electricity-share-basis.csv`.
 
-On the unrounded chain the estimate equals OpenAI's median at about 78 answer tokens, its 90th percentile at about 641 and its mean at about 689; for whole-token lengths it lies strictly between median and mean from 79 to 688 tokens. These are only the lengths at which the numbers coincide; none is a measured property of any workload.
+### After checking: OpenAI's measured mean
 
-### What moves the estimate
+The check works by turning OpenAI's figures into electricity per dollar for ChatGPT and Codex. OpenAI's [paper](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf) and [post](https://openai.com/index/how-much-water-and-electricity-does-ai-use/) give a mean of 2.9 Wh per ChatGPT or Codex query in July 2026 (the median was 0.33 and the 90th percentile 2.7). This is facility electricity: the servers plus cooling and idle equipment. API traffic is left out; the paper puts it at under 10% of tokens. The mean is the figure that adds up to a total: mean × number of queries = all the electricity ChatGPT and Codex used. Dividing that total by their revenue gives their electricity per dollar.
 
-The estimate rests on three assumed inputs, the $20 price, the 80% margin and the 10% electricity share, plus the $0.095 tariff. Changing one at a time shows how far a price can sit from energy. Swapping only the price source to GPT-5.6 Sol's July output price of $30 per million gives 6.32 kWh per million answer tokens, 9.57 times OpenAI's median at 500 tokens; the margin, electricity share and tariff stay at the 2 December values, and the paper still has no energy figure for Sol alone. Swapping only the margin for the 85.52% that Anthropic's filing lets us calculate (below) lowers the estimate to 3.05 kWh per million, 28% below 4.21; that margin is for a whole company, not for one model. The 10% electricity share came from two cost models and was applied to the whole cost of serving. Batching (processing many users' requests together), the mix of cached input (text the provider has already processed) and hardware prices can each move the energy per token and the price per token independently, so a price cannot pin down energy.
+Four more numbers are needed to get there, and each gets a range:
 
-### A side check on two local machines
+| Quantity | Median | 90% range | Basis |
+|---|---:|---:|---|
+| ChatGPT and Codex queries per day, July 2026 | 5 billion | 3 to 8.5 billion | OpenAI's usage paper ([Chatterji et al. 2025](https://cdn.openai.com/pdf/a253471f-8260-40c6-a2cc-aa93fe9f142e/economic-research-chatgpt-usage-paper.pdf)): 18 billion messages a week from 700 million weekly users in July 2025, after more than fivefold growth in a year. OpenAI on [31 March 2026](https://openai.com/index/accelerating-the-next-phase-ai/): more than 900 million weekly users and 50 million subscribers. |
+| OpenAI revenue, July 2026 | $3.0bn | $2.5bn to $3.6bn | OpenAI on [31 March 2026](https://openai.com/index/accelerating-the-next-phase-ai/): "$2B in revenue per month". Third quarter of 2026 about $10bn ([Bloomberg](https://news.bloombergtax.com/private-equity/openai-third-quarter-revenue-soars-nearly-50-to-10-billion) and the Wall Street Journal, from investor documents). |
+| API share of OpenAI revenue | 20% | 10% to 35% | OpenAI publishes no figure. |
+| ChatGPT and Codex electricity per dollar ÷ API electricity per dollar | 2 | 1 to 4 | Free users use electricity but pay nothing, and subscriptions are flat-rate, so a ChatGPT dollar carries more electricity than an API dollar. |
 
-As a side check, the preparation for the same talk included energy measurements on two local machines, to see whether a per-token figure of the order of OpenAI's median expressed per token (0.66 kWh per million at 500 answer tokens) is plausible for small models. It is not a test of the estimate. The meters are each machine's own sensors: system power on an Apple M4 Max laptop, and GPU power on an NVIDIA DGX Spark. Neither was measured at the wall, the windows cover each run including idle and background load sampled within it but not the time between runs or warm-up, and no cooling or data-centre overhead is separately allocated. The runs were made on 2 December with small quantised models (compressed to run on one machine), short prompts, answers capped at 400 tokens and two completed runs per setting. Gross energy was 0.262 to 0.576 Wh per answer, or 0.671 to 1.440 kWh per million answer tokens, the same order of magnitude as OpenAI's median expressed per token. No error in cloud overhead or in the price-based estimate can be inferred from it.
+**How this was calculated.** Medians, ranges and bases from `data/priors.csv`. Each is drawn from a lognormal distribution (the API share from a logit-normal one) matching the median and 90% range.
 
-| Short prompt, two completed runs each | Mean answer length | Gross Wh per answer | Gross kWh per million answer tokens |
-|---|---:|---:|---:|
-| Apple laptop, Gemma 4 31B | 400 tokens | 0.459 | 1.147 |
-| Apple laptop, Qwen 3.8 27B, multi-token prediction (drafting several tokens at once) off | 400 tokens | 0.576 | 1.440 |
-| Apple laptop, Qwen 3.8 27B, multi-token prediction on | 400 tokens | 0.420 | 1.049 |
-| DGX Spark, Gemma 4 31B | 391 tokens | 0.262 | 0.671 |
-| DGX Spark, Qwen 3.8 27B | 400 tokens | 0.325 | 0.811 |
+Each draw of the three links, together with these four numbers, predicts what OpenAI's mean query should have used. Draws that predict close to 2.9 Wh count for more, and draws that predict far from it count for less. OpenAI's 2.9 Wh is allowed an error of ×/÷ 1.18. The weighted draws are the posterior.
 
-**How this was calculated.** Mean of two completed runs per setting from the 2 December benchmark (context target zero, prompts of 83 to 125 input tokens on average); kWh per million answer tokens is summed Wh × 1,000 ÷ summed counted completion tokens (the tokens each run actually generated, which a provider's billing may count differently). Runs with longer prompts are in the data package.
+![Histogram of electricity per US dollar of API spend on a log scale: the grey prior spreads from about 0.01 to 1 kWh, the blue posterior is narrower around the same centre of 0.10 kWh, and an orange line marks the 2 December assumption of 0.21](charts/2-prior-posterior.png)
 
-## What the electricity costs
+**How this was calculated.** Each of the 400,000 draws gives one value of electricity per dollar of API spend. The values are grouped into bins on a log scale; the grey area is the share of all draws in each bin, the blue area the share after weighting by fit to OpenAI's mean. The orange line is the 2 December chain, (1 − 0.80) × 0.10 ÷ $0.095 = 0.21 kWh per dollar.
 
-### Cost per query
+The individual links barely move:
 
-At the US industrial average for July 2026, 9.77 cents per kWh from the US Energy Information Administration's [Electric Power Monthly Table 5.3](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_03), a median query's electricity costs $0.0000322, about three thousandths of a US cent. The table adds the 90th-percentile and mean queries and two state rates from [Table 5.6.A](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_06_a) (September 2026: Tennessee 6.81 cents, California 24.17 cents). These are sector averages; large cloud companies may pay different tariffs and OpenAI's sample is global, so costing it at US rates is a scenario.
+| Quantity | Prior median | Posterior median |
+|---|---:|---:|
+| Gross margin | 80% | 80.3% |
+| Electricity share of serving cost | 4.5% | 4.41% |
+| ChatGPT and Codex queries per day | 5.0 billion | 5.05 billion |
+| ChatGPT and Codex ÷ API electricity per dollar | 2 | 1.97 |
+| Electricity per dollar of API spend, 90% interval | 0.027–0.358 kWh | 0.0425–0.232 kWh |
 
-| Electricity cost per query | Tennessee, 6.81 cents | US average, 9.77 cents | California, 24.17 cents |
-|---|---:|---:|---:|
-| Median (0.33 Wh) | $0.0000225 | $0.0000322 | $0.0000798 |
-| 90th percentile (2.7 Wh) | $0.000184 | $0.000264 | $0.000653 |
-| Mean (2.9 Wh) | $0.000197 | $0.000283 | $0.000701 |
+**How this was calculated.** Medians and 5th and 95th percentiles of each quantity over all draws (prior) and over the weighted draws (posterior), from `expected/energy-per-dollar.csv`.
 
-**How this was calculated.** Wh per query from OpenAI's Table 1, divided by 1,000 to give kWh, multiplied by the industrial electricity price in dollars per kWh (EIA Table 5.3 for July 2026, Table 5.6.A for September 2026 states); each cell is rounded to three significant figures from the unrounded product.
+For ChatGPT and Codex, the posterior is 0.193 kWh per dollar (0.11 to 0.339). That stays well below a ceiling from OpenAI's own figures. Its chief financial officer, Sarah Friar, [gave](https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/) about 1.9 GW of computing capacity and more than $20bn of annualised revenue for 2025. Running 1.9 GW all year on $20bn would be 0.832 kWh per dollar for everything, training included. The posterior's 95th percentile for ChatGPT and Codex is 0.41 of that.
 
-### Electricity as a share of an API bill
+### From one company to every model
 
-Dividing a median query's electricity by an illustrative API bill gives 0.18% to 4.61%. The bill is 500 input and 500 output tokens at OpenAI's list prices for GPT-5.6 in July; Sol is OpenAI's flagship model, Terra the balanced one and Luna the most cost-efficient, and Terra and Luna were cut in price on 30 July ([launch](https://openai.com/index/gpt-5-6/), [price update](https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/)). This is a calculation with a fixed example bill. The paper excludes API traffic and says nothing about what any query was charged, and the 30 July post says ChatGPT and Codex subscription prices were unchanged.
+OpenAI's figures describe one company's products, and the estimate has to carry over to Anthropic's and Google's models and to OpenAI's own API. Providers and price tiers differ in hardware, efficiency and margin. Each model therefore gets its own factor on top of the general electricity per dollar, with a 90% range of ×/÷ 1.93. OpenAI's own products get such a factor too in the check above. This factor makes each model's interval wider than the interval for electricity per dollar.
 
-| Price per million tokens (input / output) | Bill for 500 in + 500 out | Electricity share, median query | Electricity share, mean query (same bill) |
-|---|---:|---:|---:|
-| Sol from 9 July ($5 / $30) | $0.01750 | 0.18% | 1.62% |
-| Terra 9–29 July ($2.50 / $15) | $0.00875 | 0.37% | 3.24% |
-| Terra from 30 July ($2 / $12) | $0.00700 | 0.46% | 4.05% |
-| Luna 9–29 July ($1 / $6) | $0.00350 | 0.92% | 8.10% |
-| Luna from 30 July ($0.20 / $1.20) | $0.00070 | 4.61% | 40.48% |
+## Three models, built separately
 
-**How this was calculated.** Electricity cost per query is Wh ÷ 1,000 × $0.0977 per kWh, in dollars. It is divided by the bill in dollars, for 500 uncached input and 500 output tokens at July list prices with no cache pricing and no tools, and multiplied by 100 for a percentage. The same pooled OpenAI energy is applied to every price tier, because the paper cannot match energy to a model.
+### The other two modellers
 
-![Bar chart of electricity cost as a share of a list-price bill at five GPT-5.6 July prices: 0.18% to 4.61% at the median query, and 1.6% to 40.5% at the mean query](charts/3-electricity-share-of-bill.png)
+Two other modellers built their own estimates of the same question at the same time, without seeing this one or each other: Claude Fable 5.2 (Anthropic) and GPT-6.2 Astra (OpenAI). Each chose its own priors, data and way of checking against OpenAI's figures. Their code, results, methods and logs are in the data package under `independent-models/`. The spread between the three is part of the uncertainty, so the chart shows them side by side and they are not averaged.
 
-**How this was calculated.** The dark bars divide the median query's electricity cost (0.33 Wh at 9.77 cents per kWh) by each fixed example bill of 500 input and 500 output tokens; the pale bars divide the mean query's (2.9 Wh) by the same bill. Both are conditional calculations at hypothetical list-price revenue, not observed shares.
+![Dot and range chart comparing three modellers' estimates of electricity per million output tokens for seven models; for Claude Opus 5.5 this page gives 1.99 kWh (0.68 to 5.81), Claude Fable 5.2 gives 0.637 (0.151 to 2.73) and GPT-6.2 Astra gives 2.21 (0.252 to 19.2)](charts/5-three-models.png)
 
-Both columns are conditional calculations. Replacing the median with the mean multiplies the numerator by 8.79 (2.9 ÷ 0.33) while the example bill stays fixed, which turns 0.18% to 4.61% into 1.62% to 40.48%. That shows how sensitive the share is to the energy statistic; it does not show the share for any real workload. The paper does not say how a heavy query's tokens divide between input, cached input and output, or what they would cost, so the share for heavy queries could be higher or lower. At the Tennessee and California rates the median-based share across the five prices runs from 0.13% to 11.39%. None of these is an observed share of anyone's revenue or cost.
+**How this was calculated.** For the seven models all three modellers priced: this page's posterior median and 90% interval, and each other modeller's posterior median and 90% interval from its own results file, converted from Wh to kWh. All three count the output price only. The comparison is built by `code/compare.py` into `expected/three-models.csv`.
 
-The 2 December chain assumed electricity is 2% of Claude Opus's output-only list price (20% × 10%). The range above divides by a different denominator, an example bill of input plus output tokens at GPT-5.6 prices, with no matched energy figure. That 2% falls inside 0.18% to 4.61% means only that two different calculations give numbers of similar size. It validates neither the 20% nor the 10%, and the comparison was added after the shares were computed.
+| Modeller | Claude Opus 5.5, kWh per million output tokens, median (90%) | Electricity per dollar of API spend, Wh, median (90%) |
+|---|---:|---|
+| This page (Claude Opus 5.5) | 1.99 (0.68–5.81) | 99.5 (42–232), any model |
+| Claude Fable 5.2 | 0.637 (0.151–2.73) | 51 (24–113) for OpenAI's API; 31 (11–91) for Anthropic's |
+| GPT-6.2 Astra | 2.21 (0.252–19.2) | 110 (31–382) across providers; 136 (36–525) for OpenAI |
 
-## Hardware and margins
+**How this was calculated.** The Opus column is from `expected/three-models.csv`. The per-dollar column is each modeller's own posterior for the quantity it estimated, in Wh per dollar (this page's 0.0995 kWh is 99.5 Wh); the modellers grouped providers differently, so each row gives the groups that modeller reported.
 
-### A model of one GPU server
+### Where they agree
 
-In the three scenarios of a model of one GPU server, hardware costs about 10 to 13 times the electricity, and electricity is 7.0% to 9.2% of hardware plus power. The paper gives no costs, and [OpenAI's post](https://openai.com/index/how-much-water-and-electricity-does-ai-use/) says it has rented capacity rather than built its own, so the model prices one owned server with eight NVIDIA B200 GPUs (a B200 is a data-centre AI chip; the server is the "node"). [Lenovo Press LP2368](https://lenovopress.lenovo.com/lp2368-on-premise-vs-cloud-generative-ai-total-cost-of-ownership-2026-edition) quotes $550,475.10 for an eight-B200 system on 15 June 2026. NVIDIA's [DGX B200 guide](https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html#power-specifications) gives a maximum power input of 14.3 kW; the model assumes 80% of that while busy (11.44 kW) and 25% when idle (3.575 kW). Lenovo's example also gives $7.54 an hour for maintenance and $2.08 an hour for colocation, renting space for the server in a shared data centre. Lenovo's worked example labels this system "Config B", while its price list gives that price to the eight-B200 "Config C"; the figures are used as the eight-B200 case.
+All three put the median for Claude Opus 5.5 between 0.64 and 2.2 kWh per million output tokens. All three put the 2 December figure of 4.21 on the high side. All three make electricity scale with price. And in all three, OpenAI's figures narrow the per-dollar interval: from 13-fold to 5.5-fold here, from about 20-fold to under 5-fold for OpenAI in Fable's model, and from 21-fold to 12-fold in Astra's.
 
-Throughput, the number of tokens the server produces per second, is not disclosed. The model calibrates it to OpenAI's median: at the reference assumptions (0.33 Wh per 500-answer-token query, which is 0.66 kWh per million), the server has to produce 6,750 answer tokens per second while busy, across all its requests and all eight GPUs. That figure is an algebraic result, not a benchmark of a B200 server, Busy throughput is fixed across the three scenarios; the assumed productive fraction converts it to tokens per calendar hour. Because of the calibration, the reference electricity cost per million tokens is just 0.66 kWh times the tariff, so it cannot corroborate the paper.
+### Why Fable's estimate is lower
 
-| Scenario | Server price | Life | Productive time | PUE | Cents per kWh | Electricity per million answer tokens | Hardware | Hardware + power | With colocation and maintenance |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Lower | $400,000 | 5 years | 85% | 1.10 | 6.81 | $0.037 | $0.442 | $0.48 | $0.95 |
-| Reference | $475,000 | 4 years | 65% | 1.20 | 9.77 | $0.064 | $0.858 | $0.92 | $1.53 |
-| Higher | $550,475 | 3 years | 40% | 1.30 | 24.17 | $0.217 | $2.155 | $2.37 | $3.36 |
+Fable's estimates are about 3 times lower than this page's for Anthropic's models, and 1.5 to 2.2 times lower for OpenAI's. Two links account for the gap.
 
-**How this was calculated.** Millions of answer tokens per calendar hour = 6,750 tokens per second × 3,600 seconds × productive time (the assumed share of the hour spent generating) ÷ 1,000,000: 20.655 million in the lower case, 15.795 in the reference case and 9.720 in the higher case. Each cost is first put in dollars per server-hour and then divided by the millions of answer tokens per calendar hour. Hardware per hour is the server price divided by its life in hours (years × 8,760). Electricity per hour is PUE (power usage effectiveness: total facility electricity over computing equipment electricity) × (busy kW × productive time + idle kW × idle time) × the price in dollars per kWh. Colocation and maintenance are $9.62 per server-hour ($7.54 + $2.08). $400,000 and $475,000 are rounded discount scenarios against Lenovo's price. These are engineering assumptions, not OpenAI's or anyone's actual costs, and the three scenarios move several assumptions together.
+1. **Electricity per dollar of serving cost.** Fable estimates this link on its own, from GPU rental prices and power draw and from a reported projection of OpenAI's inference spending, $1.3bn a month in July ([Fable's method](https://github.com/techczech/research-snacks-data/blob/main/snacks/2026-12-09-openai-water-electricity/independent-models/fable/method.md)). It arrives at about 290 Wh per dollar of computing. This page's prior, electricity share ÷ price of electricity, centres on about 515 Wh per dollar of serving cost. That is a factor of about 1.8.
+2. **Anthropic's own margin.** Fable gives each provider its own share of revenue spent on serving: 0.12 for Anthropic, straight from the filing (an 88% margin), and 0.20 for OpenAI's API. This page uses one margin for every provider, centred on 80%, so a share of 0.20. That is a factor of about 1.65.
 
-![Stacked bar chart of the cost of one million answer tokens on an eight-GPU server in three scenarios: $0.95, $1.53 and $3.36 in all, with electricity $0.04, $0.06 and $0.22](charts/4-server-cost-scenarios.png)
+Together, 1.8 × 1.65 ≈ 3, the gap for Anthropic's models. Fable also handles the step from ChatGPT dollars to API dollars through token shares: the API is under 10% of tokens but about a fifth of revenue. This page uses the ratio of 2 for the same step.
 
-**How this was calculated.** Each bar stacks electricity, straight-line hardware cost (server price ÷ life in hours) and colocation and maintenance ($9.62 per hour) for one scenario in the table above, each divided by the millions of answer tokens produced per calendar hour: 6,750 answer tokens per second × 3,600 seconds × 65% productive time = 15.795 million in the reference case.
+### Why Astra's interval is wider
 
-Across the three scenarios, hardware costs 9.9 to 13.3 times the electricity, and electricity is 3.9% to 6.5% of the full cost including colocation and maintenance. Because throughput divides both, these ratios are an hourly cost comparison that follows from the assumed hardware life, utilisation, PUE, tariff and power draw. The model leaves out financing, networking beyond the server, redundancy beyond the modelled idle time, spare inventory, software, model development, staff, third-party serving fees and supplier mark-up.
+Astra's centre matches this page: 110 Wh per dollar against 99.5. Its intervals are wider because it allows more room in two places. It lets the step from ChatGPT dollars to API dollars be off by a factor of 6 either way, where this page allows 1 to 4. And it gives each provider a factor of 3 and each model a factor of 4 on top, where this page has ×/÷ 1.93 for the two combined. Its 90% interval for Claude Opus 5.5 runs from 0.25 to 19 kWh per million output tokens.
 
-The same model cannot give any model's margin. The example bill of 500 input and 500 output tokens is $35 per million output tokens at Sol's price and $1.40 at Luna's from 30 July. Against the full modelled cost of $0.95 to $3.36 per million output tokens, what is left of the bill is 90.4% to 97.3% at Sol's price and −140.1% to 32.5% at Luna's. The negative figure means the modelled cost is 2.4 times the example bill. It shows that applying one generic cost to every tier does not give a model's cost (OpenAI describes Luna as its efficient model), not that Luna loses money. A per-model margin needs the costs attributable to that model and the revenue it actually earns, which the paper does not give.
+Astra also tried a different link between price and electricity. If electricity scales with the square root of price, the ratio between Claude Opus 5.5 and Claude Haiku 5.5 drops from 40 to about 6.
 
-### What companies disclose
+The choice between the three modellers' approaches is itself a source of uncertainty of about a factor of 3 at the median, more than OpenAI's figures remove.
 
-Anthropic's [final prospectus](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) (filed 19 November 2026) lets us calculate a company-wide margin: 85.52% for the nine months to September 2026, unaudited. It reports revenue and, in a note, cost of revenue, the costs of serving customers. The 2 December estimate had taken its 80% from press reporting. The figure covers every product together and says nothing about electricity or any one model. It is far above the 29.43% for the same nine months of 2025; this check does not explain the jump. OpenAI's paper gives no margin.
+## Supporting detail: which assumptions matter most
 
-| Period | Revenue | Cost of revenue | Gross margin | Compute and infrastructure, all expense lines |
-|---|---:|---:|---:|---:|
-| 2025 financial year | $4.585bn | $2.773bn | 39.52% | $7.326bn |
-| 9 months to September 2025 (unaudited) | $2.545bn | $1.796bn | 29.43% | $4.381bn |
-| 9 months to September 2026 (unaudited) | $33.242bn | $4.812bn | 85.52% | $18.808bn |
+Changing one assumption at a time and rerunning the estimate shows which ones move it. The ratio of ChatGPT and Codex electricity per dollar to the API's, and the number of queries per day, move the Claude Opus 5.5 median most, between 1.59 and 2.97 kWh. The spread between models changes the width of the interval and leaves the centre in place. Making OpenAI's measurement error 2.5 times larger changes almost nothing.
 
-**How this was calculated.** Gross margin = (revenue − cost of revenue) ÷ revenue. Revenue and the compute and infrastructure column come from the Consolidated Statements of Operations (printed p. F-8); cost of revenue comes from Note 8, Supplemental Operating Expense Information (p. F-41). The two nine-month periods are unaudited interim figures.
+| Assumption changed | Claude Opus 5.5, kWh per million output tokens, median (90%) |
+|---|---:|
+| None (as fixed) | 1.99 (0.68–5.81) |
+| ChatGPT ÷ API electricity per dollar centred on 1 | 2.97 (1.0–8.6) |
+| ChatGPT ÷ API electricity per dollar centred on 3 | 1.59 (0.54–4.71) |
+| Between-model spread narrower (log standard deviation 0.25, from 0.4) | 1.97 (0.81–4.9) |
+| Between-model spread wider (log standard deviation 0.6, from 0.4) | 2.03 (0.52–7.8) |
+| Queries per day centred on 3.6 billion | 1.65 (0.56–4.85) |
+| Queries per day centred on 7 billion | 2.41 (0.83–7.0) |
+| Measurement error on OpenAI's mean 2.5 times larger | 2.0 (0.67–5.95) |
 
-![Bar chart of Anthropic's gross margin: 39.5% in the 2025 financial year, 29.4% in the nine months to September 2025 and 85.5% in the nine months to September 2026](charts/5-anthropic-gross-margin.png)
-
-**How this was calculated.** Each bar is (revenue − cost of revenue) ÷ revenue for one period of the table above, with the same locators. Revenue is printed on each bar and also shown in the interactive version's tooltip.
-
-Note 8 says substantially all of cost of revenue consists of compute and infrastructure costs for customer-serving workloads, and that it also includes some personnel costs and allocated overhead. Compute and infrastructure across all expense lines came to 56.58% of revenue in the 2026 period, and the company reported an operating loss of $1.260bn for those nine months. Neither figure isolates electricity or Claude Opus.
-
-## Limits of this check
-
-- **No matched comparison.** The paper has no Claude workload and no per-model or per-token result, so the error of the 2 December estimate for Claude Opus 5.5 remains unknown. The ratios between that estimate and OpenAI's per-query figures depend on an assumed number of answer tokens; OpenAI's mean-to-median ratio, the hardware-to-electricity ratio within the server model and Anthropic's margin do not.
-- **Allocated, not marginal.** OpenAI's figure is a query's share of the site's electricity, including idle and spare equipment. It is not the extra electricity of one more query.
-- **ChatGPT and Codex, not the API.** The paper excludes API traffic, so the shares of an API bill are calculations at list prices, not observed shares.
-- **Token counts are not calibrated across providers.** The assumed billable output tokens, OpenAI's counts and the two local benchmark tokenisers are not calibrated to one another.
-- **US prices on a global sample.** Industrial averages may differ from what cloud companies pay; at state rates the median-based share runs from 0.13% to 11.39%.
-- **The server model is a set of assumptions.** It is calibrated to OpenAI's median (so it cannot corroborate it), omits several costs, and is nobody's actual cost.
+**How this was calculated.** Each row reruns the whole estimate with one setting changed and all others as fixed, and reports the posterior median and 90% interval for Claude Opus 5.5 at $20 per million output tokens (`expected/multiverse.csv`). The alternatives were chosen before the first run.
 
 ## How this was made
 
 ### Timeline
 
-- 2 December (Wed, a week earlier), about 01:52 to 02:08 UK time, from the older note. The price-based estimate and the local measurements were made for Dominik's talk to engineers.
-- 9 December (Wed), 22:05 to 22:14 UK time. A research run with GPT-6.2 Sol retrieved and archived the sources and did the calculations.
-- 9 December, 22:42 UK time. Dominik asked for a Research Snack.
-- 9 December, from 22:43 UK time. The page and data package were built, then read by an independent reviewer from another model family and by a cold reader, and revised. Follow-ups added after the sources were read (state electricity rates, the server model, the local benchmark and the filing accounts) are kept; two candidate sources, a supplier's capacity commitment and a Federal Reserve staff paper, were not used. The analysis log in the data package gives the sequence.
+- 2 December 2026 (Wed). For a talk to engineers, Claude Opus 5.5's electricity was estimated from its API price with one value per link: 4.21 kWh per million output tokens.
+- 9 December (Wed). OpenAI published its paper. A first version of this page compared the 2 December figure with OpenAI's per-query figures.
+- 10 December (Thu), 16:03 UK time. Dominik reframed the question: estimate any model's electricity from its price, with prior and posterior and intervals.
+- 10 December, 16:03 to 16:10. Calibration data and prices retrieved; priors and choices written into the analysis log before the first run.
+- 10 December, 16:06 to 16:17. Claude Fable 5.2 and GPT-6.2 Astra built their independent models in parallel.
+- 10 December, 16:10. First and only run of this page's model; outputs written to the data package before the other two models were read (16:17).
+- 10 December, 16:20 to about 16:50. Comparison, charts, page text, site checks and a cold read of the preview.
 
 ### Data and method
 
-The energy and water figures come from Table 1 and Section 4 of OpenAI's paper; the GPT-5.6 prices from OpenAI's July launch post and price update; electricity prices from the US Energy Information Administration; server price and running costs from Lenovo Press LP2368 and power ratings from NVIDIA's DGX B200 guide; Anthropic's figures from its final prospectus. The 2 December estimate's inputs, including [Anthropic's list price](https://platform.claude.com/docs/en/about-claude/pricing), and the local measurements come from the records made for Dominik's talk; the assumption record is in the data package. Two press reports about OpenAI's margins in The Information ([2025 financials](https://www.theinformation.com/articles/openai-getting-efficient-running-ai-internal-financials-show), [forecast misses](https://www.theinformation.com/newsletters/dealmaker/openai-anthropic-missed-gross-margin-forecasts/)) are paywalled and were seen only in indexed excerpts, so nothing here rests on them and no published OpenAI margin was verified in this check.
+Prices are the list prices on the Anthropic, Google and OpenAI price pages on 10 December 2026, with GPT-5.6 Sol at its July 2026 price from OpenAI's launch post. OpenAI's mean, median and 90th-percentile query come from Table 1 of its paper. The bases for every range are in the tables above and in `data/priors.csv`.
 
-The judgement steps are the assumed answer lengths (250, 500 and 1,000 tokens, with 500 as the anchor, inherited from the earlier notes), the illustrative bill of 500 input and 500 output tokens, the use of US industrial electricity prices, and the three server scenarios. The scenario settings, the 500-token anchor, the filters on the local measurements and the main comparison figures were fixed after the sources were read and before the derived results were seen. Four choices were made after seeing outputs: the pairing of the mean query with cheap bills and the spread between Sol and Luna were highlighted; the comparison with the chain's implied 2% electricity share was added after the shares were computed (and is presented as a coincidence of different denominators); and the mean-query bars were kept on the share chart. The data package's analysis log records these choices; independent timestamps for them do not exist, so their order relative to individual outputs is unclear from the record. One interrupted laptop benchmark run was excluded by a completion rule fixed beforehand, and the longer valid runs are in the package.
+The estimate is a seeded Monte Carlo simulation in Python with 400,000 draws (seed 20261210). Each draw takes one value for every assumption, predicts OpenAI's mean query, and is weighted by how close the prediction comes to 2.9 Wh (importance weighting). The weights are uneven, so the effective sample size, the number of equally weighted draws carrying the same information, is 53,578 of the 400,000.
 
-Checks that ran: a check-log entry; a check of transcription (every paper value on the page was compared with the paper's text; the July telemetry itself is not available); a sensitivity analysis over three answer lengths, three electricity prices and three server scenarios (the server scenarios move several assumptions together, so they are not independent tests of each assumption); a data-hygiene check of the eight input CSVs, which flagged nothing; and two checks by a reviewer from another model family (Codex with GPT-6.2 Sol): it ran the package's own code and matched all ten tables byte for byte (a rerun of the same code, not a second implementation), and it separately recalculated the headline figures with its own arithmetic. The reviewer knew the target numbers, so neither is a blind replication, and a blind rerun was skipped for that reason. No second coder was used, as nothing was hand-coded, and no model council was used.
+The judgement steps are the ranges set for each link and for the four numbers in the check, the ratio of ChatGPT and Codex electricity per dollar to the API's, the factor for each model, the reference query of 1,000 input and 500 output tokens, and counting the output price only per million output tokens. The priors and all other choices were fixed before the first run and written into the analysis log in the data package, with one exception. The prior on the ratio of ChatGPT and Codex electricity per dollar to the API's was set after a rough back-of-envelope calculation of the value the check would give, so it was not set blind to the data; the supporting-detail table shows its effect. Nothing was changed after seeing the output. The other two modellers' results were read only after this estimate had been written to the data package, and this estimate was not changed after reading them.
 
-The research run (GPT-6.2 Sol, 9 December 2026) logged 81 requests: 11 web searches and 70 page lookups, retrievals or archive requests. One lookup inside a prospectus page carried a value the run had not established; it found nothing, and no figure rests on it. Three further queries carried a capacity figure, a journalist's name or a single word that the record cannot show had already been found; no figure on this page rests on any of them. The log covers that run only. The coordinating session, the writer and the reviewers are not recorded as having made any web searches, but their transcripts were not audited for this record. The cold readers' fetches of this page's preview are appended to the log.
+Checks that ran: a data-hygiene check of the input tables, and the data repository's check, which rebuilds all seven output tables from the inputs. The two independent models were built by Claude Fable 5.2 and by GPT-6.2 Astra in Codex.
+
+The query log in the data package (`queries.jsonl`) has 174 entries: 44 web searches and 130 page retrievals and data requests, from the 9 December run (83), this page's model (21), Fable's (19) and Astra's (51). Two are marked as carrying a value not yet found in data: a lookup inside the prospectus in the 9 December run, which found nothing, and Astra's search for DeepSeek's serving figures using a remembered year and chip name, which Astra used only for a comparison it gave no weight. No figure on this page rests on either.
 
 ### Models, tools and tokens
 
-The research run used Codex with GPT-6.2 Sol for retrieval, archiving and the calculations. Claude Code (Claude Sonnet 5.5) coordinated the work, built the data package, charts and page, and ran the checks; Claude Opus 5.5 wrote the first draft of the page text; Claude Haiku 5.5 acted as a cold reader who said back what each part meant; and Codex with GPT-6.2 Sol reviewed the draft and suggested changes; Claude Opus 5.5 made the final revision. Python made the calculations and Vega-Lite the interactive charts.
-
-The table lists each agent instance that ran for this page, taken from the build thread's own session and the threads it started. The Codex session that did the research (22:05 to 22:15 UK time on 9 December) could not be located on this machine, so its tokens are not recorded; the first reviewer's session was found in an archive and added by hand. Input is uncached input; cached reads and writes are shown separately.
+Claude Code with Claude Opus 5.5 built the estimate, the data package, the charts and the page. Claude Fable 5.2 and, in Codex, GPT-6.2 Astra each built an independent model. Claude Opus 5.5 wrote the page text. Python ran the calculations and Vega-Lite drew the interactive charts.
 
 <!-- Agent usage start -->
 | Agent | Harness | Model | Calls | Input (uncached) | Cached read | Cache write | Reasoning | Output | Total |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| Snacks ▸ Build: OpenAI water and electricity snack | Claude Code | claude-sonnet-5-5 | 171 | 350 | 38,525,434 | 553,628 | 53,052 | 164,890 | 39,244,302 |
-| Write OpenAI electricity snack page | Claude Code | claude-opus-5-5 | 11 | 22 | 894,918 | 135,802 | 17,974 | 35,528 | 1,066,270 |
-| Cold reader say-back round 3 | Claude Code | claude-haiku-5-5 | 3 | 6 | 110,726 | 77,354 | 4,485 | 5,900 | 193,986 |
-| Cold reader say-back round 2 | Claude Code | claude-haiku-5-5 | 3 | 6 | 110,788 | 76,861 | 3,389 | 5,088 | 192,743 |
-| Cold reader say-back | Claude Code | claude-haiku-5-5 | 5 | 10 | 232,393 | 76,241 | 4,534 | 6,850 | 315,494 |
-| OpenAI electricity ▸ Review: snack draft (critic, round 1) | Codex | gpt-6.2-sol | 22 | 177,362 | 2,552,704 | 0 | 2,530 | 22,083 | 2,752,149 |
-| OpenAI electricity ▸ Review: snack draft (critic, round 2) | Codex | gpt-6.2-sol | 16 | 150,542 | 1,566,336 | 0 | 2,379 | 13,706 | 1,730,584 |
-| **Subtotal claude-haiku-5-5** |  | **claude-haiku-5-5** | **11** | **22** | **453,907** | **230,456** | **12,408** | **17,838** | **702,223** |
-| **Subtotal gpt-6.2-sol** |  | **gpt-6.2-sol** | **38** | **327,904** | **4,119,040** | **0** | **4,909** | **35,789** | **4,482,733** |
-| **Total** |  |  | **231** | **328,298** | **43,993,299** | **919,886** | **88,343** | **254,045** | **45,495,528** |
+| Main thread: model, data package, charts, page build | Claude Code | claude-opus-5-5 | 78 | 158 | 15,908,793 | 279,487 | 28,680 | 81,752 | 16,270,190 |
+| Writer of the page text | Claude Code | claude-opus-5-5 | 13 | 26 | 1,234,565 | 158,383 | 14,088 | 33,652 | 1,426,626 |
+| Energy from API prices ▸ Research: Fable independent model | Claude Code | claude-fable-5-2 | 21 | 42 | 3,378,916 | 234,190 | 17,320 | 48,796 | 3,661,944 |
+| Independent model (GPT-6.2 Astra) | Codex | gpt-6.2-astra | 44 | 126,521 | 4,297,728 | 0 | 2,501 | 19,032 | 4,443,281 |
+| **Subtotal claude-opus-5-5** |  | **claude-opus-5-5** | **91** | **184** | **17,143,358** | **437,870** | **42,768** | **115,404** | **17,696,816** |
+| **Total** |  |  | **156** | **126,747** | **24,820,002** | **672,060** | **62,589** | **183,232** | **25,802,041** |
 <!-- Agent usage end -->
 
 **How this was calculated.** Each row sums the token counts that the model's session file records for that instance (calls, uncached input, cached read, cache write, reasoning, output; total = input + cached read + cache write + output, with reasoning counted inside output). The script is `scripts/agent-usage.py` in the site repository; its raw output is `usage.json` in the data package. Sessions with no readable record are left out of the table, not estimated.

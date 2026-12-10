@@ -1,0 +1,168 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "Estimated electricity for one query of 1,000 input and 500 output tokens",
+  "subtitle": "Posterior median and 90% interval, Wh (log scale). Dashed: OpenAI median 0.33 Wh; Google median 0.24 Wh."
+ },
+ "height": 420,
+ "encoding": {
+  "y": {
+   "field": "model",
+   "type": "nominal",
+   "sort": [
+    "Claude Fable 5.2",
+    "GPT-6.2 Astra",
+    "GPT-5.6 Sol (July 2026)",
+    "Gemini 4 Carbon",
+    "Claude Opus 5.5",
+    "Gemini 4 Neon",
+    "GPT-6.2 Sol",
+    "Claude Sonnet 5.5",
+    "Gemini 4 Hydrogen",
+    "GPT-6.1 Terra",
+    "Gemini 3.8 Flash",
+    "GPT-6 Luna",
+    "Claude Haiku 5.5"
+   ],
+   "title": null
+  },
+  "color": {
+   "field": "provider",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "Anthropic",
+     "Google",
+     "OpenAI"
+    ],
+    "range": [
+     "#eb6834",
+     "#2a78d6",
+     "#1d2433"
+    ]
+   }
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "rule",
+    "strokeWidth": 4,
+    "opacity": 0.45
+   },
+   "encoding": {
+    "x": {
+     "field": "p05",
+     "type": "quantitative",
+     "scale": {
+      "type": "log",
+      "domain": [
+       0.008,
+       25
+      ]
+     },
+     "title": "Watt-hours per query"
+    },
+    "x2": {
+     "field": "p95"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 110
+   },
+   "encoding": {
+    "x": {
+     "field": "wh_median",
+     "type": "quantitative"
+    },
+    "tooltip": [
+     {
+      "field": "model"
+     },
+     {
+      "field": "wh_median",
+      "title": "Median Wh"
+     },
+     {
+      "field": "p05",
+      "title": "5th percentile"
+     },
+     {
+      "field": "p95",
+      "title": "95th percentile"
+     }
+    ]
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "color": "#2e8b57",
+    "strokeDash": [
+     5,
+     4
+    ],
+    "strokeWidth": 1.6
+   },
+   "encoding": {
+    "x": {
+     "datum": 0.33
+    },
+    "color": {
+     "value": "#2e8b57"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "color": "#2e8b57",
+    "strokeDash": [
+     5,
+     4
+    ],
+    "strokeWidth": 1.6
+   },
+   "encoding": {
+    "x": {
+     "datum": 0.24
+    },
+    "color": {
+     "value": "#2e8b57"
+    }
+   }
+  }
+ ],
+ "data": {
+  "url": "charts/4-reference-query.csv"
+ }
+}
