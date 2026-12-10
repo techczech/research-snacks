@@ -26,7 +26,7 @@
   }
  },
  "title": {
-  "text": "Estimated electricity per million output tokens, by model",
+  "text": "First estimate: electricity per million output tokens, by model",
   "subtitle": "Posterior median and 90% interval, kWh per million output tokens (log scale)."
  },
  "height": 420,

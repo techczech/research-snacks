@@ -1,0 +1,133 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "The council converged in two rounds",
+  "subtitle": "Each member's central estimate in round 1 and round 2, with the adopted figure."
+ },
+ "facet": {
+  "column": {
+   "field": "quantity",
+   "type": "nominal",
+   "title": null,
+   "sort": [
+    "Wh per dollar of API spend",
+    "Claude Opus 5.5, kWh per million output tokens",
+    "The 93-call Opus 5.5 session, kWh"
+   ]
+  }
+ },
+ "resolve": {
+  "scale": {
+   "x": "independent"
+  }
+ },
+ "spec": {
+  "width": 220,
+  "height": 160,
+  "mark": {
+   "type": "point",
+   "filled": true,
+   "size": 120
+  },
+  "encoding": {
+   "y": {
+    "field": "member",
+    "type": "nominal",
+    "title": null,
+    "sort": [
+     "Claude Fable 5.2",
+     "GPT-6.2 Astra",
+     "Gemini 4 Carbon",
+     "Adopted"
+    ]
+   },
+   "x": {
+    "field": "central",
+    "type": "quantitative",
+    "title": null,
+    "scale": {
+     "zero": false
+    }
+   },
+   "shape": {
+    "field": "round",
+    "type": "nominal",
+    "scale": {
+     "domain": [
+      "Round 1",
+      "Round 2",
+      "Adopted"
+     ],
+     "range": [
+      "circle",
+      "circle",
+      "diamond"
+     ]
+    }
+   },
+   "color": {
+    "field": "round",
+    "type": "nominal",
+    "scale": {
+     "domain": [
+      "Round 1",
+      "Round 2",
+      "Adopted"
+     ],
+     "range": [
+      "#a9a8a2",
+      "#2a78d6",
+      "#2e8b57"
+     ]
+    }
+   },
+   "tooltip": [
+    {
+     "field": "member"
+    },
+    {
+     "field": "round"
+    },
+    {
+     "field": "central"
+    },
+    {
+     "field": "p05",
+     "title": "5th percentile"
+    },
+    {
+     "field": "p95",
+     "title": "95th percentile"
+    }
+   ]
+  }
+ },
+ "data": {
+  "url": "charts/6-council-rounds.csv"
+ }
+}

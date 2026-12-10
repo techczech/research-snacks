@@ -1,4 +1,4 @@
 label,big,line,detail
-Claude Opus 5.5,2.0 kWh,per million output tokens,90% interval 0.68 to 5.8 kWh
-"Any model, per dollar",0.10 kWh,of electricity per US dollar of API spend,90% interval 0.04 to 0.23 kWh
-What OpenAI's figures add,13× → 5.5×,"spread of the 90% interval, top ÷ bottom",before → after the OpenAI check
+"Any model, per dollar",65 Wh,of electricity per US dollar of API spend,90% interval 22 to 170 Wh
+Claude Opus 5.5,1.2 kWh,"per million output tokens, output price only",90% interval 0.35 to 4.5 kWh
+One Opus 5.5 agent call,2.5 Wh,OpenAI's mean ChatGPT query: 2.9 Wh,90% interval 0.7 to 9 Wh

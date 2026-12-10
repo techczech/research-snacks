@@ -26,10 +26,10 @@
   }
  },
  "title": {
-  "text": "Estimated electricity for one query of 1,000 input and 500 output tokens",
-  "subtitle": "Posterior median and 90% interval, Wh (log scale). Dashed: OpenAI median 0.33 Wh; Google median 0.24 Wh."
+  "text": "Four independent estimates of the same question",
+  "subtitle": "Median and 90% interval, kWh per million output tokens (log scale)."
  },
- "height": 420,
+ "height": 380,
  "encoding": {
   "y": {
    "field": "model",
@@ -37,33 +37,32 @@
    "sort": [
     "Claude Fable 5.2",
     "GPT-6.2 Astra",
-    "GPT-5.6 Sol (July 2026)",
-    "Gemini 4 Carbon",
+    "GPT-5.6 Sol",
     "Claude Opus 5.5",
-    "Gemini 4 Neon",
+    "Gemini 4 Carbon",
     "GPT-6.2 Sol",
-    "Claude Sonnet 5.5",
-    "Gemini 4 Hydrogen",
-    "GPT-6.1 Terra",
-    "Gemini 3.8 Flash",
-    "GPT-6 Luna",
     "Claude Haiku 5.5"
    ],
    "title": null
   },
+  "yOffset": {
+   "field": "modeller"
+  },
   "color": {
-   "field": "provider",
+   "field": "modeller",
    "type": "nominal",
    "scale": {
     "domain": [
-     "Anthropic",
-     "Google",
-     "OpenAI"
+     "Claude Opus 5.5 (this page)",
+     "Claude Fable 5.2",
+     "GPT-6.2 Astra",
+     "Gemini 4 Carbon"
     ],
     "range": [
-     "#eb6834",
      "#2a78d6",
-     "#1d2433"
+     "#eb6834",
+     "#1d2433",
+     "#e3b341"
     ]
    }
   }
@@ -72,8 +71,8 @@
   {
    "mark": {
     "type": "rule",
-    "strokeWidth": 4,
-    "opacity": 0.45
+    "strokeWidth": 3.5,
+    "opacity": 0.5
    },
    "encoding": {
     "x": {
@@ -82,11 +81,11 @@
      "scale": {
       "type": "log",
       "domain": [
-       0.008,
-       25
+       0.003,
+       100
       ]
      },
-     "title": "Watt-hours per query"
+     "title": "kWh per million output tokens"
     },
     "x2": {
      "field": "p95"
@@ -97,72 +96,34 @@
    "mark": {
     "type": "point",
     "filled": true,
-    "size": 110
+    "size": 80
    },
    "encoding": {
     "x": {
-     "field": "wh_median",
+     "field": "median",
      "type": "quantitative"
     },
     "tooltip": [
      {
+      "field": "modeller"
+     },
+     {
       "field": "model"
      },
      {
-      "field": "wh_median",
-      "title": "Median Wh"
+      "field": "median"
      },
      {
-      "field": "p05",
-      "title": "5th percentile"
+      "field": "p05"
      },
      {
-      "field": "p95",
-      "title": "95th percentile"
+      "field": "p95"
      }
     ]
-   }
-  },
-  {
-   "mark": {
-    "type": "rule",
-    "color": "#2e8b57",
-    "strokeDash": [
-     5,
-     4
-    ],
-    "strokeWidth": 1.6
-   },
-   "encoding": {
-    "x": {
-     "datum": 0.33
-    },
-    "color": {
-     "value": "#2e8b57"
-    }
-   }
-  },
-  {
-   "mark": {
-    "type": "rule",
-    "color": "#2e8b57",
-    "strokeDash": [
-     5,
-     4
-    ],
-    "strokeWidth": 1.6
-   },
-   "encoding": {
-    "x": {
-     "datum": 0.24
-    },
-    "color": {
-     "value": "#2e8b57"
-    }
    }
   }
  ],
  "data": {
-  "url": "charts/4-reference-query.csv"
+  "url": "charts/5-four-models.csv"
  }
 }

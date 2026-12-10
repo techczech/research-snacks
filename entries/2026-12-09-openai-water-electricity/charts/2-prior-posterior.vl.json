@@ -26,7 +26,7 @@
   }
  },
  "title": {
-  "text": "OpenAI's measurements narrow the estimate without moving it",
+  "text": "First estimate: OpenAI's measurements narrow it without moving it",
   "subtitle": "Electricity per US dollar of API spend (kWh, log scale): share of model draws before and after calibration."
  },
  "height": 300,
