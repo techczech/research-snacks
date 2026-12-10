@@ -634,3 +634,7 @@ Token use is counted separately for ten research, review and catalogue agent ins
 Input (uncached) excludes cached reads and cache writes. Total = input (uncached) + cached read + cache write + output. Reasoning is part of Output and is not added again. Totals add recorded values only. Codex reports input including cached tokens; uncached = input - cached read - cache write. Codex calls are model responses, including context-compaction calls. Cached read is conversation history re-read on each call, so it dominates the totals; it is not a count of new text. The rows are produced by the site's `scripts/agent-usage.py` and stored in [usage.json](data/usage.json).
 
 Web search and direct source retrieval located the rules; Python and JavaScript extracted structured facts and calculated clocks; Vega-Lite and vl-convert produced the EU chart.
+
+## Updates
+
+- 10 December 2026: The summary at the top now sets out the snack's aim, what prompted it and the finding, in place of a claim and a verdict.

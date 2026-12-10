@@ -218,3 +218,7 @@ T3 resolved the commissioning minute of the Research Snacks coordinator’s Clau
 
 Input (uncached) excludes cached reads and cache writes. Total adds uncached input, cached reads, cache writes and output. Reasoning is included in output. Only recorded calls in the task windows are counted.
 <!-- Agent usage end -->
+
+## Updates
+
+- 10 December 2026: The summary at the top now sets out the snack's aim, what prompted it and the finding, in place of a claim and a verdict.

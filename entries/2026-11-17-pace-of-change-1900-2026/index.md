@@ -237,3 +237,7 @@ Written job titles come from the occupation string (OCCSTR) in the 1900–1940 s
 The counts cover the session from the question (00:12) to the first draft (about 00:35), and include a side task in the same session: fetching Bessen's paper for the [first snack](/2026-11-16-one-in-270-jobs/). Tokens read are high because this check ran in the same conversation as the first snack, so the agent re-read that whole history, mostly from cache, on every call. A fresh session would have read far fewer.
 
 Other tools: the IPUMS USA API (extracts), Python (analysis), the Google Books Ngram Viewer, and Vega-Lite (charts). The census data is from IPUMS USA, University of Minnesota, [www.ipums.org](https://www.ipums.org).
+
+## Updates
+
+- 10 December 2026: The summary at the top now sets out the snack's aim, what prompted it and the finding, in place of a claim and a verdict. The finding now opens with a one-word answer, "Partly".

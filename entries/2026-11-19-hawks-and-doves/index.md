@@ -352,3 +352,7 @@ Short Hansard paraphrases and references are attributed under the [Open Parliame
 The count uses distinct cumulative usage events in the Codex transcript. The site's supplied usage script handles Claude transcripts, so a Codex adapter exported the [usage snapshot](data/usage-snapshot.json).
 
 Tokens read include cached history, counted within input rather than added twice. Tokens written include reasoning. The usage snapshot covers this research and drafting session up to its stated timestamp; later checks and publication are excluded. Other tools were Python, Sketch Engine, public APIs, web search and Vega-Lite.
+
+## Updates
+
+- 10 December 2026: The summary at the top now sets out the snack's aim, what prompted it and the finding, in place of a claim and a verdict. The finding now opens with a one-word answer, "Partly".

@@ -242,3 +242,7 @@ The site’s session-usage helper was run but expects Claude-format transcripts 
 | gpt-6.1-sol | Council revision builder; later usage outside initial snapshot | Not supplied | Not supplied | Not supplied |
 
 Tokens read include repeated cached history: 12,886,912 of the input tokens were reported as cached, a subset of the total, not an addition. Output includes 10,888 reported reasoning tokens. These are measured session-usage counts, not unique source words or a monetary cost. No ancient-text research model or agentic decipherment benchmark was run. The earlier source review returned Gemini 4 Neon. This round used three independently commissioned reviews: GPT-6 Astra (gpt-6-astra), Claude Fable 5.2 (claude-fable-5-2), and Gemini 4 Neon. This builder is gpt-6.1-sol; no other model was called by the builder. Calls and tokens for the council and this later revision were not supplied; the measured initial snapshot is unchanged. Other tools were primary-source web retrieval, Python, uv and Vega-Lite/vl-convert.
+
+## Updates
+
+- 10 December 2026: The summary at the top now sets out the snack's aim, what prompted it and the finding, in place of a claim and a verdict.

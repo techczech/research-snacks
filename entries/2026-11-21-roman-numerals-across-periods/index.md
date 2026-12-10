@@ -242,3 +242,7 @@ The engine calculates candidate values and merges equivalent readings. The check
 | GPT-6.2 Sol | Article, checking package and revisions, pre-deployment snapshot | 63 | 10,265,890 | 38,413 |
 
 The Claude Code count covers the coordinator’s available session log. The Codex v2 and v3 counts cover their respective runs. The article count is a snapshot before the revised preview deployment. These counts exclude separate approval-review sessions. Tokens read include cached history. The table gives the available counts, so it is not a project-wide token total. Other research tools were web search and source retrieval, JavaScript and Node.js for the reader and tests, Python for the comparison tables, and Vega-Lite and vl-convert for the chart.
+
+## Updates
+
+- 10 December 2026: The summary at the top now sets out the snack's aim, what prompted it and the finding, in place of a claim and a verdict.

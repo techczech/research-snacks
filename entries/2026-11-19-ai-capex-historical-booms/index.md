@@ -570,3 +570,7 @@ Judgement steps include the boom windows, cumulative reference years, calendar a
 | Web retrieval, Python, Poppler, Vega-Lite and vl-convert | Source extraction, arithmetic and original charts | — | — | — |
 
 Counts cover the original research/draft snapshot, including cached history and instructions. Review, revision and release counts were unavailable; a dash means unrecorded, not zero.
+
+## Updates
+
+- 10 December 2026: The summary at the top now sets out the snack's aim, what prompted it and the finding, in place of a claim and a verdict. The finding now opens with a one-word answer, "Partly".

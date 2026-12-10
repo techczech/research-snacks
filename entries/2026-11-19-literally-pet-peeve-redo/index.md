@@ -262,3 +262,7 @@ Google requests used unsmoothed, case-insensitive 2019 datasets for 1800–2019.
 The site's Claude-transcript usage script produced no rows for this Codex transcript. A supplementary parser counted distinct cumulative Codex usage events from the measured interval above. Calls mean recorded model-completion events. Tokens read include cached history; cached input is already included, not added again. Tokens written include reasoning. Counts cover this implementation session to the snapshot, excluding later verification and deployment. The underlying transcript and account records are private.
 
 Python, Sketch Engine, Google Books Ngram Viewer and Vega-Lite supplied retrieval and analysis. No separate writer or independent research reviewer took part.
+
+## Updates
+
+- 10 December 2026: The summary at the top now sets out the snack's aim, what prompted it and the finding, in place of a claim and a verdict. The finding now opens with a one-word answer, "Partly".

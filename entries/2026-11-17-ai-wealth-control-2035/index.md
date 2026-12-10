@@ -203,3 +203,7 @@ Usage is recorded from the current Codex transcript through 08:36:53 GMT on 17 N
 | gpt-6.1-sol | Source checking, analysis, drafting and publication | 30 | 4,016,524 | 21,530 |
 
 Other tools: web search and retrieval, Python, Poppler, Vega-Lite and vl-convert. Human time is an estimate; the time spent on the earlier exploration is not included in this run's duration.
+
+## Updates
+
+- 10 December 2026: The summary at the top now sets out the snack's aim, what prompted it and the finding, in place of a claim and a verdict.

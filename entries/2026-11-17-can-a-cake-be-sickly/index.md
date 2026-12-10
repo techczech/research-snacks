@@ -159,3 +159,7 @@ The checking repository preserves the food annotations with their contexts, the 
 | Codex, original study | Retrieval, interpretation and report | Not recorded | Not recorded | Not recorded |
 
 The original records name Codex but do not record its model version or token totals. Repackaging counts come from this implementation session’s transcript, exported during that run. Calls count distinct cumulative usage events. Tokens read include cached history; cached input is part of the input total, not added twice. Tokens written include reasoning. Python and Vega-Lite were the other tools.
+
+## Updates
+
+- 10 December 2026: The summary at the top now sets out the snack's aim, what prompted it and the finding, in place of a claim and a verdict.

@@ -406,3 +406,7 @@ The [checking package’s source register](https://github.com/techczech/research
 | Vega-Lite and vl-convert | Original charts and interactive specifications | — | — | — |
 
 Token counts come from the research session transcript, including cached input history and loaded instructions. The snapshot includes initial checks and excludes subsequent rebase, production release and live verification. A dash means unrecorded, not zero.
+
+## Updates
+
+- 10 December 2026: The summary at the top now sets out the snack's aim, what prompted it and the finding, in place of a claim and a verdict.

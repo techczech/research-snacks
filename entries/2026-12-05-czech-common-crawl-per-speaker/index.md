@@ -292,6 +292,7 @@ Where Common Crawl and FineWeb-2 disagree most, Common Crawl ranks the language 
 - **Low digital footprints.** The note under the table already said the rows were picked by hand. It now says that this was done without a written rule and after the numbers were seen, and names Igbo, a lower value that was left out.
 
 Every figure is as published; the corrections add context. The log's closing section lists the three choices it marks as made or shaped after results were seen.
+- 10 December 2026: The summary at the top now sets out the snack's aim, what prompted it and the finding, in place of a claim and a verdict.
 
 ## How this was made
 
