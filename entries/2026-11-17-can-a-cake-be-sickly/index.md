@@ -6,9 +6,9 @@ shortlink: rs-5qjr
 author: Dominik Lukeš
 category: linguistics
 tags: [linguistics, corpus-linguistics, English-usage, sickly]
-claim: 'Can “sickly” describe food and other inanimate things, before a noun or after a verb, as the only adjective? Is there a British–American difference?'
-claim_source: https://github.com/techczech/research-snacks-data/blob/main/snacks/2026-11-17-can-a-cake-be-sickly/METHOD.md
-verdict: Both uses occur without another adjective; the American sample is too sparse to establish a British–American difference.
+aim: "Find out whether “sickly” can describe food and other inanimate things as the only adjective, and whether British and American usage differ."
+prompted_by: {title: "Original study method note", url: "https://github.com/techczech/research-snacks-data/blob/main/snacks/2026-11-17-can-a-cake-be-sickly/METHOD.md"}
+finding: "Yes, both uses occur without another adjective. The American sample is too sparse to establish a British–American difference."
 time_taken: 19.1 minutes to the usage snapshot on 17 November 2026; subsequent publication and live checks excluded. Original study duration was not recorded.
 human_time: Not measured for repackaging; the human supplied the question, existing report and publication brief.
 tools: ['Codex (gpt-6.1-sol)', Python, Sketch Engine (original study), Vega-Lite]

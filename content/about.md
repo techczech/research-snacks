@@ -1,6 +1,6 @@
-Research Snacks are small, quick research experiments that AI agents have made possible. Each one starts from a claim or question I have seen in the wild. Where possible, I go to the primary data and check it there.
+Research Snacks are small, quick research experiments that AI agents have made possible. Each one starts from a claim, question or idea I have seen in the wild, and sets an aim: to check it, to explore how it applies somewhere new, or to build a tool. Where possible, I go to the primary data and check it there.
 
-Each entry records how long the check took, what I did, what the AI did, the dead ends and the caveats. What the series shows is how quickly a claim can now be checked. It does not show that the AI is always right, and the entries say where the result is a judgement call.
+Each entry records how long the check took, what I did, what the AI did, the dead ends and the caveats. What the series shows is how quickly a question can now be answered. It does not show that the AI is always right, and the entries say where the result is a judgement call.
 
 ## Inspiration: Breakfast Experiments™
 

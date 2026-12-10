@@ -4,11 +4,9 @@ title: Revolution speed and a 2011 claim
 date: 2026-11-19
 shortlink: rs-y2gu
 author: Dominik Lukeš
-claim: "Faster communication makes little difference to how quickly regimes fall: Egypt in 2011 took 17 days
-  and Czechoslovakia in 1989 took 23."
-claim_source: https://metaphorhacker.net/2011/05/the-natural-logistics-of-life-the-internet-really-changes-almost-nothing/
-verdict: The warning against equating communication speed with political speed holds up. The gap was six days,
-  not five; neither two cases nor this selected wider comparison establishes that technology has no effect.
+aim: "Check whether faster communication makes little difference to how quickly regimes fall, using Egypt in 2011 (17 days) and Czechoslovakia in 1989 (23 days)."
+prompted_by: {title: "The natural logistics of life (2011 post)", url: "https://metaphorhacker.net/2011/05/the-natural-logistics-of-life-the-internet-really-changes-almost-nothing/"}
+finding: "Partly. The warning against equating communication speed with political speed holds up. The gap was six days, not five; neither two cases nor this selected wider comparison establishes that technology has no effect."
 time_taken: 16.7 minutes from session start to saved draft and usage snapshot; reproduction, release checks
   and deployment followed
 human_time: About 5–10 minutes to formulate the research brief (estimate); no additional human research time measured.

@@ -4,7 +4,7 @@ import source from '../../data/datasets-source.json';
 export const catalogue=snapshot;
 export const catalogueSource=source;
 export const accessTypes=['open','free registration','on request','licensed','paid','unclear'] as const;
-export const catalogueIntro='Public datasets encountered while checking claims, including those considered but not used. Each record describes what the data holds, how to get it and which Research Snacks used it.';
+export const catalogueIntro='Public datasets encountered while researching snacks, including those considered but not used. Each record describes what the data holds, how to get it and which Research Snacks used it.';
 export const accessKey='Access says how you get the data: open (download or browse without an account), free registration, on request (ask the provider), licensed (accept a user licence or use a licensed service, sometimes free), paid, or unclear (the provider pages could not be verified). Reuse terms differ from access: an open page can still restrict copying.';
 type SnackEntry={id:string;title:string};
 export function resolveDatasets(entries:SnackEntry[],datasets=catalogue){

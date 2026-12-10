@@ -4,9 +4,9 @@ title: Did work change more from 1900 to 1969 than from 1957 to 2026?
 date: 2026-11-17
 shortlink: rs-shj3
 author: Dominik Lukeš
-claim: "2026 is similar to 1957 in a way that 1969 was not from 1900."
-claim_source: https://x.com/emollick/status/2122176524610884061
-verdict: "True only when work is counted in the job categories of 1950: then 1900–1970 changed 1.3 to 1.6 times as much as 1950–2024 or 1960–2024. Counted in today's finer categories, the later span changed about as much, and women's work, college, professional work and immigration changed more."
+aim: "Check whether 2026 is similar to 1957 in a way that 1969 was not from 1900, by comparing how much work changed in each period."
+prompted_by: {title: "Post by Ethan Mollick on the pace of change", url: "https://x.com/emollick/status/2122176524610884061"}
+finding: "Yes, but only when work is counted in the job categories of 1950: then 1900–1970 changed 1.3 to 1.6 times as much as 1950–2024 or 1960–2024. Counted in today's finer categories, the later span changed about as much, and women's work, college, professional work and immigration changed more."
 time_taken: About an hour from question to first charts
 human_time: A few minutes of steering, plus saving one paper to a reference manager
 tools: ["Claude Code (Claude Opus 5.5)", IPUMS USA API, Python, Google Books Ngram Viewer, Vega-Lite]

@@ -25,7 +25,7 @@ test('frontmatter validation and recursive privacy checks fail before output',()
  const original=readFileSync(join(entry._folder,'index.md'),'utf8');
  try{
   writeFileSync(join(dir,'index.md'),original);expect(parseEntry(dir).id).toBe(entry.id);
-  const mutations: [string | RegExp,string][] = [[`id: ${entry.id}`,'id: different'],['title:','missing_title:'],[/^date:.*$/m,'date: 2026-02-30'],['tools:','wrong_tools:'],['claim_source:','missing_claim_source:']];
+  const mutations: [string | RegExp,string][] = [[`id: ${entry.id}`,'id: different'],['title:','missing_title:'],[/^date:.*$/m,'date: 2026-02-30'],['tools:','wrong_tools:'],['prompted_by:','missing_prompted_by:']];
   for(const [before,after] of mutations){
    const changed=original.replace(before,after);expect(changed).not.toBe(original);
    writeFileSync(join(dir,'index.md'),changed);expect(()=>parseEntry(dir)).toThrow();

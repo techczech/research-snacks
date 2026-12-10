@@ -4,9 +4,9 @@ title: Could AI control more wealth by 2035 than humans do today?
 date: 2026-11-17
 shortlink: rs-xcfa
 author: Dominik Lukeš
-claim: "davidad predicts that by 2050 AI will control more wealth than humans currently control; Dominik suggests 2035."
-claim_source: https://x.com/davidad
-verdict: "2035 is plausible as an aggressive scenario for delegated capital allocation. Historical transitions do not establish a global wealth crossover or support almost-sure confidence."
+aim: "Check whether AI could plausibly control more wealth by 2035 than humans do today."
+prompted_by: {title: "davidad's prediction about AI and wealth", url: "https://x.com/davidad"}
+finding: "2035 is plausible as an aggressive scenario for delegated capital allocation. Historical transitions do not establish a global wealth crossover or support almost-sure confidence."
 time_taken: "14.9 minutes from start to the first complete draft and usage snapshot; publication checks followed"
 human_time: "A few minutes to specify the question and supply the earlier work (estimate); the earlier exploration is additional, unmeasured time."
 tools: ["Codex (gpt-6.1-sol)", Web search, Python, Poppler, Vega-Lite, vl-convert]

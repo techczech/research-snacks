@@ -1,6 +1,6 @@
 # Research Snacks
 
-Small research experiments with AI agents: how fast can a claim be checked? Each entry takes a public claim, checks it against public data with an AI agent, and records the verdict, the time taken and how long a person would have needed. Published at https://researchsnacks.semanticmachines.fyi. Sister site: [Model Data Points](https://datapoints.semanticmachines.fyi).
+Small research experiments with AI agents: how fast can a question be answered? Each entry sets an aim, works on it with public data and an AI agent, and records the finding, the time taken and how long a person would have needed. Published at https://researchsnacks.semanticmachines.fyi. Sister site: [Model Data Points](https://datapoints.semanticmachines.fyi).
 
 ## Check the research
 
@@ -9,7 +9,7 @@ The [research-snacks-data repository](https://github.com/techczech/research-snac
 ## Add an entry
 
 1. Create `entries/YYYY-MM-DD-short-slug/index.md`: YAML frontmatter plus a Markdown body. The folder name is the id and the URL.
-2. Required frontmatter: `id` (equal to the folder name), `title`, `date`, `claim`, `claim_source` (URL), `verdict`, `time_taken`, `human_time`, `tools` (list), `data_sources` (list), `summary`, and `shortlink` (`rs-xxxx`, minted when the snack is published; see AGENTS.md).
+2. Required frontmatter: `id` (equal to the folder name), `title`, `date`, `aim` (one sentence in our own words, starting with a verb), `prompted_by` (`{title, url}`), `finding`, `time_taken`, `human_time`, `tools` (list), `data_sources` (list), `summary`, and `shortlink` (`rs-xxxx`, minted when the snack is published; see AGENTS.md).
    Optional: `author` (default Dominik Lukeš) and `references`, a list of mappings with `type` (article, report, dataset, webpage, video, post), `authors`, `title`, `year` or `date`, and where they apply `container`, `volume`, `issue`, `pages`, `publisher`, `place`, `doi`, `url`, `note`, `corporate: true` for an organisation as author. Every page carries `citation_*` and Dublin Core metadata so reference managers save the page as one web page item. Entries include a copyable "Cite this page" block; references remain formatted text with a separate `references.ris` download for importing the reference list.
 5. End the body with a "Models, tools and tokens" table. `python3 -I scripts/agent-usage.py [--t3-thread TITLE] [transcript or rollout ...]` prints one row per agent instance (Claude Code sessions and subagents, Codex rollouts and their children) with input, cached, cache-write, reasoning and output tokens; `--json` gives the same rows for the data package's `usage.json`.
 3. Put assets beside it: `charts/` (PNG; the first, alphabetically, is the social-media image), `data/` (CSV), `code/` (scripts). Link them from the body with relative paths such as `charts/1-example.png`.

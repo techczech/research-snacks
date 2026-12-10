@@ -15,7 +15,7 @@ export function getHomeData(entries:Entry[]=getEntries()) {
   const subject=discovery?.subject || copy.subjects.find(s=>s.id===entry.category)?.id || 'other-research';
   if(!subjects.some(s=>s.id===subject))subjects.push({id:subject,label:'Other research',description:'Further evidence checks',count:0});
   subjects.find(s=>s.id===subject)!.count++;
-  return {...entry,subject,question:discovery?.question || entry.title,finding:discovery?.finding || entry.verdict};
+  return {...entry,subject,question:discovery?.question || entry.title,finding:discovery?.finding || entry.finding};
  });
  const counts=new Map<string,number>();
  // Tag pages include a matching authored category as well as explicit tags.

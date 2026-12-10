@@ -4,9 +4,9 @@ title: Is Czech the most represented language in Common Crawl per speaker?
 date: 2026-12-05
 shortlink: rs-pnqt
 author: Dominik Lukeš
-claim: "I think I found, if I remember correctly, that Czech was the most represented language per capita of the country or native speakers."
-claim_source: https://commoncrawl.github.io/cc-crawl-statistics/plots/languages
-verdict: Partly. Among languages with a million or more speakers Czech has the most Common Crawl pages per speaker, but only narrowly, and that cut-off was chosen after Estonian, with almost twice Czech's figure, had come out on top. Online speakers explain about 40% of the differences between languages; wealth and national official status explain much of the rest.
+aim: "Check whether Czech is the most represented language in Common Crawl per speaker."
+prompted_by: {title: "Common Crawl language statistics", url: "https://commoncrawl.github.io/cc-crawl-statistics/plots/languages"}
+finding: "Partly. Among languages with a million or more speakers Czech has the most Common Crawl pages per speaker, but only narrowly, and that cut-off was chosen after Estonian, with almost twice Czech's figure, had come out on top. Online speakers explain about 40% of the differences between languages; wealth and national official status explain much of the rest."
 time_taken: "About 25 minutes of agent time from the request to the first preview (5 December, UK time), then about 20 minutes to revise after an independent review."
 human_time: "About one minute to pose the question (estimate). Excludes reading the preview."
 tools: [Claude Code (Claude Sonnet 5.5), Python, Vega-Lite]

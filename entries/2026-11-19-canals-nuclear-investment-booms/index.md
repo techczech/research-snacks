@@ -3,9 +3,9 @@ id: 2026-11-19-canals-nuclear-investment-booms
 title: "Canals and nuclear: smaller booms, long earnings and expensive failures"
 date: 2026-11-19
 shortlink: rs-35hv
-claim: "British canals and civil nuclear power may fill gaps in the historical AI investment comparison; nuclear revenues would be very small."
-claim_source: https://researchsnacks.semanticmachines.fyi/2026-11-19-ai-capex-historical-booms/#limits-of-this-check
-verdict: "Canal period-average spending was about 0.2% of GDP; the retrieved US nuclear series reached about 0.5%, with incomplete national coverage. Nuclear revenue was substantial at operating assets: the very-small-revenue guess is wrong as a general description. Revenue still has to cover construction, operation, financing and replacement."
+aim: "Explore whether British canals and civil nuclear power fill gaps in the historical comparison of AI investment, and how large their revenues were."
+prompted_by: {title: "Limits section of the AI spending and railway booms snack", url: "https://researchsnacks.semanticmachines.fyi/2026-11-19-ai-capex-historical-booms/#limits-of-this-check"}
+finding: "Canal period-average spending was about 0.2% of GDP; the retrieved US nuclear series reached about 0.5%, with incomplete national coverage. Nuclear revenue was substantial at operating assets, so the guess that it would be very small is wrong as a general description. Revenue still has to cover construction, operation, financing and replacement."
 time_taken: "26.4 minutes for research, draft and initial checks; production release followed."
 human_time: "Estimated 5–10 minutes to frame and read the questions; no human time log was supplied."
 tools:

@@ -4,9 +4,9 @@ title: Greek words for wisdom in Aristotle and on the web
 date: 2026-11-29
 shortlink: rs-tk6f
 author: Dominik Lukeš
-claim: "What if wisdom is only the ability to make pronouncements that are essentially empty of content on which one could base behavior?"
-claim_source: https://metaphorhacker.net/2020/01/potemkin-wisdoms-phronesis-and-pixar-how-wise-sayings-protect-us-from-meaning/
-verdict: Aristotle distinguishes judgement about what to do from theoretical wisdom. He discusses the power of wise-sounding generalisations under a separate word, γνώμη. Related Greek words survive on the modern web, where they have several different uses.
+aim: "Explore whether wisdom could be only the ability to make empty pronouncements, by looking at Greek words for wisdom in Aristotle and on the web."
+prompted_by: {title: "Potemkin wisdoms, phronesis and Pixar (2020 post)", url: "https://metaphorhacker.net/2020/01/potemkin-wisdoms-phronesis-and-pixar-how-wise-sayings-protect-us-from-meaning/"}
+finding: "Aristotle distinguishes judgement about what to do from theoretical wisdom. He discusses the power of wise-sounding generalisations under a separate word, γνώμη. Related Greek words survive on the modern web, where they have several different uses."
 time_taken: "About 25 minutes from the question to the local preview checkpoint."
 human_time: "About one minute to pose the question. Estimate excludes reading the preview."
 tools: [Codex (GPT-6.2 Sol), Claude Code (Claude Opus 5.5), Sketch Engine read-only API, Python, Vega-Lite, web search]

@@ -4,9 +4,9 @@ title: AI spending, railway booms and the revenue test
 date: 2026-11-19
 shortlink: rs-5rer
 author: Dominik Lukeš
-claim: "There is no twentieth-century US precedent for the infrastructure investment share; AI investment is likely to pay off if revenue keeps growing at the current pace or a little slower."
-claim_source: https://www.understandingai.org/p/19-charts-that-explain-the-state
-verdict: "A close twentieth-century precedent: US railways reached 2.19% of GDP in 1910, just below the reproduced 2.3% global-company proxy. Fast revenue growth and estimated in-service cost coverage support optimism, conditional on asset life, costs and future demand."
+aim: "Check whether the US has a twentieth-century precedent for today's AI infrastructure investment share, and whether current revenue growth would justify it."
+prompted_by: {title: "Understanding AI: 19 charts that explain the state of AI", url: "https://www.understandingai.org/p/19-charts-that-explain-the-state"}
+finding: "There is a close twentieth-century precedent: US railways reached 2.19% of GDP in 1910, just below the reproduced 2.3% global-company proxy. Fast revenue growth and estimated in-service cost coverage support optimism, conditional on asset life, costs and future demand."
 time_taken: "27.6 minutes from session start to the completed research draft and usage snapshot; release checks and deployment followed"
 human_time: "About 5–10 minutes to specify the questions and supply the screenshot (estimate); no additional human research time measured."
 tools: ["Codex (gpt-6.1-sol)", Web search, Python, Poppler, Vega-Lite, vl-convert]

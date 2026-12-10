@@ -4,9 +4,9 @@ title: "How do you read Roman numerals across periods?"
 date: "2026-11-21"
 shortlink: rs-m7j5
 kind: tool
-claim: "A calculator for translating Roman numerals across historical periods."
-claim_source: "https://researchsnacks.semanticmachines.fyi/2026-11-21-roman-numerals-across-periods/#what-dominik-asked-for"
-verdict: "The reader compares possible values using the period, the writing and the kind of document. The checked build returned the reported value for 46 of 48 selected historical examples."
+aim: "Build a calculator for reading Roman numerals across historical periods."
+prompted_by: {title: "Reader request for a Roman numeral calculator", url: "https://researchsnacks.semanticmachines.fyi/2026-11-21-roman-numerals-across-periods/#what-dominik-asked-for"}
+finding: "The reader compares possible values using the period, the writing and the kind of document. The checked build returned the reported value for 46 of 48 selected historical examples."
 time_taken: "Reader request at 09:31, evidence-based build committed at 10:42 and the audience update at 10:56 on 21 November (UK time, GMT). The revised preview followed."
 human_time: "A few minutes, estimated from the brief and follow-ups. Reading and preview review time were not measured."
 tools: ["Claude Opus 5.5", "GPT-6.2 Sol", "Claude Haiku 5.5", "Gemini 4 Neon", "Web search and source retrieval", "JavaScript and Node.js", "Python, Vega-Lite and vl-convert"]

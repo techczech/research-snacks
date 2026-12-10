@@ -4,9 +4,9 @@ title: "Which scripts were deciphered, and where could AI agents help?"
 date: "2026-11-19"
 shortlink: rs-a74q
 author: "Dominik Lukeš"
-claim: "Decipherment required combinations of evidence and iterative tests. Which parts could an AI agent automate?"
-claim_source: "https://www.arsinq.com/"
-verdict: "Every accepted language recovery in this sample had a readable parallel or key, including names, or a known language or close relative, usually both. Names were the usual way in. No agent advantage has been demonstrated."
+aim: "Find out which scripts were deciphered, what evidence made it possible, and which parts an AI agent could automate."
+prompted_by: {title: "Arsinq", url: "https://www.arsinq.com/"}
+finding: "Every accepted language recovery in this sample had a readable parallel or key, including names, or a known language or close relative, usually both. Names were the usual way in. No agent advantage has been demonstrated."
 time_taken: "Initial survey measured from 14:12:35 UK on 19 November; source-review and council revisions followed. Council revision timing is recorded separately; reviewer time and usage were not supplied."
 human_time: "No additional human research timed in the initial compilation; coordinator commissioned the independent review and revision. Human commissioning/reading time not measured."
 tools: ["Codex (gpt-6.1-sol)", "Gemini 4 Neon (coordinator-commissioned source review)", "Web search and primary-source retrieval", "Python and uv", "Vega-Lite and vl-convert"]

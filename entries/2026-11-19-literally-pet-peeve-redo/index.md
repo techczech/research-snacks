@@ -6,9 +6,9 @@ shortlink: rs-zdan
 author: Dominik Lukeš
 category: linguistics
 tags: [linguistics, corpus-linguistics, English-usage, literally, retrospective]
-claim: 'In 2011 I argued that literally primarily intensifies, including factually true expressions, and that complaints about its misuse ran ahead of the evidence. How much survives a new check?'
-claim_source: https://metaphorhacker.net/2011/02/literally-triumph-of-pet-peeve-over-matter/
-verdict: 'Right about established emphatic usage and overlapping functions; too categorical about register and grammar. The old frequency comparisons and claims about confusion remain unproved.'
+aim: "Check how much of my 2011 argument about “literally” survives a new look at the evidence."
+prompted_by: {title: "Literally: triumph of pet peeve over matter (2011 post)", url: "https://metaphorhacker.net/2011/02/literally-triumph-of-pet-peeve-over-matter/"}
+finding: "Partly. I was right about established emphatic usage and overlapping functions, and too categorical about register and grammar. The old frequency comparisons and claims about confusion remain unproved."
 time_taken: '21.4 minutes to the research and draft snapshot on 19 November 2026; later clean-clone, release and publication checks excluded.'
 human_time: 'Not measured. Estimated at 5–10 minutes to select the post and prepare the research brief; no human annotation or review was supplied during this run.'
 tools: ['Codex (gpt-6.1-sol)', Python, 'Sketch Engine API', 'Google Books Ngram Viewer', Vega-Lite]

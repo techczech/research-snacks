@@ -4,9 +4,9 @@ title: Is only 1 of 270 jobs from 1950 obsolete?
 date: 2026-11-16
 shortlink: rs-ukxd
 author: Dominik Lukeš
-claim: "Only 1 job out of 270 in the 1950 census is now obsolete (elevator operator)"
-claim_source: https://x.com/emollick/status/2122176524610884061
-verdict: The number comes from a paper that counted jobs eliminated by automation, not jobs that are obsolete. At least 15 more 1950 jobs are gone, many more collapsed, and most of today's work did not exist in 1950, so the claim understates how much work has changed.
+aim: "Check whether only 1 of the 270 jobs in the 1950 US census is now obsolete."
+prompted_by: {title: "Post by Ethan Mollick on 1950 jobs", url: "https://x.com/emollick/status/2122176524610884061"}
+finding: "Partly. The number comes from a paper that counted jobs eliminated by automation, not jobs that are obsolete. At least 15 more 1950 jobs are gone, many more collapsed, and most of today's work did not exist in 1950, so the figure understates how much work has changed."
 time_taken: About 30 minutes from question to charts; 45 with the first follow-up; about an hour more for the revision with the 1972 film
 human_time: About 5 minutes (registering for a free IPUMS account), plus reading the outputs and steering
 tools: ["Claude Code (Claude Opus 5.5, with Claude Sonnet 5.5 and Claude Haiku 5.5 subagents)", IPUMS USA API, Python, yt-dlp]

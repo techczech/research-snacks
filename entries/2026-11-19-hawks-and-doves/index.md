@@ -13,9 +13,9 @@
     "corpus-linguistics",
     "monetary-policy"
   ],
-  "claim": "Political hawks and doves never acquire other bird behaviour, especially hawks hunting or killing doves; this is unusual because most public metaphors are elaborated.",
-  "claim_source": "https://metaphorhacker.net/2011/04/why-dont-metaphorical-hawks-kill-metaphorical-doves/",
-  "verdict": "My 2011 post overstated the lack of elaboration: feathers, calls, flight and a chase image existed. Killing or eating political doves remains unfound here, and the claim about most metaphors is untested.",
+  "aim": "Check whether political hawks and doves never acquire other bird behaviour, especially hawks hunting or killing doves, and whether most public metaphors are elaborated.",
+  "prompted_by": {"title": "Why don't metaphorical hawks kill metaphorical doves? (2011 post)", "url": "https://metaphorhacker.net/2011/04/why-dont-metaphorical-hawks-kill-metaphorical-doves/"},
+  "finding": "Partly. My 2011 post overstated the lack of elaboration: feathers, calls, flight and a chase image existed. Killing or eating political doves remains unfound here, and the claim about most metaphors is untested.",
   "time_taken": "24.1 minutes of recorded research and drafting on 19 November 2026; later verification and publication excluded.",
   "human_time": "Estimated zero minutes of additional human research during the recorded run; time preparing the question and brief was not measured.",
   "tools": [

@@ -2,7 +2,7 @@
 title: Research Snacks front-page content
 date: 2026-11-21
 register: AS DOMINIK
-status: Front-page presentation copy; original entry claims and verdicts remain canonical
+status: Front-page presentation copy; original entry aims and findings remain canonical
 site_name: Research Snacks
 intro: Public claims checked against evidence, with AI assistance. Each snack gives the finding, sources and method so you can judge the result.
 nav: {entries: Entries, about: About, sister: Model Data Points, search: Search}
@@ -54,6 +54,6 @@ entries:
     finding: 'The original count concerns jobs eliminated by automation. At least 15 more have gone; “obsolete” is a different claim.'
 ---
 
-These are editorial summaries for choosing what to read, not replacements for the original claims or verdicts. The exact frontmatter is preserved in the research inventory. The purpose is to let an outside reader recognise a question and its finding without knowledge of the author's previous posts.
+These are editorial summaries for choosing what to read, not replacements for the original aims or findings. The exact frontmatter is preserved in the research inventory. The purpose is to let an outside reader recognise a question and its finding without knowledge of the author's previous posts.
 
 The concise copy deliberately retains uncertainty: “not found” does not mean never; historical precedent does not establish a forecast; small samples do not settle national differences. Each question links to its complete check. No traffic-light truth labels are proposed.
