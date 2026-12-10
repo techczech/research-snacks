@@ -5,7 +5,7 @@
   "date": "2026-11-22",
   "shortlink": "rs-ukgm",
   "kind": "tool",
-  "aim": "Find out how much time different countries require before someone can work in medicine.",
+  "aim": "Build a tool that compares how long the routes into medicine take in different countries.",
   "prompted_by": {"title": "Question about medical training routes", "url": "https://researchsnacks.semanticmachines.fyi/2026-11-22-medicine-training-routes/#what-dominik-asked"},
   "finding": "The selected routes reach a general medical licence after 5½ to 9 post-school years. First registration and completion of GP or family-medicine training are different milestones. These requirements do not establish a minimum needed for competence.",
   "time_taken": "Medicine-only source pass: 12:57:37 GMT to the first data commit at 13:31:09 on 22 November (33 minutes 32 seconds elapsed). The first packaged preview was committed at 13:31:24. Later review and snack preparation followed; active work and human review were not separately timed.",
