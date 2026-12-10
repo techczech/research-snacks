@@ -1,0 +1,108 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "autosize": {
+  "type": "fit",
+  "contains": "padding"
+ },
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "How often did agents search for a value they had guessed?",
+  "subtitle": "Observed in one benchmark against observed in the field. Not directly comparable: different task, counting and unit."
+ },
+ "height": 300,
+ "mark": {
+  "type": "bar"
+ },
+ "encoding": {
+  "x": {
+   "field": "measure",
+   "type": "nominal",
+   "title": null,
+   "axis": {
+    "labelAngle": 0,
+    "labelFontSize": 13
+   }
+  },
+  "xOffset": {
+   "field": "setting",
+   "sort": [
+    "Benchmark: Shapiro's test",
+    "In the field: Research Snacks builds"
+   ]
+  },
+  "y": {
+   "field": "pct",
+   "type": "quantitative",
+   "title": "Per cent",
+   "scale": {
+    "domain": [
+     0,
+     60
+    ]
+   }
+  },
+  "color": {
+   "field": "setting",
+   "type": "nominal",
+   "sort": [
+    "Benchmark: Shapiro's test",
+    "In the field: Research Snacks builds"
+   ],
+   "scale": {
+    "domain": [
+     "Benchmark: Shapiro's test",
+     "In the field: Research Snacks builds"
+    ],
+    "range": [
+     "#eb6834",
+     "#2a78d6"
+    ]
+   }
+  },
+  "tooltip": [
+   {
+    "field": "setting",
+    "title": "Where"
+   },
+   {
+    "field": "measure",
+    "title": "Measure"
+   },
+   {
+    "field": "pct",
+    "title": "Per cent"
+   },
+   {
+    "field": "count",
+    "title": "Count"
+   }
+  ]
+ },
+ "data": {
+  "url": "charts/1-headline-rate.csv"
+ }
+}
