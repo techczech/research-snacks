@@ -4,13 +4,13 @@ title: How far off was an estimate of AI electricity from API prices?
 date: 2026-12-09
 shortlink: rs-aq53
 author: Dominik Lukeš
-claim: "AI electricity can be estimated from the API price: about 4.2 kWh per million output tokens for Claude Opus 5.5, or 2.1 watt-hours for a 500-token answer."
-claim_source: https://researchsnacks.semanticmachines.fyi/2026-12-09-openai-water-electricity/#what-was-assumed
-verdict: "Right range, but untested. 2.1 watt-hours for a 500-token answer sits between OpenAI's median query (0.33) and mean (2.9), but the paper has no per-model figures to check it against. A median query's electricity costs about 0.003 US cents, and no model's margin can be worked out from the paper."
 time_taken: "About an hour of agent time: the research run took about 10 minutes (22:05 to 22:15 UK time on 9 December) and the build, two independent reviews, three cold reads and the revisions about 55 minutes (22:43 to about 23:40)"
 human_time: "Estimated at 5 minutes of Dominik's time: two questions and one yes (not measured)"
 tools: [Claude Code (Claude Sonnet 5.5), Claude Opus 5.5 (writer), Claude Haiku 5.5 (cold reader), Codex (GPT-6.2 Sol; research and independent review), Python, Vega-Lite]
 data_sources: [OpenAI Inference Water and Energy Use (2026), OpenAI GPT-5.6 launch and July price update, US EIA Electric Power Monthly Tables 5.3 and 5.6.A, NVIDIA DGX B200 user guide, Lenovo Press LP2368, Anthropic PBC final prospectus (424B4)]
+aim: "Compare the estimate of AI electricity we made on 2 December from API prices, about 2.1 watt-hours for a 500-token answer from Claude Opus 5.5, with OpenAI's measured figures for ChatGPT and Codex. Then work out what the electricity in a query costs, how it compares with hardware in a model of one GPU server, and whether OpenAI's paper can say anything about any model's margin."
+prompted_by: {title: "OpenAI, Inference Water and Energy Use (9 December 2026)", url: "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf", background: "On 9 December 2026 OpenAI published a technical paper, Inference Water and Energy Use, with a post summarising it. It reports the electricity and water used by ChatGPT and Codex queries in July 2026: 0.33 watt-hours for the median query and 2.9 for the mean. A week earlier, for a talk to engineers, we had estimated AI electricity by working backwards from the API price, so the paper gave published figures to set that estimate against."}
+finding: "Partly. The estimate is in the right range: 2.1 watt-hours for a 500-token answer sits between OpenAI's median query (0.33) and mean (2.9). But the paper has no figures per model or per token, so it cannot test the estimate, and the comparison moves with the assumed answer length. A median query's electricity costs about 0.003 US cents, hardware in the server model costs far more than its electricity, and no model's margin can be worked out from the paper."
 summary: "On 2 December we estimated AI electricity from API prices, assuming an 80% margin and electricity at 10% of serving costs: about 2.1 watt-hours for a 500-token answer from Claude Opus 5.5. OpenAI's new paper puts ChatGPT and Codex queries at 0.33 watt-hours (median) and 2.9 (mean). The estimate is in range, but the paper has no per-model data to test it, or to give any model's margin."
 references:
   - type: report
