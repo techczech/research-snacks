@@ -1,4 +1,4 @@
 label,big,line,detail
 Claude Opus 5.5,2.0 kWh,per million output tokens,90% interval 0.68 to 5.8 kWh
 "Any model, per dollar",0.10 kWh,of electricity per US dollar of API spend,90% interval 0.04 to 0.23 kWh
-What OpenAI's figures add,13× → 5.5×,"width of the 90% interval, before and after",calibrating on OpenAI's measured mean query
+What OpenAI's figures add,13× → 5.5×,"spread of the 90% interval, top ÷ bottom",before → after the OpenAI check

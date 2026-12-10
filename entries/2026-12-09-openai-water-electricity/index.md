@@ -6,7 +6,7 @@ shortlink: rs-aq53
 author: Dominik Lukeš
 time_taken: "About 50 minutes of agent time on 10 December (16:03 to about 16:50 UK time), with two independent models built in parallel in about 11 minutes; the first version on 9 December took about an hour more"
 human_time: "Estimated at 5 minutes of Dominik's time: the reframing and a request for independent models (not measured)"
-tools: [Claude Code (Claude Opus 5.5; model, page build), Claude Fable 5.2 (independent model), Codex (GPT-6.2 Astra; independent model), Claude Opus 5.5 (writer), Python, Vega-Lite]
+tools: [Claude Code (Claude Opus 5.5; model, page build), Claude Fable 5.2 (independent model), Codex (GPT-6.2 Astra; independent model), Claude Opus 5.5 (writer), Claude Haiku 5.5 (cold reader), Python, Vega-Lite]
 data_sources: [OpenAI Inference Water and Energy Use (2026), API price pages of Anthropic, Google and OpenAI (10 December 2026), US EIA Electric Power Monthly Tables 5.3 and 5.6.A, NVIDIA DGX B200 user guide, Lenovo Press LP2368, Anthropic PBC final prospectus (424B4), OpenAI usage paper (Chatterji et al. 2025), OpenAI revenue and user announcements (2026)]
 aim: "Estimate how much electricity any AI model uses from its API price. The price is split into the provider's serving cost, the electricity share of that cost and the price of electricity, each with a range. OpenAI's measured electricity for ChatGPT and Codex then checks the result, and the estimate is applied to 13 models from Anthropic, Google and OpenAI. Two other modellers built their own versions of the same estimate, and their results are shown beside this one."
 prompted_by: {title: "OpenAI, Inference Water and Energy Use (9 December 2026)", url: "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf", background: "On 9 December 2026 OpenAI published a technical paper, Inference Water and Energy Use, with the electricity used by ChatGPT and Codex queries in July 2026: 0.33 watt-hours for the median query and 2.9 for the mean. It gives no figures for any single model, and none for API traffic. On 2 December, for a talk to engineers, we had estimated a model's electricity by working backwards from its API price. OpenAI's mean gives a measured figure to check that kind of estimate against, and so to estimate, with an interval, the electricity of any model that has a published price."}
@@ -205,7 +205,7 @@ Four more numbers are needed to get there, and each gets a range:
 
 **How this was calculated.** Medians, ranges and bases from `data/priors.csv`. Each is drawn from a lognormal distribution (the API share from a logit-normal one) matching the median and 90% range.
 
-Each draw of the three links, together with these four numbers, predicts what OpenAI's mean query should have used. Draws that predict close to 2.9 Wh count for more, and draws that predict far from it count for less. OpenAI's 2.9 Wh is allowed an error of ×/÷ 1.18. The weighted draws are the posterior.
+Each draw of the three links, together with these four numbers, predicts what OpenAI's mean query should have used. Draws that predict close to 2.9 Wh count for more, and draws that predict far from it count for less. OpenAI's 2.9 Wh is allowed an error of about 18% either way. The weighted draws are the posterior.
 
 ![Histogram of electricity per US dollar of API spend on a log scale: the grey prior spreads from about 0.01 to 1 kWh, the blue posterior is narrower around the same centre of 0.10 kWh, and an orange line marks the 2 December assumption of 0.21](charts/2-prior-posterior.png)
 
@@ -227,7 +227,7 @@ For ChatGPT and Codex, the posterior is 0.193 kWh per dollar (0.11 to 0.339). Th
 
 ### From one company to every model
 
-OpenAI's figures describe one company's products, and the estimate has to carry over to Anthropic's and Google's models and to OpenAI's own API. Providers and price tiers differ in hardware, efficiency and margin. Each model therefore gets its own factor on top of the general electricity per dollar, with a 90% range of ×/÷ 1.93. OpenAI's own products get such a factor too in the check above. This factor makes each model's interval wider than the interval for electricity per dollar.
+OpenAI's figures describe one company's products, and the estimate has to carry over to Anthropic's and Google's models and to OpenAI's own API. Providers and price tiers differ in hardware, efficiency and margin. Each model therefore gets its own factor on top of the general electricity per dollar, with a 90% range from about half to about twice the general figure (a factor of 1.93 either way). OpenAI's own products get such a factor too in the check above. This factor makes each model's interval wider than the interval for electricity per dollar.
 
 ## Three models, built separately
 
@@ -262,7 +262,7 @@ Together, 1.8 × 1.65 ≈ 3, the gap for Anthropic's models. Fable also handles 
 
 ### Why Astra's interval is wider
 
-Astra's centre matches this page: 110 Wh per dollar against 99.5. Its intervals are wider because it allows more room in two places. It lets the step from ChatGPT dollars to API dollars be off by a factor of 6 either way, where this page allows 1 to 4. And it gives each provider a factor of 3 and each model a factor of 4 on top, where this page has ×/÷ 1.93 for the two combined. Its 90% interval for Claude Opus 5.5 runs from 0.25 to 19 kWh per million output tokens.
+Astra's centre matches this page: 110 Wh per dollar against 99.5. Its intervals are wider because it allows more room in two places. It lets the step from ChatGPT dollars to API dollars be off by a factor of 6 either way, where this page allows 1 to 4. And it gives each provider a factor of 3 and each model a factor of 4 on top, where this page has a factor of 1.93 for the two combined. Its 90% interval for Claude Opus 5.5 runs from 0.25 to 19 kWh per million output tokens.
 
 Astra also tried a different link between price and electricity. If electricity scales with the square root of price, the ratio between Claude Opus 5.5 and Claude Haiku 5.5 drops from 40 to about 6.
 
@@ -311,17 +311,20 @@ The query log in the data package (`queries.jsonl`) has 174 entries: 44 web sear
 
 ### Models, tools and tokens
 
-Claude Code with Claude Opus 5.5 built the estimate, the data package, the charts and the page. Claude Fable 5.2 and, in Codex, GPT-6.2 Astra each built an independent model. Claude Opus 5.5 wrote the page text. Python ran the calculations and Vega-Lite drew the interactive charts.
+Claude Code with Claude Opus 5.5 built the estimate, the data package, the charts and the page. Claude Fable 5.2 and, in Codex, GPT-6.2 Astra each built an independent model. Claude Opus 5.5 wrote the page text, and Claude Haiku 5.5 read the preview cold and said back what it claimed. Python ran the calculations and Vega-Lite drew the interactive charts.
+
+The table covers this page's main thread with its subagents (the writer and the cold reader), and the Fable and Astra sessions, found by searching the 10 December transcripts for their output folders. The 9 December version's usage is not included.
 
 <!-- Agent usage start -->
 | Agent | Harness | Model | Calls | Input (uncached) | Cached read | Cache write | Reasoning | Output | Total |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| Main thread: model, data package, charts, page build | Claude Code | claude-opus-5-5 | 78 | 158 | 15,908,793 | 279,487 | 28,680 | 81,752 | 16,270,190 |
+| Main thread: model, data package, charts, page build | Claude Code | claude-opus-5-5 | 93 | 188 | 20,738,171 | 298,041 | 29,692 | 92,102 | 21,128,502 |
 | Writer of the page text | Claude Code | claude-opus-5-5 | 13 | 26 | 1,234,565 | 158,383 | 14,088 | 33,652 | 1,426,626 |
+| Cold reader of the preview | Claude Code | claude-haiku-5-5 | 2 | 4 | 3,970 | 25,778 | 2,563 | 4,053 | 33,805 |
 | Energy from API prices ▸ Research: Fable independent model | Claude Code | claude-fable-5-2 | 21 | 42 | 3,378,916 | 234,190 | 17,320 | 48,796 | 3,661,944 |
 | Independent model (GPT-6.2 Astra) | Codex | gpt-6.2-astra | 44 | 126,521 | 4,297,728 | 0 | 2,501 | 19,032 | 4,443,281 |
-| **Subtotal claude-opus-5-5** |  | **claude-opus-5-5** | **91** | **184** | **17,143,358** | **437,870** | **42,768** | **115,404** | **17,696,816** |
-| **Total** |  |  | **156** | **126,747** | **24,820,002** | **672,060** | **62,589** | **183,232** | **25,802,041** |
+| **Subtotal claude-opus-5-5** |  | **claude-opus-5-5** | **106** | **214** | **21,972,736** | **456,424** | **43,780** | **125,754** | **22,555,128** |
+| **Total** |  |  | **173** | **126,781** | **29,653,350** | **716,392** | **66,164** | **197,635** | **30,694,158** |
 <!-- Agent usage end -->
 
 **How this was calculated.** Each row sums the token counts that the model's session file records for that instance (calls, uncached input, cached read, cache write, reasoning, output; total = input + cached read + cache write + output, with reasoning counted inside output). The script is `scripts/agent-usage.py` in the site repository; its raw output is `usage.json` in the data package. Sessions with no readable record are left out of the table, not estimated.
