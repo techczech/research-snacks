@@ -1,0 +1,222 @@
+---
+// Design mock-up (10 Dec 2026), awaiting Dominik's approval before the full build.
+// Standalone page, not an entry: it holds the method prompt (the main product) and an illustration calculator.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT, BASE } from '../lib/content';
+const method = readFileSync(join(ROOT, 'content/ai-electricity/method.md'), 'utf8');
+const methodUrl = `${BASE}/ai-electricity/method.md`;
+const oneLiner = `Read ${methodUrl} and follow it to estimate how much electricity my AI use took in the last 7 days. Read only usage counts from my logs and keep everything on this computer.`;
+const ESTIMATE_SNACK = BASE + '/2026-12-09-openai-water-electricity/';
+const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
+---
+<BaseLayout title="AI electricity calculator · Research Snacks" description="Ask your own AI agent how much electricity your AI use took, from your own usage logs, in mugs of tea and minutes of streaming." active="" cite>
+<main id="main" class="wrap aie">
+ <p class="aie-mock" role="note"><b>Design mock-up.</b> Layout and wording for review; the calculator works but is not final. Unit names are provisional.</p>
+ <h1>How much electricity does your AI use?</h1>
+ <p class="aie-lede">Your AI agent can work it out from your own usage records. Give it the method below; it reads the token counts on your computer, prices them, converts them to electricity and draws you a one-page report.</p>
+
+ <section class="aie-card aie-ask" aria-labelledby="ask">
+  <h2 id="ask"><span class="aie-step">1</span> Ask your agent</h2>
+  <p>Paste this into Claude Code, Codex, Gemini CLI or Cursor:</p>
+  <div class="aie-prompt"><p id="one-liner">{oneLiner}</p><button type="button" class="aie-btn primary" data-copy-target="one-liner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Copy</span></button></div>
+  <p class="aie-alt">Agent without web access, or a chat app? <button type="button" class="aie-btn" data-copy-method><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Copy the whole method</span></button> <a class="aie-btn" href="/ai-electricity/method.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg><span>Raw method (.md)</span></a></p>
+  <details class="aie-method"><summary>Read the method</summary><pre id="method-text">{method}</pre></details>
+  <ul class="aie-promises"><li>Reads token counts only, never your prompts or files</li><li>Nothing leaves your computer</li><li>Works for Claude Code, Codex, Gemini CLI, API exports and chat apps</li></ul>
+ </section>
+
+ <section class="aie-card" aria-labelledby="get">
+  <h2 id="get"><span class="aie-step">2</span> What you get back</h2>
+  <p>A one-page report saved in your own folder. This one is a real week: the author's Claude Code use, 3 to 10 December 2026.</p>
+  <div class="aie-frame"><iframe src="/tools/ai-electricity-report-example/" title="Example report: one week of Claude Code" loading="lazy"></iframe></div>
+  <p class="aie-small"><a href="/tools/ai-electricity-report-example/">Open the example report full-page</a></p>
+ </section>
+
+ <section class="aie-card" aria-labelledby="try">
+  <h2 id="try"><span class="aie-step">3</span> No logs to hand? Try a quick estimate</h2>
+  <p>An illustration with typical numbers. Your agent's answer from your own records will be closer.</p>
+  <div class="aie-calc" data-calc>
+   <div class="aie-presets" role="group" aria-label="Presets">
+    <button type="button" class="aie-chip on" data-preset="chat">One chat</button>
+    <button type="button" class="aie-chip" data-preset="agent">An hour of coding agent</button>
+    <button type="button" class="aie-chip" data-preset="month">A $200 month</button>
+   </div>
+   <div class="aie-calc-grid">
+    <form class="aie-inputs" data-inputs onsubmit="return false">
+     <label>Model<select name="model" data-model></select></label>
+     <fieldset><legend>Usage as</legend>
+      <label class="aie-radio"><input type="radio" name="mode" value="chats" checked> Chats</label>
+      <label class="aie-radio"><input type="radio" name="mode" value="hours"> Agent hours</label>
+      <label class="aie-radio"><input type="radio" name="mode" value="tokens"> Token bill</label>
+      <label class="aie-radio"><input type="radio" name="mode" value="dollars"> Dollars</label>
+     </fieldset>
+     <div data-show="chats"><label>Chats<input type="number" name="chats" min="0" value="1"></label>
+      <div class="aie-seg" role="group" aria-label="Kind of chat"><button type="button" class="on" data-chat="typical">Typical (0.33 Wh)</button><button type="button" data-chat="average">Average (2.9 Wh)</button></div></div>
+     <div data-show="hours" hidden><label>Agent hours<input type="number" name="hours" min="0" step="0.5" value="1"></label><label>Calls per hour<input type="number" name="cph" min="1" value="235"></label><p class="aie-small">235 is one heavy user's measured rate (135 to 342 depending on what counts as a pause).</p></div>
+     <div data-show="tokens" hidden>
+      <label>Cache read (millions)<input type="number" name="t_read" min="0" step="0.1" value="20.7"></label>
+      <label>Cache write (millions)<input type="number" name="t_write" min="0" step="0.01" value="0.30"></label>
+      <label>Uncached input (millions)<input type="number" name="t_in" min="0" step="0.01" value="0"></label>
+      <label>Output (millions)<input type="number" name="t_out" min="0" step="0.01" value="0.092"></label></div>
+     <div data-show="dollars" hidden><label>Dollars<input type="number" name="usd" min="0" value="200"></label>
+      <div class="aie-seg" role="group" aria-label="What the dollars are"><button type="button" class="on" data-bill="api">API bill</button><button type="button" data-bill="sub">Subscription</button></div>
+      <div class="aie-seg" role="group" aria-label="Kind of use"><button type="button" class="on" data-profile="agent">Agent, mostly cached</button><button type="button" data-profile="chat">Chat, mostly output</button></div>
+      <p class="aie-warn" data-subwarn hidden>A subscription buys several times more tokens than the same dollars of API. This shows the minimum; ask your agent for the real figure.</p></div>
+    </form>
+    <div class="aie-out" aria-live="polite">
+     <p class="aie-headline" data-headline></p>
+     <p class="aie-kwh" data-kwh></p>
+     <div class="aie-range" data-range aria-hidden="true"><span class="band"></span><span class="dot"></span></div>
+     <p class="aie-small" data-range-label></p>
+     <ul class="aie-ladder" data-ladder></ul>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="aie-card" aria-labelledby="units">
+  <h2 id="units">The units</h2>
+  <div class="aie-units">
+   <div><h3 data-unit-name="tea">Tea and toast</h3><p><b>25 Wh</b>: a mug of tea from the kettle, or a slice of toast. 250 ml at 0.106 kWh a litre (<a href="https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet">UK Tea &amp; Infusions Association</a>); a 1,000 W toaster for 3 minutes makes two slices (<a href="https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf">wattage: NEA</a>).</p></div>
+   <div><h3 data-unit-name="tv">Stream and scones</h3><p><b>1.3 Wh a minute</b> of streaming video: 77 Wh an hour in 2019, counting the screen, the network and the data centre (<a href="https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines">IEA</a>).</p></div>
+  </div>
+  <p class="aie-small">AI figures count the data centre only; the kitchen units count the appliance only.</p>
+ </section>
+
+ <section class="aie-card" aria-labelledby="from">
+  <h2 id="from">Where the numbers come from</h2>
+  <p>The rates turn list-price dollars into data-centre electricity, separately for each kind of token. They come from <a href={ESTIMATE_SNACK}>the electricity estimate snack</a> and a three-model council that revised it. How this page and the method were built is in <a href={TOOL_SNACK}>the calculator's own snack</a>.</p>
+  <div class="aie-tw"><table>
+   <thead><tr><th>Wh per list-price dollar</th><th>Output</th><th>Uncached input</th><th>Cache write</th><th>Cache read</th></tr></thead>
+   <tbody><tr><td>Anthropic</td><td>55 (20–150)</td><td>38 (12–110)</td><td>33 (10–100)</td><td>20 (6–65)</td></tr>
+   <tr><td>OpenAI</td><td>88 (32–240)</td><td>61 (19–176)</td><td>53 (16–160)</td><td>32 (10–104)</td></tr>
+   <tr><td>Google and others</td><td>82 (30–225)</td><td>57 (20–165)</td><td>50 (17–150)</td><td>30 (9–100)</td></tr></tbody>
+  </table></div>
+  <p class="aie-small"><b>How this was calculated.</b> Central estimate with 90% interval. Cache-read rates include the extra work a long context adds to each output token. Prices checked 10 December 2026.</p>
+ </section>
+</main>
+</BaseLayout>
+
+<style is:global>
+.aie{max-width:880px;padding-bottom:40px}
+.aie h1{font-size:clamp(1.8rem,5vw,2.4rem);margin:.6em 0 .2em}
+.aie-lede{font-size:1.2rem;max-width:44em;color:var(--fg)}
+.aie-mock{background:var(--tan);border:1px dashed var(--acc);border-radius:8px;padding:8px 12px;font-size:.92rem;margin:16px 0 0}
+.aie-card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin:22px 0}
+.aie-card h2{font-size:1.3rem;margin:0 0 .5em;display:flex;align-items:center;gap:10px}
+.aie-card h3{font-size:1.05rem;margin:0 0 .3em}
+.aie-step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--bg);font-size:.95rem}
+.aie-ask{border:2px solid var(--primary)}
+.aie-prompt{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px 14px}
+.aie-prompt p{margin:0;flex:1;font:1rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.aie-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:8px;padding:7px 12px;font:inherit;font-size:.95rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.aie-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aie-btn.primary{background:var(--primary);color:var(--bg);border-color:var(--primary)}
+.aie-alt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.aie-method pre{max-height:320px;overflow:auto;white-space:pre-wrap;font-size:.85rem;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px}
+.aie-method summary{cursor:pointer;color:var(--primary)}
+.aie-promises{display:flex;flex-wrap:wrap;gap:6px 20px;padding:0;margin:12px 0 0;list-style:none;font-size:.92rem;color:var(--mut)}
+.aie-promises li::before{content:"✓ ";color:#2f7a55;font-weight:700}
+.aie-frame{border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:var(--bg)}
+.aie-frame iframe{display:block;width:100%;height:560px;border:0}
+.aie-small{font-size:.9rem;color:var(--mut)}
+.aie-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.aie-chip{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.aie-chip.on{background:var(--primary);color:var(--bg);border-color:var(--primary)}
+.aie-calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px}
+@media (max-width:700px){.aie-calc-grid{grid-template-columns:1fr}}
+.aie-inputs label{display:block;margin:0 0 10px;font-size:.92rem}
+.aie-inputs input[type=number],.aie-inputs select{display:block;width:100%;margin-top:3px;padding:7px 9px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+.aie-inputs fieldset{border:0;padding:0;margin:0 0 10px}
+.aie-inputs legend{font-size:.92rem;margin-bottom:4px}
+.aie-radio{display:inline-flex!important;align-items:center;gap:4px;margin-right:12px!important}
+.aie-seg{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin:0 0 10px}
+.aie-seg button{border:0;background:var(--bg);color:var(--fg);padding:6px 10px;font:inherit;font-size:.88rem;cursor:pointer}
+.aie-seg button.on{background:var(--primary);color:var(--bg)}
+.aie-warn{font-size:.88rem;background:var(--tan);border-radius:6px;padding:6px 10px}
+.aie-out{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:16px}
+.aie-headline{font-size:clamp(1.5rem,4.5vw,2rem);font-weight:700;line-height:1.2;margin:0 0 .3em;color:var(--primary)}
+.aie-kwh{margin:0 0 10px}
+.aie-range{position:relative;height:12px;background:var(--sec);border-radius:6px;margin:16px 0 4px}
+.aie-range .band{position:absolute;top:0;bottom:0;background:#3e9c9a;border-radius:6px}
+.aie-range .dot{position:absolute;top:-4px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#1f5f8b;border:3px solid var(--bg)}
+.aie-ladder{list-style:none;padding:0;margin:12px 0 0}
+.aie-ladder li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.95rem}
+.aie-ladder li:last-child{border-bottom:0}
+.aie-ladder b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.aie-units{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:700px){.aie-units{grid-template-columns:1fr}}
+.aie-tw{overflow-x:auto}
+.aie table{border-collapse:collapse;width:100%;font-size:.92rem}
+.aie th,.aie td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+.aie th:first-child,.aie td:first-child{text-align:left}
+</style>
+
+<script>
+// Unit names live here so they are easy to rename.
+const UNITS = { tea: { name: 'Tea and toast', wh: 25, one: 'mug of tea', many: 'mugs of tea' }, tv: { name: 'Stream and scones', whPerMin: 1.3 } };
+const PRICES: Record<string,[string,number,number]> = { // provider, input $/M, output $/M (10 Dec 2026)
+ 'Claude Fable 5.2':['anthropic',8,40],'Claude Opus 5.5':['anthropic',4,20],'Claude Sonnet 5.5':['anthropic',2,10],'Claude Haiku 5.5':['anthropic',0.1,0.5],
+ 'Gemini 4 Carbon':['other',4,20],'Gemini 4 Neon':['other',3,15],'Gemini 4 Hydrogen':['other',1.5,7.5],'Gemini 3.8 Flash':['other',0.75,3.75],
+ 'GPT-6.2 Astra':['openai',8,40],'GPT-6.2 Sol':['openai',2,10],'GPT-6.1 Terra':['openai',1,5],'GPT-6 Luna':['openai',0.1,0.5],'GPT-5.6 Sol':['openai',5,30]};
+type R=[number,number,number];
+const RATES: Record<string,{out:R,inp:R,write:R,read:R,agentUsd:R,chatUsd:R}> = { // Wh per list-price dollar: central, low, high
+ anthropic:{out:[55,20,150],inp:[38,12,110],write:[33,10,100],read:[20,6,65],agentUsd:[28,9,90],chatUsd:[50,18,140]},
+ openai:{out:[88,32,240],inp:[61,19,176],write:[53,16,160],read:[32,10,104],agentUsd:[45,14,144],chatUsd:[80,29,224]},
+ other:{out:[82,30,225],inp:[57,20,165],write:[50,17,150],read:[30,9,100],agentUsd:[42,13,135],chatUsd:[75,27,210]}};
+const CHAT: Record<string,R> = { typical:[0.33,0.11,1.0], average:[2.9,2.4,3.5] };
+const CALL = { read:80000, write:2500, inp:1000, out:800 }; // a typical agent call
+const root = document.querySelector('[data-calc]') as HTMLElement;
+const form = root.querySelector('[data-inputs]') as HTMLFormElement;
+const sel = root.querySelector('[data-model]') as HTMLSelectElement;
+for (const m of Object.keys(PRICES)) sel.add(new Option(m, m, false, m==='Claude Opus 5.5'));
+let chat='typical', bill='api', profile='agent';
+const v=(n:string)=>Number((form.elements.namedItem(n) as HTMLInputElement).value)||0;
+const fmt=(x:number)=>x>=100?Math.round(x).toLocaleString('en-GB'):x>=10?x.toFixed(0):x>=1?x.toFixed(1):x.toFixed(2);
+const tokWh=(m:string,t:{read:number,write:number,inp:number,out:number}):R=>{const [p,i,o]=PRICES[m];const r=RATES[p];
+ return [0,1,2].map(k=>t.read*i*0.1/1e6*r.read[k]+t.write*i*1.25/1e6*r.write[k]+t.inp*i/1e6*r.inp[k]+t.out*o/1e6*r.out[k]) as R;};
+function calc(): R {
+ const mode=(form.elements.namedItem('mode') as RadioNodeList).value, m=sel.value, r=RATES[PRICES[m][0]];
+ if(mode==='chats')return CHAT[chat].map(x=>x*v('chats')) as R;
+ if(mode==='hours'){const c=tokWh(m,CALL);return c.map(x=>x*v('hours')*v('cph')) as R;}
+ if(mode==='tokens')return tokWh(m,{read:v('t_read')*1e6,write:v('t_write')*1e6,inp:v('t_in')*1e6,out:v('t_out')*1e6});
+ return (profile==='agent'?r.agentUsd:r.chatUsd).map(x=>x*v('usd')) as R;
+}
+function render(){
+ const mode=(form.elements.namedItem('mode') as RadioNodeList).value;
+ root.querySelectorAll<HTMLElement>('[data-show]').forEach(el=>el.hidden=el.dataset.show!==mode);
+ sel.disabled = mode==='chats';
+ (root.querySelector('[data-subwarn]') as HTMLElement).hidden = bill!=='sub';
+ const [c,lo,hi]=calc(), mugs=c/UNITS.tea.wh, mins=c/UNITS.tv.whPerMin;
+ const h=root.querySelector('[data-headline]') as HTMLElement;
+ h.textContent = mugs>=1 ? `≈ ${fmt(mugs)} ${mugs<1.5?UNITS.tea.one:UNITS.tea.many}` : `${fmt(1/mugs)} of these make one ${UNITS.tea.one}`;
+ (root.querySelector('[data-kwh]') as HTMLElement).textContent = `${c>=1000?fmt(c/1000)+' kWh':fmt(c)+' Wh'} in the data centre · ${mins>=120?fmt(mins/60)+' hours':mins>=1?fmt(mins)+' minutes':fmt(mins*60)+' seconds'} of streaming`+(bill==='sub'&&mode==='dollars'?' (at least)':'');
+ const L=(x:number)=>Math.log10(Math.max(x,1e-3)), a=L(lo)-0.5, b=L(hi)+0.5, pos=(x:number)=>((L(x)-a)/(b-a)*100).toFixed(1)+'%';
+ const band=root.querySelector('[data-range] .band') as HTMLElement, dot=root.querySelector('[data-range] .dot') as HTMLElement;
+ band.style.left=pos(lo); band.style.right=(100-parseFloat(pos(hi)))+'%'; dot.style.left=pos(c);
+ const u=(x:number)=>x>=1000?fmt(x/1000)+' kWh':fmt(x)+' Wh';
+ (root.querySelector('[data-range-label]') as HTMLElement).textContent=`Range ${u(lo)} to ${u(hi)} (90%): ${fmt(lo/UNITS.tea.wh)} to ${fmt(hi/UNITS.tea.wh)} mugs.`;
+ const rows:[string,number][]= [[`Mugs of tea or slices of toast (${UNITS.tea.name})`,c/25],[`Minutes of streaming (${UNITS.tv.name})`,mins],['Minutes of microwave',c/17],['Minutes of electric shower',c/150],['Hours of an LED bulb',c/10]];
+ (root.querySelector('[data-ladder]') as HTMLElement).innerHTML=rows.map(([k,x])=>`<li><span>${k}</span><b>${fmt(x)}</b></li>`).join('');
+}
+function setMode(m:string){(form.querySelector(`input[name=mode][value=${m}]`) as HTMLInputElement).checked=true;}
+function seg(attr:string,val:string){root.querySelectorAll<HTMLElement>(`[data-${attr}]`).forEach(b=>b.classList.toggle('on',b.dataset[attr]===val));}
+root.addEventListener('click',e=>{const t=(e.target as HTMLElement).closest('button') as HTMLButtonElement|null;if(!t)return;
+ if(t.dataset.chat){chat=t.dataset.chat;seg('chat',chat);}
+ if(t.dataset.bill){bill=t.dataset.bill;seg('bill',bill);}
+ if(t.dataset.profile){profile=t.dataset.profile;seg('profile',profile);}
+ if(t.dataset.preset){root.querySelectorAll('.aie-chip').forEach(c=>c.classList.toggle('on',c===t));
+  if(t.dataset.preset==='chat'){setMode('chats');(form.elements.namedItem('chats') as HTMLInputElement).value='1';}
+  if(t.dataset.preset==='agent'){setMode('hours');sel.value='Claude Opus 5.5';(form.elements.namedItem('hours') as HTMLInputElement).value='1';}
+  if(t.dataset.preset==='month'){setMode('dollars');sel.value='Claude Opus 5.5';(form.elements.namedItem('usd') as HTMLInputElement).value='200';}}
+ render();});
+form.addEventListener('input',render);
+render();
+// Copy buttons
+document.querySelectorAll<HTMLButtonElement>('[data-copy-target],[data-copy-method]').forEach(b=>b.addEventListener('click',async()=>{
+ const text=b.dataset.copyTarget?document.getElementById(b.dataset.copyTarget)!.textContent!:document.getElementById('method-text')!.textContent!;
+ try{await navigator.clipboard.writeText(text.trim());const s=b.querySelector('span')!;const old=s.textContent;s.textContent='Copied';setTimeout(()=>s.textContent=old,1500);}catch{}
+}));
+document.querySelectorAll<HTMLElement>('[data-unit-name]').forEach(el=>{const k=el.dataset.unitName as 'tea'|'tv';el.textContent=UNITS[k].name;});
+</script>
