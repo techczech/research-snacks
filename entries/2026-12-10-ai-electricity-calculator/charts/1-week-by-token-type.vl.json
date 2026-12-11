@@ -1,0 +1,144 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "autosize": {
+  "type": "fit",
+  "contains": "padding"
+ },
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df",
+   "labelFontSize": 13
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "One week of coding agents: 85.5 kWh, mostly re-reading context",
+  "subtitle": [
+   "Data-centre electricity by token type (central estimate)",
+   "One week of Dominik's Claude Code use, December 2026"
+  ]
+ },
+ "height": 200,
+ "data": {
+  "url": "charts/1-week-by-token-type.csv"
+ },
+ "encoding": {
+  "y": {
+   "field": "token_type",
+   "type": "nominal",
+   "sort": [
+    "Cache read",
+    "Cache write",
+    "Output",
+    "Uncached input"
+   ],
+   "title": null
+  },
+  "x": {
+   "field": "kwh",
+   "type": "quantitative",
+   "title": "kWh",
+   "scale": {
+    "domain": [
+     0,
+     60
+    ]
+   }
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 3
+   },
+   "encoding": {
+    "color": {
+     "field": "token_type",
+     "type": "nominal",
+     "sort": [
+      "Cache read",
+      "Cache write",
+      "Output",
+      "Uncached input"
+     ],
+     "scale": {
+      "domain": [
+       "Cache read",
+       "Cache write",
+       "Output",
+       "Uncached input"
+      ],
+      "range": [
+       "#1f5f8b",
+       "#3e9c9a",
+       "#e0a030",
+       "#8b95a7"
+      ]
+     },
+     "legend": null
+    },
+    "tooltip": [
+     {
+      "field": "token_type",
+      "title": "Token type"
+     },
+     {
+      "field": "kwh",
+      "title": "kWh"
+     },
+     {
+      "field": "kwh_low",
+      "title": "90% low"
+     },
+     {
+      "field": "kwh_high",
+      "title": "90% high"
+     },
+     {
+      "field": "mugs_of_tea",
+      "title": "Mugs of tea"
+     },
+     {
+      "field": "share_pct",
+      "title": "Share (%)"
+     }
+    ]
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 6,
+    "fontSize": 13,
+    "color": "#1d2433"
+   },
+   "encoding": {
+    "text": {
+     "field": "label",
+     "type": "nominal"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "format(datum.kwh, '.1f') + ' kWh · ' + format(datum.mugs_of_tea, ',') + ' mugs'",
+     "as": "label"
+    }
+   ]
+  }
+ ]
+}

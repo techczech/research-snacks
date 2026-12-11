@@ -13,20 +13,20 @@ const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
 <BaseLayout title="AI electricity calculator · Research Snacks" description="Ask your own AI agent how much electricity your AI use took, from your own usage logs, in mugs of tea and minutes of streaming." active="" cite>
 <main id="main" class="wrap aie">
  <h1>How much electricity does your AI use?</h1>
- <p class="aie-lede">Your AI agent can work it out from your own usage records. Give it the method below; it reads the token counts on your computer, prices them, converts them to electricity and draws you a one-page report.</p>
+ <p class="aie-lede">Your AI agent can work it out from your own usage records. Give it the method below; it reads the token counts on your computer, prices them, converts them to electricity and writes a one-page report.</p>
 
  <section class="aie-card aie-ask" aria-labelledby="ask">
   <h2 id="ask"><span class="aie-step">1</span> Ask your agent</h2>
-  <p>Paste this into Claude Code, Codex, Gemini CLI or Cursor:</p>
+  <p>Paste this into your coding agent (Claude Code, Codex, Cursor or similar):</p>
   <div class="aie-prompt"><p id="one-liner">{oneLiner}</p><button type="button" class="aie-btn primary" data-copy-target="one-liner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Copy</span></button></div>
   <p class="aie-alt">Agent without web access, or a chat app? <button type="button" class="aie-btn" data-copy-method><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Copy the whole method</span></button> <a class="aie-btn" href="/ai-electricity/method.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg><span>Raw method (.md)</span></a></p>
   <details class="aie-method"><summary>Read the method</summary><pre id="method-text">{method}</pre></details>
-  <ul class="aie-promises"><li>Reads token counts only, never your prompts or files</li><li>Nothing leaves your computer</li><li>Works for Claude Code, Codex, Gemini CLI, API exports and chat apps</li></ul>
+  <ul class="aie-promises"><li>Reads usage counts only (model, time, tokens), never your prompts or files</li><li>Your logs are not uploaded anywhere</li><li>Tested on Claude Code and Codex logs; also covers Gemini CLI (untested), API exports and chat apps</li></ul>
  </section>
 
  <section class="aie-card" aria-labelledby="get">
   <h2 id="get"><span class="aie-step">2</span> What you get back</h2>
-  <p>A one-page report saved in your own folder. This one is real: one week of Dominik's Claude Code use in December 2026, counted from his own logs.</p>
+  <p>A one-page report saved in your own folder. This one covers one week of Dominik's Claude Code use in December 2026, counted from his own logs.</p>
   <div class="aie-frame"><iframe src="/tools/ai-electricity-report-example/" title="Example report: one week of Dominik's Claude Code use" loading="lazy"></iframe></div>
   <p class="aie-small"><a href="/tools/ai-electricity-report-example/">Open the example report full-page</a></p>
  </section>
@@ -54,16 +54,17 @@ const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
       <div class="aie-seg" role="group" aria-label="Kind of chat"><button type="button" class="on" data-chat="typical">Typical (0.33 Wh)</button><button type="button" data-chat="average">Average (2.9 Wh)</button></div></div>
      <div data-show="hours" hidden><label>Agent hours<input type="number" name="hours" min="0" step="0.5" value="1"></label><label>Calls per hour<input type="number" name="cph" min="1" value="235"></label><p class="aie-small">235 calls an hour, at the average tokens per call, is what Dominik's own week measured (135 to 342, depending on how long a pause ends an hour of work).</p></div>
      <div data-show="tokens" hidden>
-      <label>Cache read (millions)<input type="number" name="t_read" min="0" step="0.1" value="20.7"></label>
-      <label>Cache write (millions)<input type="number" name="t_write" min="0" step="0.01" value="0.30"></label>
+      <label>Cache read (millions)<input type="number" name="t_read" min="0" step="0.1" value="38.3"></label>
+      <label>Cache write (millions)<input type="number" name="t_write" min="0" step="0.01" value="0.99"></label>
       <label>Uncached input (millions)<input type="number" name="t_in" min="0" step="0.01" value="0"></label>
-      <label>Output (millions)<input type="number" name="t_out" min="0" step="0.01" value="0.092"></label></div>
+      <label>Output (millions)<input type="number" name="t_out" min="0" step="0.01" value="0.195"></label>
+      <p class="aie-small">The starting values are one agent hour of Dominik's week: 235 calls at its average tokens per call.</p></div>
      <div data-show="dollars" hidden><label>API bill (dollars at list price)<input type="number" name="usd" min="0" value="200"></label></div>
      <div data-show="sub" hidden>
       <label>Plan<select name="plan" data-plan></select></label>
       <label>Months<input type="number" name="months" min="0" step="1" value="1"></label>
       <label>How much of the plan's limit you use (%)<input type="number" name="util" min="0" max="100" step="5" value="80"></label>
-      <p class="aie-small">A plan gives several times its price in API use. The multipliers are published estimates (<a href="#plans">table below</a>).</p></div>
+      <p class="aie-small">A plan gives several times its price in API use. The multipliers are published estimates (<a href="#plans">table below</a>). The default 80% assumes you rarely use every last bit of the limit.</p></div>
      <div data-show="dollars sub" hidden><div class="aie-seg" role="group" aria-label="Kind of use"><button type="button" class="on" data-profile="agent">Agent, mostly cached</button><button type="button" data-profile="chat">Chat, mostly output</button></div></div>
     </form>
     <div class="aie-out" aria-live="polite">
@@ -85,12 +86,13 @@ const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
    <div><h3 data-unit-name="tea">Tea and toast</h3><p><b>25 Wh</b>: a mug of tea from the kettle. Boiling a litre takes 0.106 kWh (<a href="https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet">UK Tea &amp; Infusions Association</a>); a mug is 250 ml. A slice of toast is about <b>20 Wh</b>: a toaster draws about 1,000 W (<a href="https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf">NEA</a>), and two slices take about 2.5 minutes (an assumption).</p></div>
    <div><h3 data-unit-name="tv">Stream and scones</h3><p><b>1.3 Wh a minute</b> of streaming video: 77 Wh an hour in 2019, counting the screen, the network and the data centre (<a href="https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines">IEA</a>).</p></div>
   </div>
-  <p class="aie-small">AI figures count the data centre only; the kitchen units count the appliance only. Streaming counts the screen, the network and the data centre.</p>
+  <div><h3>Larger amounts</h3><p>From 1 kWh up, the result also shows: a <b>washing-machine load at 40&nbsp;°C</b>, about 1 kWh (a <a href="https://media3.bosch-home.com/Documents/9001553321_B.pdf">Bosch 9 kg washer</a> uses 0.62 kWh for a 4 kg mixed load and 1.35 kWh for a full cotton load); an <b>hour of a 2 kW electric heater</b>, 2 kWh (<a href="https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf">NEA</a> gives 2,000 to 3,000 W for an electric fire); a <b>mile in an electric car</b>, 0.31 kWh (<a href="https://www.which.co.uk/reviews/new-and-used-cars/article/electric-car-charging-guide/how-much-does-it-cost-to-charge-an-electric-car">Which?</a>: 3.19 miles per kWh on average across the cars it tested); and a <b>full charge of an electric car</b>, 70 kWh (<a href="https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries">IEA</a>: the average battery of electric cars sold in the EU in 2025).</p></div>
+  <p class="aie-small">AI figures count the data centre only; the household units count the appliance only. Streaming counts the screen, the network and the data centre. Below 1 kWh the ladder uses a 1,000 W microwave, a 9 kW electric shower (NEA gives 7,000 to 10,500 W) and a 10 W LED bulb.</p>
  </section>
 
  <section class="aie-card" aria-labelledby="plans">
   <h2 id="plans">Subscriptions as API dollars</h2>
-  <p>A subscription is turned into the API bill the same work would have cost: <b>price × multiplier × how much of the limit you use</b>. A $200 plan worth 20 times its price, used to 80% of its limit, is $200 × 20 × 0.8 = $3,200 of API use. The electricity then follows from those dollars. Providers do not publish what their plans are worth in API dollars, so the multipliers below are published estimates from people who measured their own or their customers' use. The 80% is a default you can change.</p>
+  <p>A subscription is turned into the API bill the same work would have cost: <b>price × multiplier × how much of the limit you use</b>. A $200 plan worth 20 times its price, used to 80% of its limit, is $200 × 20 × 0.8 = $3,200 of API use. The electricity then follows from those dollars. Providers do not publish what their plans are worth in API dollars, so the multipliers below are published estimates from people who measured their own or their customers' use. Most of them sell something related, and none is independent research. The 80% is a default you can change.</p>
   <div class="aie-tw"><table>
    <thead><tr><th>Plan</th><th>Price a month</th><th>Multiplier</th><th>Range</th><th>API dollars at 80%</th></tr></thead>
    <tbody>
@@ -101,19 +103,19 @@ const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
    <tr><td>ChatGPT Pro</td><td>$100</td><td>8×</td><td>7–15×</td><td>$640</td></tr>
    <tr><td>ChatGPT Pro</td><td>$200</td><td>24×</td><td>22–29×</td><td>$3,840</td></tr>
    </tbody></table></div>
-  <p class="aie-small"><b>How this was calculated.</b> Anthropic says Max gives five times Pro's usage for five times the price, and Ultra ten times for ten times the price (<a href="https://support.claude.com/en/articles/11049741-what-is-the-max-plan">Max</a>, <a href="https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan">Ultra</a>), so one multiplier serves all three Claude plans. Its range runs from a blogger's estimate for Max (<a href="https://dev.to/metechtech/claude-subscription-vs-api-billing-how-anthropic-engineered-a-two-tier-market-153">MeTechTech</a>, 12.5×) to one measured month on the old Max 20x plan (<a href="https://ml0x.com/research/claude-max-vs-api-cost.html">ml0x</a>, 131×), scaled to Ultra's ten times Pro and without a temporary 50% boost (44×). ChatGPT figures are weekly Codex measurements turned into months: Plus from <a href="https://wokey.ai/codex-usage-limits">Wokey</a> (36 accounts, $53 a week) and <a href="https://finopsllm.com/research/codex-usage-limits-chatgpt-pro">FinOps LLM</a> ($67); Pro $100 from two single users near 7.6× (<a href="https://flaviocopes.com/ai-subscription-vs-api-pricing/">Copes</a>, FinOps LLM); Pro $200 from Wokey's 14 accounts ($1,095 a week). The central values are a judgement made for this page within each range. We found no published estimate for Google's plans. Sources checked 11 December 2026.</p>
+  <p class="aie-small"><b>How this was calculated.</b> Anthropic says Max gives five times Pro's usage for five times the price, and Ultra ten times for ten times the price (<a href="https://support.claude.com/en/articles/11049741-what-is-the-max-plan">Max</a>, <a href="https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan">Ultra</a>), so one multiplier serves all three Claude plans. Anthropic renamed its $200 Max 20x plan Ultra. The Claude range runs from a blogger's unsourced estimate for Max (<a href="https://dev.to/metechtech/claude-subscription-vs-api-billing-how-anthropic-engineered-a-two-tier-market-153">MeTechTech</a>, 12.5×) to one measured month on the old Max 20x plan (<a href="https://ml0x.com/research/claude-max-vs-api-cost.html">ml0x</a>, 131×): Max 20x gave twice Ultra's usage for the same price, so 131× halves to 65×, and a temporary 50% boost during the measurement brings it to 44×. ChatGPT figures are weekly Codex measurements turned into months: Plus from <a href="https://wokey.ai/codex-usage-limits">Wokey</a> (36 accounts, $53 a week) and <a href="https://finopsllm.com/research/codex-usage-limits-chatgpt-pro">FinOps LLM</a> ($67); Pro $100 from two single users near 7.6× (<a href="https://flaviocopes.com/ai-subscription-vs-api-pricing/">Copes</a>, FinOps LLM); Pro $200 from Wokey's 14 accounts ($1,095 a week). The central values are a judgement made for this page within each range. We found no published estimate for Google's plans. Sources checked 11 December 2026.</p>
  </section>
 
  <section class="aie-card" aria-labelledby="from">
   <h2 id="from">Where the numbers come from</h2>
-  <p>The rates turn list-price dollars into data-centre electricity, separately for each kind of token. They come from <a href={ESTIMATE_SNACK}>the electricity estimate snack</a> and a three-model council that revised it. How this page and the method were built is in <a href={TOOL_SNACK}>the calculator's own snack</a>.</p>
+  <p>The rates turn list-price dollars into data-centre electricity, separately for each kind of token. They come from <a href={ESTIMATE_SNACK}>the electricity estimate snack</a> and a council of three AI models that revised it. The figure is counted from tokens processed, so time agents spend waiting on tools adds nothing; agent hours are used only to express the rate per hour. Cache writes count at the 5-minute price for electricity, because the extra price of the 1-hour cache pays for storage time, not computing. How this page and the method were built is in <a href={TOOL_SNACK}>the calculator's own snack</a>.</p>
   <div class="aie-tw"><table>
    <thead><tr><th>Wh per list-price dollar</th><th>Output</th><th>Uncached input</th><th>Cache write</th><th>Cache read</th></tr></thead>
    <tbody><tr><td>Anthropic</td><td>55 (20–150)</td><td>38 (12–110)</td><td>33 (10–100)</td><td>20 (6–65)</td></tr>
    <tr><td>OpenAI</td><td>88 (32–240)</td><td>61 (19–176)</td><td>53 (16–160)</td><td>32 (10–104)</td></tr>
    <tr><td>Google and others</td><td>82 (30–225)</td><td>57 (20–165)</td><td>50 (17–150)</td><td>30 (9–100)</td></tr></tbody>
   </table></div>
-  <p class="aie-small"><b>How this was calculated.</b> Central estimate with 90% interval. Cache-read rates include the extra work a long context adds to each output token. Prices checked 10 December 2026.</p>
+  <p class="aie-small"><b>How this was calculated.</b> Central estimate with 90% interval. Cache-read rates include the extra work a long context adds to each output token. Prices checked 10 December 2026. A chat message is 0.33 Wh (typical, OpenAI's reported median) or 2.9 Wh (average, including long and reasoning turns), from the same snack.</p>
  </section>
 </main>
 </BaseLayout>
@@ -175,16 +177,20 @@ const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
 
 <script>
 // Unit names live here so they are easy to rename.
-const UNITS = { tea: { name: 'Tea and toast', wh: 25, one: 'mug of tea', many: 'mugs of tea' }, toast: { wh: 20 }, tv: { name: 'Stream and scones', whPerMin: 1.3 } };
+// Small units are always shown; large units join them from BIG_FROM Wh (1 kWh) up. Sources: the units section below.
+const UNITS = { tea: { name: 'Tea and toast', wh: 25, one: 'mug of tea', many: 'mugs of tea' }, toast: { wh: 20 }, tv: { name: 'Stream and scones', whPerMin: 1.3 },
+ microwave: { wh: 17 }, shower: { wh: 150 }, led: { wh: 10 },
+ wash: { wh: 1000 }, heater: { wh: 2000 }, ev: { wh: 1000/3.19 }, evCharge: { wh: 70000 } };
+const BIG_FROM = 1000;
 const PRICES: Record<string,[string,number,number]> = { // provider, input $/M, output $/M (10 Dec 2026)
  'Claude Fable 5.2':['anthropic',8,40],'Claude Opus 5.5':['anthropic',4,20],'Claude Sonnet 5.5':['anthropic',2,10],'Claude Haiku 5.5':['anthropic',0.1,0.5],
  'Gemini 4 Carbon':['other',4,20],'Gemini 4 Neon':['other',3,15],'Gemini 4 Hydrogen':['other',1.5,7.5],'Gemini 3.8 Flash':['other',0.75,3.75],
  'GPT-6.2 Astra':['openai',8,40],'GPT-6.2 Sol':['openai',2,10],'GPT-6.1 Terra':['openai',1,5],'GPT-6 Luna':['openai',0.1,0.5],'GPT-5.6 Sol':['openai',5,30]};
 type R=[number,number,number];
 const RATES: Record<string,{out:R,inp:R,write:R,read:R,agentUsd:R,chatUsd:R}> = { // Wh per list-price dollar: central, low, high
- anthropic:{out:[55,20,150],inp:[38,12,110],write:[33,10,100],read:[20,6,65],agentUsd:[28,9,90],chatUsd:[50,18,140]},
- openai:{out:[88,32,240],inp:[61,19,176],write:[53,16,160],read:[32,10,104],agentUsd:[45,14,144],chatUsd:[80,29,224]},
- other:{out:[82,30,225],inp:[57,20,165],write:[50,17,150],read:[30,9,100],agentUsd:[42,13,135],chatUsd:[75,27,210]}};
+ anthropic:{out:[55,20,150],inp:[38,12,110],write:[33,10,100],read:[20,6,65],agentUsd:[25,8,80],chatUsd:[50,18,140]},
+ openai:{out:[88,32,240],inp:[61,19,176],write:[53,16,160],read:[32,10,104],agentUsd:[40,13,128],chatUsd:[80,29,224]},
+ other:{out:[82,30,225],inp:[57,20,165],write:[50,17,150],read:[30,9,100],agentUsd:[38,12,120],chatUsd:[75,27,210]}};
 // Subscription plans: price a month, published-estimate multiplier of API value (central, low, high), default model. Sources: #plans.
 const PLANS: Record<string,{price:number,mult:R,model:string}> = {
  'Claude Pro ($20)':{price:20,mult:[20,10,45],model:'Claude Opus 5.5'},
@@ -242,7 +248,9 @@ function render(){
  pr.hidden = md!=='sub';
  if(md==='sub'&&apiDollars(0)>0){const w0=c/apiDollars(0), l=w0*apiDollars(1), u=w0*apiDollars(2);
   pr.textContent=`With the plan's lowest and highest published multipliers instead: ${energy(l)} to ${energy(u)} (${mugs(l)} to ${mugs(u)}).`;}
- const rows:[string,number][]= [[`Mugs of tea (${UNITS.tea.name})`,c/UNITS.tea.wh],[`Minutes of streaming (${UNITS.tv.name})`,c/UNITS.tv.whPerMin],['Slices of toast',c/UNITS.toast.wh],['Minutes of microwave',c/17],['Minutes of electric shower',c/150],['Hours of an LED bulb',c/10]];
+ const small:[string,number][]= [[`Mugs of tea (${UNITS.tea.name})`,c/UNITS.tea.wh],[`Minutes of streaming (${UNITS.tv.name})`,c/UNITS.tv.whPerMin],['Slices of toast',c/UNITS.toast.wh],['Minutes of microwave',c/UNITS.microwave.wh],['Minutes of electric shower',c/UNITS.shower.wh],['Hours of an LED bulb',c/UNITS.led.wh]];
+ const big:[string,number][]= [[`Mugs of tea (${UNITS.tea.name})`,c/UNITS.tea.wh],[`Hours of streaming (${UNITS.tv.name})`,c/UNITS.tv.whPerMin/60],['Washing-machine loads at 40°C',c/UNITS.wash.wh],['Hours of a 2 kW heater',c/UNITS.heater.wh],['Miles in an electric car',c/UNITS.ev.wh],['Full charges of an electric car',c/UNITS.evCharge.wh]];
+ const rows = c>=BIG_FROM ? big : small;
  (root.querySelector('[data-ladder]') as HTMLElement).innerHTML=rows.map(([k,x])=>`<li><span>${k}</span><b>${fmt(x)}</b></li>`).join('');
 }
 function setMode(m:string){(form.querySelector(`input[name=mode][value=${m}]`) as HTMLInputElement).checked=true;}
