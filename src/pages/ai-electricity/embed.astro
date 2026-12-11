@@ -36,8 +36,9 @@ const full = `${BASE}/ai-electricity/`;
   </style>
   <script>
   // Tell the parent page how tall the content is, so a listening host can size the frame.
-  const post = () => parent !== window && parent.postMessage({type:'research-snack:tool-height', height:Math.ceil(document.documentElement.scrollHeight)}, '*');
-  new ResizeObserver(post).observe(document.body);
+  const post = () => parent !== window && parent.postMessage({type:'research-snack:tool-height', height:Math.ceil(document.querySelector('main')!.getBoundingClientRect().height)}, '*');
+  // Measure the content, not the document: the document is never shorter than the frame, so the frame could not shrink.
+  new ResizeObserver(post).observe(document.querySelector('main')!);
   addEventListener('load', post);
   addEventListener('message', ({data}) => {
     if (data === 'research-snack:measure-tool') post();
