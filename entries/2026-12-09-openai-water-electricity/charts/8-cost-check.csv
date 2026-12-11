@@ -1,0 +1,7 @@
+estimate,kind,median,p05,p95
+"Council, all providers",Council (10 Dec),65,22,170
+"Council, Anthropic",Council (10 Dec),45,15,110
+"Cost side, 85.5% margin (Anthropic, filed)",Cost side (11 Dec),37,13,99
+"Cost side, 70% margin (OpenAI, reported)",Cost side (11 Dec),77,28,202
+"Cost side, 50% margin",Cost side (11 Dec),128,48,327
+"Back-of-envelope, 50% margin",Back-of-envelope,,200,312

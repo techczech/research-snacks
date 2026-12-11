@@ -1,0 +1,139 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "A cross-check from the cost side",
+  "subtitle": "Wh of electricity per dollar of API revenue, median and 90% interval (log scale)."
+ },
+ "height": 260,
+ "encoding": {
+  "y": {
+   "field": "estimate",
+   "type": "nominal",
+   "sort": [
+    "Council, all providers",
+    "Council, Anthropic",
+    "Cost side, 85.5% margin (Anthropic, filed)",
+    "Cost side, 70% margin (OpenAI, reported)",
+    "Cost side, 50% margin",
+    "Back-of-envelope, 50% margin"
+   ],
+   "title": null
+  },
+  "color": {
+   "field": "kind",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "Council (10 Dec)",
+     "Cost side (11 Dec)",
+     "Back-of-envelope"
+    ],
+    "range": [
+     "#1d2433",
+     "#2a78d6",
+     "#e3b341"
+    ]
+   }
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "rule",
+    "strokeWidth": 5,
+    "opacity": 0.45
+   },
+   "encoding": {
+    "x": {
+     "field": "p05",
+     "type": "quantitative",
+     "scale": {
+      "type": "log",
+      "domain": [
+       8,
+       800
+      ]
+     },
+     "title": "Wh per dollar of API revenue"
+    },
+    "x2": {
+     "field": "p95"
+    },
+    "tooltip": [
+     {
+      "field": "estimate"
+     },
+     {
+      "field": "median"
+     },
+     {
+      "field": "p05"
+     },
+     {
+      "field": "p95"
+     }
+    ]
+   }
+  },
+  {
+   "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 100
+   },
+   "transform": [
+    {
+     "filter": "isValid(datum.median) && datum.median !== ''"
+    }
+   ],
+   "encoding": {
+    "x": {
+     "field": "median",
+     "type": "quantitative"
+    },
+    "tooltip": [
+     {
+      "field": "estimate"
+     },
+     {
+      "field": "median"
+     },
+     {
+      "field": "p05"
+     },
+     {
+      "field": "p95"
+     }
+    ]
+   }
+  }
+ ],
+ "data": {
+  "url": "charts/8-cost-check.csv"
+ }
+}

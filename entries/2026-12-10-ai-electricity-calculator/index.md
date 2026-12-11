@@ -192,6 +192,7 @@ Every unit, with its source and date, is in the [units file](data/everyday-units
 
 ## Updates
 
+- 11 December 2026: The result now says what the electricity would cost at home at the UK price cap and in a data centre at the US industrial average, and the method's report gains the same line. The [electricity estimate snack](https://researchsnacks.semanticmachines.fyi/2026-12-09-openai-water-electricity/) has the sources and a cross-check from the cost side.
 - 11 December 2026: A mug of tea is now 26 Wh, the UK Tea & Infusions Association's own figure for a 250 ml mug, instead of 25 Wh, in the calculator, the method, the example report and this page. The electricity estimates are unchanged; the week comes to about 3,300 mugs instead of 3,400. This matches the [electricity estimate snack](https://researchsnacks.semanticmachines.fyi/2026-12-09-openai-water-electricity/).
 
 ## How this was made

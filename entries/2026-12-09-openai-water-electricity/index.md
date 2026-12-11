@@ -6,8 +6,8 @@ shortlink: rs-aq53
 author: Dominik Lukeš
 time_taken: "On 10 December (UK time): the first estimate in about 50 minutes (16:03 to about 16:50), with two independent models built in parallel in about 11 minutes; a fourth model in 15 minutes (19:31 to 19:46); the council in two rounds and a synthesis (19:47 to 20:25); this revision from 22:48. The first version on 9 December took about an hour more"
 human_time: "Estimated at 15 minutes of Dominik's time: the reframing, the request for independent models and a council, and choosing the figures and everyday units for the page (not measured)"
-tools: [Claude Code (Claude Opus 5.5; first estimate, council synthesis, page build), Claude Fable 5.2 (independent model; council member), Codex (GPT-6.2 Astra; independent model; council member), Antigravity (Gemini 4 Carbon; independent model; council member), Claude Opus 5.5 (writer), Claude Haiku 5.5 (cold reader), Python, Vega-Lite]
-data_sources: [OpenAI Inference Water and Energy Use (2026), API price pages of Anthropic, Google and OpenAI (10 December 2026), US EIA Electric Power Monthly Tables 5.3 and 5.6.A, NVIDIA DGX B200 user guide, Lenovo Press LP2368, Anthropic PBC final prospectus (424B4), OpenAI usage paper (Chatterji et al. 2025), OpenAI revenue and user announcements (2026), UK Tea and Infusions Association (mug of tea), IEA (streaming video), Centre for Sustainable Energy (toaster power)]
+tools: [Claude Code (Claude Opus 5.5; first estimate, council synthesis, page build), Claude Fable 5.2 (independent model; council member), Codex (GPT-6.2 Astra; independent model; council member), Antigravity (Gemini 4 Carbon; independent model; council member), Claude Opus 5.5 (writer), Claude Haiku 5.5 (cold reader), Claude Sonnet 5.5 (cost-check sourcing), Python, Vega-Lite]
+data_sources: [OpenAI Inference Water and Energy Use (2026), API price pages of Anthropic, Google and OpenAI (10 December 2026), US EIA Electric Power Monthly Tables 5.3 and 5.6.A, NVIDIA DGX B200 user guide, Lenovo Press LP2368, Anthropic PBC final prospectus (424B4), OpenAI usage paper (Chatterji et al. 2025), OpenAI revenue and user announcements (2026), UK Tea and Infusions Association (mug of tea), IEA (streaming video), Centre for Sustainable Energy (toaster power), NVIDIA DGX H100 and GB200 user guides, POLCA (Microsoft), Google, Meta and Microsoft PUE reports, Silicon Data GPU rental index, Ofgem price cap, LevelTen PPA Price Index]
 aim: "Estimate how much electricity an AI model uses from its API price, with a 90% interval. A first estimate split the price into the share that pays for serving, the electricity share of that cost and the price of electricity, and checked the result against OpenAI's measured electricity for ChatGPT and Codex. Three more modellers built their own estimates without seeing it, and a council of three models then argued the four estimates into agreed figures, including how much electricity each type of token on a bill carries."
 prompted_by: {title: "OpenAI, Inference Water and Energy Use (9 December 2026)", url: "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf", background: "On 9 December 2026 OpenAI published a technical paper, Inference Water and Energy Use, with the electricity used by ChatGPT and Codex queries in July 2026: 0.33 watt-hours for the median query and 2.9 for the mean. It gives no figures for any single model, and none for API traffic. On 2 December, for a talk to engineers, we had estimated a model's electricity by working backwards from its API price. OpenAI's mean gives a measured figure to check that kind of estimate against. Four modellers and then a council of three models used it to estimate, with an interval, the electricity of any model that has a published price."}
 finding: "A dollar spent on AI models through their APIs uses about 65 Wh of electricity (90% interval 22 to 170), about 2.5 mugs of tea or 50 minutes of streaming video, and Claude Opus 5.5 about 1.2 kWh per million output tokens (0.35 to 4.5). One call from a coding agent to Claude Opus 5.5 uses about 2.5 Wh (0.7 to 9), about the same as OpenAI's measured mean ChatGPT query of 2.9 Wh."
@@ -108,6 +108,67 @@ references:
     title: "What uses watt? How much electricity am I using?"
     year: 2019
     url: https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf
+  - type: webpage
+    authors: [NVIDIA]
+    corporate: true
+    title: DGX H100 user guide, introduction
+    url: https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html
+  - type: webpage
+    authors: [NVIDIA]
+    corporate: true
+    title: DGX GB200 user guide, hardware
+    url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html
+  - type: report
+    authors: [Pratyush Patel, Esha Choukse, Chaojie Zhang, Íñigo Goiri, Brijesh Warrier, Nithish Mahalingam, Ricardo Bianchini]
+    title: "POLCA: Power Oversubscription in LLM Cloud Providers"
+    year: 2023
+    url: https://arxiv.org/pdf/2308.12908.pdf
+  - type: webpage
+    authors: [Google]
+    corporate: true
+    title: Operating sustainably (data centers)
+    url: https://www.datacenters.google/operating-sustainably
+  - type: dataset
+    authors: [Meta]
+    corporate: true
+    title: 2025 Environmental Data Index
+    year: 2025
+    url: https://sustainability.atmeta.com/asset/2025-environmental-data-index
+  - type: report
+    authors: [Microsoft]
+    corporate: true
+    title: 2026 Environmental Sustainability Report
+    year: 2026
+    url: https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Sustainability-Report-PDF.pdf
+  - type: dataset
+    authors: [Silicon Data]
+    corporate: true
+    title: Silicon Index, GPU rental prices
+    date: 2026-12-10
+    url: https://www.silicondata.com/products/silicon-index?gpu=h100
+  - type: webpage
+    authors: [Fortune]
+    corporate: true
+    title: OpenAI's compute margins, as reported by The Information
+    date: 2025-12-21
+    url: https://fortune.com/2025/12/21/openai-compute-margins-revenue-chatgpt-earnings-sam-altman/
+  - type: webpage
+    authors: [Ofgem]
+    corporate: true
+    title: Energy price cap unit rates and standing charges
+    url: https://ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges
+  - type: webpage
+    authors: [LevelTen Energy]
+    corporate: true
+    title: LevelTen North American PPA Price Index, Q3 2026
+    year: 2026
+    url: https://www.leveltenenergy.com/post/levelten-north-american-ppa-price-index-q3-2026
+  - type: webpage
+    authors: [Reuters]
+    corporate: true
+    title: Microsoft may pay Constellation premium in Three Mile Island power agreement, Jefferies says
+    date: 2024-09-24
+    url: https://thestar.com.my/tech/tech-news/2024/09/24/microsoft-may-pay-constellation-premium-in-three-mile-island-power-agreement-jefferies-says
 ---
 
 ## The question
@@ -293,6 +354,60 @@ Counted four ways, the same session gives four answers:
 
 The first estimate's flat rate gives 2.5 times the token-type result. Most of that gap is the lower level (99.5 down to 45 Wh per dollar); the rest is the mix, because cached-read dollars carry less electricity than an average dollar. The council's adopted figure for the session is 0.4 kWh (0.1 to 1.5).
 
+## A cross-check from the cost side
+
+### From GPU-hours to a dollar
+
+The council's figures start from API prices. A second route starts from the hardware and works up: how much electricity an AI server uses in an hour, what that hour costs the provider, and how much revenue it has to bring in. It uses none of the council's figures. Dominik's back-of-envelope version, on 11 December: an eight-GPU server draws about 10 kW, which is about $1 of electricity an hour, against $16 to $25 an hour to rent it, so electricity is about 4% of the cost of compute; at a 50% gross margin it is about 2% of revenue, which would mean more than 200 Wh per dollar, well above the council's 65.
+
+The check puts a published figure or a range on each step:
+
+| Step | Central | Range | Source |
+|---|---:|---:|---|
+| Rated server power per GPU | 1.6 kW | 1.3 to 1.8 | NVIDIA: [DGX H100](https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html) 10.2 kW for 8 GPUs, [DGX B200](https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html) 14.3 kW for 8, [DGX GB200](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html) about 120 kW for 72 |
+| Average draw while serving, share of rated | 0.6 | 0.4 to 0.85 | Judgement; Microsoft's [POLCA study](https://arxiv.org/pdf/2308.12908.pdf) found inference clusters use at most 80% of their provisioned power |
+| Facility overhead (PUE) | 1.12 | 1.08 to 1.2 | [Google](https://www.datacenters.google/operating-sustainably) 1.09, [Meta](https://sustainability.atmeta.com/asset/2025-environmental-data-index) 1.08, [Microsoft](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Sustainability-Report-PDF.pdf) 1.17 |
+| What a provider pays per GPU-hour | $4 | $2 to $10 | [Silicon Data](https://www.silicondata.com/products/silicon-index?gpu=h100) index on 10 December 2026: H100 $3.19 from smaller clouds, $7.08 from the largest, B200 $7.68 |
+| Gross margin | three cases | 50%, 70%, 85.5% | 50%: the back-of-envelope; 70%: OpenAI's compute margin as [reported by The Information](https://fortune.com/2025/12/21/openai-compute-margins-revenue-chatgpt-earnings-sam-altman/); 85.5%: Anthropic's [prospectus](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm), nine months to September 2026 |
+
+**How this was calculated.** Server power per GPU is NVIDIA's maximum system power divided by the number of GPUs. Rental prices are per GPU-hour; the largest buyers sign long contracts or use their own chips and pay less than on-demand prices, which reach $14 for a B200 on CoreWeave. Anthropic's margin is revenue of $33,242 million less a cost of revenue of $4,812 million, as a share of revenue. The prospectus describes that cost of revenue as substantially all compute for serving customers; training and free use are counted elsewhere. Inputs and quotes in `data/cost-inputs.csv` and `data/cost-sources.csv`.
+
+At the central values a GPU-hour of serving uses about 1.1 kWh in the data centre, about 2.6% of a $4 GPU-hour at the US industrial average of 9.77 cents per kWh. The price of electricity cancels out of the estimate: a dearer kWh raises electricity's share of the cost but buys no more kWh. What decides the answer is the electricity per GPU-hour, the price of a GPU-hour and the margin.
+
+### What it gives
+
+| Gross margin | Wh per dollar of API revenue | 90% interval | Electricity as a share of revenue |
+|---|---:|---:|---:|
+| 85.5% (Anthropic, filed) | 37 | 13 to 99 | 0.4% |
+| 70% (OpenAI, reported) | 77 | 28 to 202 | 0.8% |
+| 50% (back-of-envelope) | 128 | 48 to 327 | 1.3% |
+
+**How this was calculated.** Wh per dollar = 1,000 × kW per GPU × average draw share × PUE × (1 − margin) ÷ dollars per GPU-hour. Each input except the margin is drawn from a lognormal (or, for the draw share, logit-normal) distribution through the central value and range above, 200,000 draws, seed 20261211; the share of revenue is the median × 9.77 cents per kWh. From `expected/cost-check-wh-per-usd.csv`.
+
+![Dot and range chart of electricity per dollar of API revenue: council 65 Wh (22 to 170) for all providers and 45 (15 to 110) for Anthropic; cost side 37 (13 to 99) at Anthropic's filed 85.5% margin, 77 (28 to 202) at OpenAI's reported 70%, 128 (48 to 327) at a 50% margin; the back-of-envelope 200 to 312](charts/8-cost-check.png)
+
+**How this was calculated.** Council figures from `expected/council-adopted.csv`; cost-side figures from `expected/cost-check-wh-per-usd.csv`; the back-of-envelope range is 10 kW × (1 − 0.5) ÷ $25 and ÷ $16 an hour, from `expected/cost-check-envelope.csv`.
+
+At the margins the two companies actually report, the cost side lands close to the council: 37 Wh per dollar against the council's 45 for Anthropic, 77 against 65 for OpenAI. It used none of the council's figures, but the council also leaned on Anthropic's filed margin, so the two routes share that ground.
+
+The back-of-envelope comes out three to four times higher than the 70% case, for three reasons. It counts the server at its full rated power, not 60% of it (a factor of 1.7). It prices a GPU-hour at $2 to $3, not $4 (1.3 to 2). And it assumes a 50% margin, where the reported and filed margins are 70% and 85.5% (1.7 and 3.4). Changing one input at a time from the central case (70% margin, 81 Wh per dollar), the price of a GPU-hour moves the answer between 32 and 161, the margin between 39 and 134, the draw share between 54 and 114, and server power and PUE much less (`expected/cost-check-drivers.csv`).
+
+### What the electricity costs
+
+Electricity is a small part of what an API dollar pays for. At 65 Wh per dollar, it costs a data centre paying the US industrial average about 0.6 cents per dollar of API use. At home in Great Britain, the same 65 Wh would cost 1.7p at the [price cap](https://ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges) of 26.32p per kWh (to 31 December 2026; 32.69p from 1 January 2027).
+
+The largest buyers sign long-term power purchase agreements. Published prices for new wind and solar in North America were $64 to $68 per MWh in the third quarter of 2026 (the [LevelTen index](https://www.leveltenenergy.com/post/levelten-north-american-ppa-price-index-q3-2026), 25th percentile of offers), and analysts at Jefferies estimated $110 to $115 per MWh for Microsoft's nuclear deal with Constellation ([reported by Reuters](https://thestar.com.my/tech/tech-news/2024/09/24/microsoft-may-pay-constellation-premium-in-three-mile-island-power-agreement-jefferies-says); the price was not disclosed).
+
+| Rate | Price per kWh | Cost of 100 kWh |
+|---|---:|---:|
+| UK household price cap, 1 October to 31 December 2026 | 26.32p | £26.32 |
+| UK household price cap, 1 January to 31 March 2027 | 32.69p | £32.69 |
+| US industrial average, July 2026 | 9.77 cents | $9.77 |
+| Wind and solar agreements, North America, Q3 2026 | 6.4 to 6.8 cents | $6.42 to $6.83 |
+| Microsoft and Constellation nuclear deal (analyst estimate) | 11 to 11.5 cents | $11 to $11.50 |
+
+**How this was calculated.** Price per kWh from Ofgem's unit-rate table (Direct Debit, average for England, Scotland and Wales, no VAT on electricity until 30 June 2027), the US EIA Electric Power Monthly Table 5.3 (industrial sector), LevelTen's North American index ($64.23 solar, $68.27 wind per MWh) and the Jefferies estimate; 100 kWh × the price. Rates in `data/cost-rates.csv`.
+
 ## Supporting detail: the first estimate model by model
 
 The first estimate scales with price, so models at the same price get the same estimate. Claude Fable 5.2 and GPT-6.2 Astra, both at $40 per million output tokens, come out at 4.0 kWh per million output tokens; Claude Haiku 5.5 and GPT-6 Luna, both at $0.50, at 0.050 kWh. The council's level is lower: for Claude Opus 5.5 it adopted 1.2 kWh, against 2.0 here.
@@ -303,6 +418,7 @@ The first estimate scales with price, so models at the same price get the same e
 
 ## Updates
 
+- 11 December 2026: A cross-check from the cost side, from GPU-hours, server power and gross margins, and what the electricity costs at household, industrial and power-agreement prices.
 - 11 December 2026: The headline figures are also given in mugs of tea and minutes of streaming video, on the figure cards and in the units table, and the units section adds a slice of toast for comparison.
 - 10 December 2026: The council's adopted figures replace the first estimate's as the headline (65 Wh per dollar of API spend instead of 99.5; 1.2 kWh per million output tokens for Claude Opus 5.5 instead of 2.0). The page now tells how the estimate was reached, from the 2 December one-line estimate to the council; adds a fourth independent estimate (Gemini 4 Carbon), the split by token type and the 93-call session; and gives the figures in two everyday units. The per-query comparison and the sensitivity table of the first estimate were removed.
 
@@ -322,6 +438,9 @@ The first estimate scales with price, so models at the same price get the same e
 - 10 December, 20:04 to 20:19. Council round 2: each member read the other two round-1 answers and revised.
 - 10 December, 20:25. Synthesis of the round-2 figures into adopted figures.
 - 10 December, 22:47. The council's figures adopted for this page.
+- 11 December, 15:50. Dominik asked for a cross-check from the cost side, with his back-of-envelope figures.
+- 11 December, 15:52 to 15:57. Two subagents gathered prices, server power, PUE, GPU rental prices and margins, with quotes.
+- 11 December, 15:57 to about 16:20. The cost-side model run, chart and section written.
 
 ### Data and method
 
@@ -331,9 +450,9 @@ The first estimate is a seeded Monte Carlo simulation in Python with 400,000 dra
 
 The judgement steps are the ranges set for each link in each modeller's estimate; the ratio of ChatGPT and Codex electricity per dollar to the API's; the factor for each model; counting the output price only per million output tokens; and the council's choices: the level for rented compute, a lower serving share for Anthropic than for OpenAI, the ratio of 2.2, the weights by token type, the make-up of a typical agent call, and the width of the adopted intervals.
 
-Checks that ran: a data-hygiene check of the input tables, and the data repository's check, which rebuilds all eleven output tables from the inputs, the council tables included. The council's positions are transcribed from its answer files into `data/council-positions.csv`.
+Checks that ran: a data-hygiene check of the input tables, and the data repository's check, which rebuilds all fifteen output tables from the inputs, the council and cost-check tables included. The council's positions are transcribed from its answer files into `data/council-positions.csv`.
 
-The query log in the data package (`queries.jsonl`) has 199 entries: 50 web searches, 130 page retrievals and data requests, and 19 unclassified entries from Fable's log. They come from the 9 December run and its cold readers (83), the first estimate (21), Fable (19), Astra (51), Carbon (20) and the check of the everyday-unit sources (5). Three are marked as carrying a value not yet found in data: a lookup inside the prospectus in the 9 December run, which found nothing; Astra's search for DeepSeek's serving figures, which Astra used only for a comparison it gave no weight; and Carbon's search containing "$14.1 billion" for OpenAI's 2026 inference budget, which appears in a comment in Carbon's code and not in its priors. No figure on this page rests on any of them.
+The query log in the data package (`queries.jsonl`) has 276 entries. The 77 from the cost check on 11 December (22 web searches, 55 page retrievals) carry no guessed values. The 199 before it: 50 web searches, 130 page retrievals and data requests, and 19 unclassified entries from Fable's log. They come from the 9 December run and its cold readers (83), the first estimate (21), Fable (19), Astra (51), Carbon (20) and the check of the everyday-unit sources (5). Three are marked as carrying a value not yet found in data: a lookup inside the prospectus in the 9 December run, which found nothing; Astra's search for DeepSeek's serving figures, which Astra used only for a comparison it gave no weight; and Carbon's search containing "$14.1 billion" for OpenAI's 2026 inference budget, which appears in a comment in Carbon's code and not in its priors. No figure on this page rests on any of them.
 
 ### The model council
 

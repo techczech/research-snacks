@@ -120,9 +120,10 @@ Give every energy figure (total, per day, per hour, per call, each breakdown) in
 2. Per day, per agent hour and per call.
 3. Calls per agent hour and per wall-clock hour; agent hours and wall-clock hours.
 4. Breakdown by token type (tokens, list-price dollars, kWh) and by model (calls, dollars, kWh).
-5. What was not counted and why.
+5. What the electricity would cost: at the UK household price cap (26.32p per kWh to 31 December 2026, 32.69p from 1 January to 31 March 2027; Ofgem, Direct Debit average) and at the US industrial average (9.77 cents per kWh, July 2026; US EIA Electric Power Monthly Table 5.3). One line: "At home this would cost £X; a data centre paying the US industrial average pays $Y."
+6. What was not counted and why.
 
-Then write one plain paragraph, for example: "In the last 7 days your Claude Code agents made 4,200 calls over 18 agent hours. At list prices that work would cost $420; it took about 12 kWh in the data centre (4 to 36 kWh), about 460 mugs of tea or 150 hours of streaming. Most of it came from re-reading cached context."
+Then write one plain paragraph, for example: "In the last 7 days your Claude Code agents made 4,200 calls over 18 agent hours. At list prices that work would cost $420; it took about 12 kWh in the data centre (4 to 36 kWh), about 460 mugs of tea or 150 hours of streaming. At home that electricity would cost £3.16 at the UK price cap; a data centre paying the US industrial average pays $1.17. Most of it came from re-reading cached context."
 
 ## Step 7. Make a one-page report
 
@@ -130,7 +131,7 @@ Write a single self-contained HTML file in the person's current folder, named `a
 
 - Works offline: no external scripts, fonts or images; inline CSS and SVG only.
 - Contents, top to bottom:
-  1. **One big number**: the total in mugs of tea ("≈ 460 mugs of tea"), with kWh, hours of streaming and the period underneath. For a plan-based estimate, show the sum that turned the plan into API dollars under it.
+  1. **One big number**: the total in mugs of tea ("≈ 460 mugs of tea"), with kWh, hours of streaming and the period underneath, then the cost line from Step 6 (£ at the UK price cap, $ at the US industrial average). For a plan-based estimate, show the sum that turned the plan into API dollars under it.
   2. **A range bar**: a horizontal bar from the low to the high estimate on a log scale, with the central estimate marked and the three numbers labelled.
   3. **A stacked bar by token type**: one bar of kWh split into cache read, cache write, uncached input and output, each labelled with its share.
   4. **The everyday ladder**: the total set against the units in Step 5, as a short list of rows with a number each. Below 1 kWh: mugs of tea, minutes of streaming, slices of toast, microwave and shower minutes. From 1 kWh: mugs of tea, hours of streaming, washing-machine loads, heater hours, electric-car miles and full charges.
