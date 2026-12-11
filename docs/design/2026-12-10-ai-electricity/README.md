@@ -29,7 +29,7 @@ FOR AGENTS. Status: mock-up deployed as a branch preview, awaiting Dominik's app
 
 ## Units (Dominik, 10 Dec)
 
-"Tea and toast" = 25 Wh (a mug of tea or a slice of toast). "Stream and scones" = minutes of streaming, 1.3 Wh/min (IEA 77 Wh/h, 2019, device + network + data centre). Names live in one `UNITS` constant in the page script.
+"Tea and toast" = 26 Wh (a mug of tea or a slice of toast). "Stream and scones" = minutes of streaming, 1.3 Wh/min (IEA 77 Wh/h, 2019, device + network + data centre). Names live in one `UNITS` constant in the page script.
 
 ## What this round does not settle
 
