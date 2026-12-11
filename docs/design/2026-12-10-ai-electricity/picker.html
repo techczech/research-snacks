@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI electricity calculator: pick a design</title>
+<meta name="color-scheme" content="light dark">
+<script>
+try{var t=localStorage.getItem('aie-picker-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Pinned families and weights, Google Fonts only -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* ---------- Picker chrome: quiet, neutral ---------- */
+:root{--c-bg:#f5f6f8;--c-panel:#ffffff;--c-fg:#18202b;--c-mut:#566170;--c-line:#dde1e7;--c-acc:#1f4fd1;--c-on-acc:#fff;--c-sel:#1f4fd1;--c-tag:#e7eefc;--c-tag-fg:#1a3f9e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-bg:#0f1318;--c-panel:#171c23;--c-fg:#e6e9ee;--c-mut:#9aa4b2;--c-line:#2a313b;--c-acc:#8fb0ff;--c-on-acc:#0f1318;--c-sel:#8fb0ff;--c-tag:#1c2a47;--c-tag-fg:#bcd0ff;color-scheme:dark}}
+:root[data-theme="dark"]{--c-bg:#0f1318;--c-panel:#171c23;--c-fg:#e6e9ee;--c-mut:#9aa4b2;--c-line:#2a313b;--c-acc:#8fb0ff;--c-on-acc:#0f1318;--c-sel:#8fb0ff;--c-tag:#1c2a47;--c-tag-fg:#bcd0ff;color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:112.5%}
+body{margin:0;background:var(--c-bg);color:var(--c-fg);font:400 1rem/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--c-panel);padding:.5rem;z-index:9}
+:focus-visible{outline:3px solid var(--c-acc);outline-offset:2px}
+h2[tabindex="-1"]:focus{outline:none}
+button{font:inherit;color:inherit}
+.top{max-width:76rem;margin:0 auto;padding:1.25rem 1.25rem .5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;justify-content:space-between}
+.top h1{font-size:1.25rem;margin:0;font-weight:600;letter-spacing:-.01em}
+.seg{display:inline-flex;border:1px solid var(--c-line);border-radius:.5rem;overflow:hidden;background:var(--c-panel)}
+.seg button{border:0;background:none;padding:.35rem .7rem;cursor:pointer;font-size:.85rem;color:var(--c-mut)}
+.seg button[aria-pressed="true"]{background:var(--c-acc);color:var(--c-on-acc)}
+nav.steps{max-width:76rem;margin:0 auto;padding:.25rem 1.25rem 0}
+nav.steps ol{list-style:none;margin:0;padding:0;display:flex;gap:.35rem;flex-wrap:wrap}
+nav.steps button{border:1px solid var(--c-line);background:var(--c-panel);border-radius:2rem;padding:.3rem .8rem;font-size:.85rem;cursor:pointer;color:var(--c-mut);display:inline-flex;gap:.4rem;align-items:center}
+nav.steps button .pk{font-weight:600;color:var(--c-fg)}
+nav.steps button[aria-current="step"]{border-color:var(--c-acc);color:var(--c-fg);box-shadow:inset 0 0 0 1px var(--c-acc)}
+.bar{height:3px;background:var(--c-line);border-radius:3px;margin:.75rem 0 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--c-acc);transition:width .2s}
+main{max-width:76rem;margin:0 auto;padding:1.75rem 1.25rem 7rem}
+.q{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;margin-bottom:1.25rem}
+.q h2{font-size:1.75rem;margin:0;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+.q label{font-size:.85rem;color:var(--c-mut);display:inline-flex;gap:.4rem;align-items:center;cursor:pointer}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr))}
+.grid.cmp{grid-template-columns:repeat(auto-fit,minmax(min(100%,32rem),1fr))}
+.opt{background:var(--c-panel);border:1px solid var(--c-line);border-radius:.9rem;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.opt[aria-checked="true"]{border-color:var(--c-sel);box-shadow:0 0 0 2px var(--c-sel)}
+.opt .frame{height:22rem;overflow:hidden;position:relative;border-bottom:1px solid var(--c-line)}
+.grid.cmp .opt .frame{height:auto}
+.grid:not(.cmp) .opt .frame::after{content:"";position:absolute;inset:auto 0 0 0;height:3rem;background:linear-gradient(transparent,var(--fade,#fff));pointer-events:none}
+.opt .meta{padding:.85rem 1rem 1rem;display:grid;gap:.2rem}
+.opt .name{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;font-weight:600}
+.opt .code{font-variant-numeric:tabular-nums;color:var(--c-mut);font-weight:500}
+.opt .tag{font-size:.75rem;font-weight:500;background:var(--c-tag);color:var(--c-tag-fg);border-radius:1rem;padding:.05rem .55rem}
+.opt .tick{margin-left:auto;width:1.4rem;height:1.4rem;border-radius:50%;border:2px solid var(--c-line);display:grid;place-items:center}
+.opt[aria-checked="true"] .tick{background:var(--c-sel);border-color:var(--c-sel);color:var(--c-on-acc)}
+.opt .gb{font-size:.9rem;color:var(--c-mut);margin:0}
+.opt .gb b{color:var(--c-fg);font-weight:500}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--c-panel);border-top:1px solid var(--c-line);z-index:5}
+.nav div{max-width:76rem;margin:0 auto;padding:.75rem 1.25rem;display:flex;gap:.75rem;align-items:center}
+.nav .sum{flex:1;min-width:0;font-variant-numeric:tabular-nums;color:var(--c-mut);font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{border:1px solid var(--c-line);background:var(--c-panel);border-radius:.55rem;padding:.55rem 1.1rem;cursor:pointer;font-weight:500}
+.btn.pri{background:var(--c-acc);border-color:var(--c-acc);color:var(--c-on-acc)}
+.btn[disabled]{opacity:.4;cursor:default}
+.final-head{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;background:var(--c-panel);border:1px solid var(--c-line);border-radius:.9rem;padding:1rem 1.1rem;margin-bottom:1.5rem}
+.final-head code{font:600 1.15rem/1.3 "IBM Plex Mono",ui-monospace,monospace;flex:1;min-width:12rem;overflow-wrap:anywhere}
+.final-wrap{border:1px solid var(--c-line);border-radius:.9rem;overflow:hidden}
+.toast{position:fixed;left:50%;bottom:5rem;transform:translateX(-50%);background:var(--c-fg);color:var(--c-bg);padding:.4rem .9rem;border-radius:.5rem;font-size:.9rem;opacity:0;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){.toast{transition:opacity .2s}}
+@media (max-width:40rem){.q h2{font-size:1.5rem}.opt .frame{height:18rem}nav.steps button .lbl{display:none}}
+
+/* ---------- The mock page, re-skinned by style class (tokens injected from STYLES) ---------- */
+.mock{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:var(--pv-size,1rem);line-height:1.5;container-type:inline-size;padding:1.4em}
+.mock *{box-sizing:border-box}
+.pv .mock{--pv-size:.62rem}
+.grid.cmp .pv .mock{--pv-size:.8rem}
+.mock h3,.mock h4{font-family:var(--f-disp);font-weight:var(--w-disp);margin:0 0 .4em;line-height:1.15;letter-spacing:var(--ls-disp,0);font-stretch:var(--wd-disp,100%)}
+.mock h3{font-size:2em;text-wrap:balance}
+.mock h4{font-size:1.25em}
+.mock p{margin:0 0 .6em}
+.mock .mut{color:var(--mut)}
+.mock .brand{font-size:.85em;color:var(--mut);margin-bottom:1em;display:flex;align-items:center;gap:.45em}
+.mock .brand svg{width:1.2em;height:1.2em;color:var(--pri)}
+.mock .sec{margin:1.6em 0 0}
+.mock .sno{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--pri);color:var(--onpri);font-size:.8em;font-weight:700;margin-right:.45em;vertical-align:.1em;font-family:var(--f-body)}
+.mock .prompt{display:flex;gap:.8em;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:.8em 1em}
+.mock .prompt p{margin:0;flex:1;min-width:0;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em;overflow-wrap:anywhere}
+.mock .pbtn{border:0;border-radius:calc(var(--r) * .7);background:var(--pri);color:var(--onpri);padding:.45em .9em;font:600 .9em var(--f-body);white-space:nowrap}
+.mock .chips{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.6em}
+.mock .chip{border:1px solid var(--line);border-radius:2em;padding:.15em .7em;font-size:.82em;color:var(--mut);background:var(--panel)}
+.mock .ic{width:1.5em;height:1.5em;flex:none;color:var(--ic,var(--pri))}
+.mock svg{fill:none;stroke:currentColor;stroke-width:var(--icw,1.75);stroke-linecap:round;stroke-linejoin:round}
+
+/* hero figure */
+.mock .hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:1.1em 1.2em}
+.mock .hero-num{font-family:var(--f-num);font-weight:var(--w-num);font-size:3.6em;line-height:1;letter-spacing:var(--ls-num,-.01em);font-variant-numeric:tabular-nums lining-nums;font-stretch:var(--wd-num,100%);display:flex;align-items:baseline;gap:.15em;flex-wrap:wrap}
+.mock .hero-num .u{font-size:.42em;font-weight:600;color:var(--mut);font-family:var(--f-body);letter-spacing:0;font-stretch:100%}
+.mock .hero-lab{font-weight:600;margin-top:.35em}
+.mock .hero-sub{color:var(--mut);margin-top:.25em}
+.mock .digits{display:inline-flex;gap:var(--dg-gap,0)}
+.mock .dg{display:inline}
+
+/* ladder rows (B1 and friends) */
+.mock .lad{display:grid;gap:.15em;margin-top:.8em}
+.mock .row{display:grid;grid-template-columns:auto 4.6em 1fr;gap:.2em .7em;align-items:center;padding:.35em 0;border-bottom:1px solid var(--line)}
+.mock .row .n{font-family:var(--f-num);font-weight:var(--w-rnum,600);text-align:right;font-variant-numeric:tabular-nums;font-stretch:var(--wd-num,100%)}
+.mock .row .l{min-width:0}
+.mock .row .l small{display:block;color:var(--mut);font-size:.8em}
+.mock .row .lead{display:none}
+.mock .row .bar{grid-column:2 / -1;height:.3em;background:var(--soft);border-radius:1em;overflow:hidden}
+.mock .row .bar i{display:block;height:100%;background:var(--mut);opacity:.45}
+.mock .row.star .l{font-weight:600}
+.mock .lead-car{display:flex;gap:.8em;align-items:center;margin-top:.9em;padding:.8em 1em;border-radius:var(--r);background:var(--soft)}
+.mock .lead-car .ic{width:2.4em;height:2.4em}
+.mock .lead-car b{font-family:var(--f-num);font-size:1.6em;font-weight:var(--w-num);font-stretch:var(--wd-num,100%)}
+.mock .more{color:var(--mut);font-size:.85em;margin-top:.6em}
+
+/* B2 picture rows */
+.mock .prow{padding:.55em 0;border-bottom:1px solid var(--line)}
+.mock .prow .t{display:flex;gap:.5em;align-items:baseline;flex-wrap:wrap}
+.mock .prow .t b{font-family:var(--f-num);font-weight:var(--w-rnum,600);font-stretch:var(--wd-num,100%)}
+.mock .prow .t small{color:var(--mut);margin-left:auto;font-size:.8em}
+.mock .icons{display:flex;flex-wrap:wrap;gap:.2em;margin-top:.3em}
+.mock .icons .ic{width:1.35em;height:1.35em}
+.mock .icons .part{clip-path:inset(0 var(--cut) 0 0)}
+
+/* B3 groups */
+.mock .groups{display:grid;gap:.8em;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));margin-top:.8em}
+.mock .grp{border:1px solid var(--line);border-radius:var(--r);padding:.7em .9em;background:var(--panel)}
+.mock .grp h5{margin:0 0 .3em;font:700 1em var(--f-disp);display:flex;gap:.4em;align-items:center;color:var(--gc)}
+.mock .grp .row{grid-template-columns:3.8em 1fr;border-bottom:0;padding:.15em 0}
+.mock .grp .row .ic,.mock .grp .row .bar{display:none}
+
+/* B4 stars */
+.mock .stars{display:grid;gap:.8em;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));margin-top:.8em}
+.mock .starc{border-radius:var(--r);padding:1em 1.1em;background:var(--soft);display:grid;gap:.15em}
+.mock .starc .nm{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:1.2em;font-stretch:var(--wd-disp,100%);display:flex;gap:.45em;align-items:center}
+.mock .starc .big{font-family:var(--f-num);font-weight:var(--w-num);font-size:2.3em;line-height:1.05;font-stretch:var(--wd-num,100%);font-variant-numeric:tabular-nums}
+
+/* layouts */
+.mock .two{display:grid;gap:1.2em;align-items:start}
+@container (min-width:40em){.mock .two{grid-template-columns:1.1fr 1fr}.mock .a3{grid-template-columns:1fr 1.05fr}}
+.mock .cards3{display:grid;gap:.6em;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin:.6em 0}
+.mock .ccard{border:1px solid var(--line);border-radius:var(--r);padding:.8em;background:var(--panel)}
+.mock .ccard.on{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+.mock .ccard b{display:block;margin-top:.3em}
+.mock .ccard small{color:var(--mut);font-size:.8em}
+.mock .ctrl{display:grid;gap:.6em}
+.mock .ctrl .lab{font-size:.8em;color:var(--mut)}
+.mock .pop{display:inline-flex;gap:.4em;align-items:center;border:1px solid var(--line);border-radius:calc(var(--r) * .7);padding:.35em .7em;background:var(--panel);font-weight:500}
+.mock .step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:calc(var(--r) * .7);overflow:hidden;background:var(--panel)}
+.mock .step span{padding:.3em .75em}.mock .step span:nth-child(2){font-family:var(--f-num);font-weight:600;border-inline:1px solid var(--line)}
+.mock .slider{position:relative;height:.4em;background:var(--soft);border-radius:1em;margin:.7em 0 .3em}
+.mock .slider i{position:absolute;left:0;top:0;bottom:0;width:45%;background:var(--pri);border-radius:1em}
+.mock .slider b{position:absolute;left:45%;top:50%;width:1.1em;height:1.1em;border-radius:50%;background:var(--panel);border:2px solid var(--pri);transform:translate(-50%,-50%)}
+.mock .sentence{font-family:var(--f-disp);font-weight:var(--w-disp-light,400);font-size:1.5em;line-height:1.45;font-stretch:var(--wd-disp,100%)}
+.mock .sentence u{text-decoration:none;border-bottom:.12em solid var(--pri);color:var(--pri);font-weight:600;padding:0 .1em}
+.mock .answer{font-size:1.15em;margin-top:.5em}
+.mock .answer b{font-family:var(--f-num);font-stretch:var(--wd-num,100%)}
+.mock .tiles{display:flex;flex-wrap:wrap;gap:.35em}
+.mock .tiles span{border:1px solid var(--line);border-radius:calc(var(--r) * .7);padding:.3em .7em;font-size:.85em;background:var(--panel);display:inline-flex;gap:.35em;align-items:center}
+.mock .tiles span.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.mock .tiles .ic{width:1.1em;height:1.1em;color:inherit}
+.mock .sticky{border:1px solid var(--line);border-radius:var(--r);padding:1em;background:var(--panel)}
+.mock .refs{display:grid;gap:.3em;margin-top:.5em}
+.mock .refs div{border-top:1px solid var(--line);padding:.45em 0;display:flex;justify-content:space-between;color:var(--fg)}
+.mock .refs div::after{content:"+";color:var(--mut)}
+.mock .tabs{display:flex;gap:1em;border-bottom:1px solid var(--line);margin-top:.5em;font-size:.9em;flex-wrap:wrap}
+.mock .tabs span{padding:.4em 0;color:var(--mut)}.mock .tabs span.on{color:var(--fg);border-bottom:2px solid var(--pri)}
+
+/* share cards */
+.mock .cardwrap{display:flex;justify-content:center}
+.mock .share{width:100%;max-width:28em;aspect-ratio:1/1;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:1.6em;display:flex;flex-direction:column;gap:.5em;overflow:hidden;container-type:inline-size}
+.mock .share.wide{max-width:40em;aspect-ratio:1200/630}
+.mock .share .brand{margin:0}
+.mock .share .sn{font-family:var(--f-num);font-weight:var(--w-num);font-size:min(4.2em,17cqi);line-height:1;font-stretch:var(--wd-num,100%);font-variant-numeric:tabular-nums}
+.mock .share .sn .u{font-size:.4em;color:var(--mut);font-family:var(--f-body);font-weight:600;font-stretch:100%}
+.mock .share .sl{font-weight:600}
+.mock .share ul{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:.35em}
+.mock .share li{display:flex;gap:.55em;align-items:center}
+.mock .share li b{font-family:var(--f-num);font-stretch:var(--wd-num,100%)}
+.mock .share .foot{font-size:.75em;color:var(--mut);border-top:1px solid var(--line);padding-top:.5em}
+.mock .share.wide .body{display:grid;grid-template-columns:1fr 1fr;gap:1em;flex:1;align-items:center}
+.mock .share.wide ul{margin:0}
+.mock .share .stars2{display:grid;grid-template-columns:1fr 1fr;gap:.6em;margin-top:auto}
+.mock .share .stars2 div{background:var(--soft);border-radius:var(--r);padding:.6em .7em}
+.mock .share .stars2 b{display:block;font-family:var(--f-num);font-size:1.6em;font-weight:var(--w-num);font-stretch:var(--wd-num,100%);line-height:1.1}
+.mock .share .stars2 small{color:var(--mut)}
+
+/* ---------- S1 Kitchen table: serif display, menu-style dotted leaders, paper and kettle green ---------- */
+.S1 .row{grid-template-columns:auto auto 1fr auto;border-bottom:0;padding:.3em 0}
+.S1 .row .n{order:4}
+.S1 .row .l{order:2}
+.S1 .row .lead{display:block;order:3;border-bottom:.14em dotted var(--mut);opacity:.6;align-self:end;margin-bottom:.45em;min-width:1em}
+.S1 .row .bar{display:none}
+.S1 .hero{background:none;border:0;border-top:.18em solid var(--fg);border-bottom:1px solid var(--line);border-radius:0;padding:1em 0}
+.S1 .hero-num{font-size:4.6em;font-weight:600;letter-spacing:-.025em}
+.S1 .lead-car{background:none;border-left:.22em solid var(--pri);border-radius:0;padding:.2em 0 .2em .9em}
+.S1 .share{border:0;border-top:.5em solid var(--pri);border-radius:.2em;box-shadow:0 0 0 1px var(--line)}
+.S1 .starc{background:none;border-top:.14em solid var(--fg);border-radius:0;padding:.7em 0}
+.S1 .sno{background:none;color:var(--pri);border:1.5px solid var(--pri);font-family:var(--f-disp);font-size:.9em}
+
+/* ---------- S2 Big numbers: heavy wide grotesque, dark blocks with yellow numerals ---------- */
+.S2 .hero{background:var(--blk);border:0;color:var(--blktx);border-radius:0;padding:1.3em 1.4em}
+.S2 .hero-num{color:var(--blkfg);font-size:5em;letter-spacing:-.03em}
+.S2 .hero-num .u{color:var(--blktx);opacity:.85}
+.S2 .hero-sub{color:var(--blktx);opacity:.85}
+.S2 .row{grid-template-columns:auto 5.5em 1fr;border-bottom:0}
+.S2 .row .n{font-size:1.35em;font-weight:900}
+.S2 .row .bar{height:.7em;border-radius:0;background:var(--soft)}
+.S2 .row .bar i{background:var(--pri);opacity:1}
+.S2 .ic{--ic:var(--fg)}
+.S2 .lead-car{background:var(--acc);color:#0d1b2a;border-radius:0}
+.S2 .lead-car .ic,.S2 .lead-car .mut{color:#0d1b2a}
+.S2 .share{background:var(--blk);color:var(--blktx);border:0;border-radius:0}
+.S2 .share .sn{color:var(--blkfg)}
+.S2 .share .sn .u,.S2 .share .foot,.S2 .share .brand,.S2 .share .ic{color:var(--blktx);opacity:.85}
+.S2 .share .foot{border-color:currentColor}
+.S2 .share .stars2 div{background:rgba(255,255,255,.08)}
+.S2 .share .stars2 small{color:var(--blktx)}
+.S2 .starc{background:var(--blk);color:var(--blktx);border-radius:0}
+.S2 .starc .big{color:var(--blkfg)}
+.S2 .starc .ic{color:var(--blktx)}
+.S2 .sno{border-radius:0}
+.S2 h3{font-size:2.3em}
+
+/* ---------- S3 Energy label: condensed type, black-ruled label frame, A–G bands ---------- */
+.S3 .hero{border:.16em solid var(--line);border-radius:.3em;padding:0;overflow:hidden;background:var(--panel)}
+.S3 .hero::before{content:"Electricity used";display:block;background:var(--pri);color:var(--onpri);font:700 1.1em var(--f-disp);padding:.35em .9em;letter-spacing:.02em}
+.S3 .hero>*{margin-left:1rem;margin-left:.9em;margin-right:.9em}
+.S3 .hero .hero-num{margin-top:.25em;font-size:4.8em}
+.S3 .hero .hero-sub{margin-bottom:.8em}
+.S3 .row{grid-template-columns:auto 4.4em 1fr;border-bottom:0;padding:.2em 0}
+.S3 .row .bar{grid-column:auto;order:-1;height:1.35em;width:5.5em;border-radius:0;background:none;overflow:visible}
+.S3 .row .bar i{height:100%;min-width:22%;opacity:1;background:var(--band);clip-path:polygon(0 0,calc(100% - .7em) 0,100% 50%,calc(100% - .7em) 100%,0 100%)}
+.S3 .row{grid-template-columns:5.5em auto 4.4em 1fr}
+.S3 .row .n{font-size:1.2em;font-weight:800}
+.S3 .lead-car{background:none;border:.16em solid var(--line);border-radius:.3em}
+.S3 .share{border:.25em solid var(--line);border-radius:.4em;padding:0}
+.S3 .share>*{margin:0 1.2em}
+.S3 .share>.brand{margin:0;background:var(--pri);color:var(--onpri);padding:.6em 1.2em;font:700 1.05em var(--f-disp)}
+.S3 .share>.brand svg{color:var(--onpri)}
+.S3 .share>.foot{margin-bottom:.9em}
+.S3 .share ul{margin:auto 1.2em 0}
+.S3 .share li .band{width:3.2em;height:1.1em;flex:none;background:var(--band);clip-path:polygon(0 0,calc(100% - .55em) 0,100% 50%,calc(100% - .55em) 100%,0 100%)}
+.S3 .starc{background:none;border:.16em solid var(--line);border-radius:.3em}
+.S3 .sno{border-radius:.2em}
+.S3 h3{font-size:2.4em;text-transform:none}
+.S3 .ccard.on{box-shadow:inset 0 0 0 2px var(--pri)}
+
+/* ---------- S4 Meter: mono readout, odometer digits, cool neutrals, one signal colour ---------- */
+.S4 .hero{background:var(--meter);border:0;color:#e2e8ee}
+.S4 .hero-num{font-size:3.2em;--dg-gap:.08em;color:var(--meterfg)}
+.S4 .hero-num .dg{display:inline-grid;place-items:center;min-width:.82em;padding:.08em .04em;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:.08em}
+.S4 .hero-num .dg.pt{min-width:.35em;background:none;border:0}
+.S4 .hero-num .u{color:#b7c3ce;margin-left:.2em}
+.S4 .hero-lab{color:#e2e8ee}
+.S4 .hero-sub{color:#b7c3ce}
+.S4 .row{grid-template-columns:auto 5em 1fr 6em;padding:.3em 0}
+.S4 .row .bar{grid-column:auto;height:.35em;border-radius:0}
+.S4 .row .bar i{background:var(--pri);opacity:.75}
+.S4 .row .n{font-weight:500}
+.S4 .ic{--ic:var(--mut);--icw:1.5}
+.S4 .lead-car{background:none;border:1px solid var(--line);border-left:.25em solid var(--pri);border-radius:.2em}
+.S4 .share{background:var(--meter);color:#e2e8ee;border:0}
+.S4 .share .sn{color:var(--meterfg)}
+.S4 .share .sn .u,.S4 .share .foot,.S4 .share .brand{color:#b7c3ce}
+.S4 .share .ic{color:var(--meterfg)}
+.S4 .share .foot{border-color:rgba(255,255,255,.18)}
+.S4 .share .stars2 div{background:rgba(255,255,255,.06)}
+.S4 .share .stars2 small{color:#b7c3ce}
+.S4 .starc{background:var(--panel);border:1px solid var(--line)}
+.S4 .starc .big{color:var(--pri)}
+.S4 .sno{border-radius:.2em;font-family:var(--f-num)}
+@container (max-width:30em){.S4 .row{grid-template-columns:auto 5em 1fr}.S4 .row .bar{grid-column:2 / -1}.mock .share{font-size:min(1em,3.7cqi)}}
+@media (forced-colors:active){.mock .row .bar i,.S3 .share li .band{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the choices</a>
+<header class="top">
+  <h1>AI electricity calculator: pick a design</h1>
+  <div class="seg" role="group" aria-label="Theme">
+    <button type="button" data-theme-set="system">System</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button>
+  </div>
+</header>
+<nav class="steps" aria-label="Steps">
+  <ol id="steps"></ol>
+  <div class="bar" aria-hidden="true"><i id="progress"></i></div>
+</nav>
+<main id="main">
+  <noscript><p>This picker needs JavaScript. The same options, all on one page, are in <a href="redesign-options.html">redesign-options.html</a>.</p></noscript>
+  <div id="stage"></div>
+</main>
+<div class="nav"><div>
+  <button type="button" class="btn" id="back">Back</button>
+  <span class="sum" id="sum" aria-live="polite"></span>
+  <button type="button" class="btn pri" id="next">Next</button>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ===== Data: researched values (scratch/2026-12-10-energy-from-prices/units-evidence) ===== */
+const WEEK_WH = 85500;                         // Dominik's measured week of Claude Code
+const PRICE_NOW = 0.2632, PRICE_2027 = 0.3269;  // £ per kWh, UK price cap now and from 1 Jan 2027
+const UNITS = [ // biggest first
+  {id:'car',    wh:70000, n:'full charges of an electric car', g:'travel', ic:'car', sub:'265 miles at 3.1 miles per kWh'},
+  {id:'commute',wh:19000, n:'weeks of an electric-car commute', g:'travel', ic:'route'},
+  {id:'heater', wh:2000,  n:'hours of a 2 kW heater', g:'home', ic:'flame'},
+  {id:'oven',   wh:1000,  n:'hours of an electric oven', g:'kitchen', ic:'oven'},
+  {id:'wash',   wh:800,   n:'washing-machine loads', g:'home', ic:'wash'},
+  {id:'fryer',  wh:300,   n:'air-fryer meals', g:'kitchen', ic:'fryer'},
+  {id:'proj',   wh:300,   n:'hours of a room projector', g:'screens', ic:'proj'},
+  {id:'disp',   wh:180,   n:'hours of a large meeting-room screen', g:'screens', ic:'display'},
+  {id:'shower', wh:158,   n:'minutes of an electric shower', g:'home', ic:'shower'},
+  {id:'stream', wh:76.8,  n:'hours of streaming video', g:'screens', ic:'play', named:'Stream and scones'},
+  {id:'mug',    wh:26.5,  n:'mugs of tea', g:'kitchen', ic:'mug', named:'Tea and toast'},
+  {id:'toast',  wh:25,    n:'slices of toast', g:'kitchen', ic:'toast'},
+  {id:'micro',  wh:20,    n:'minutes of a microwave', g:'kitchen', ic:'micro'}
+];
+const GROUPS = [
+  {id:'travel', n:'Travel', ic:'car'}, {id:'home', n:'Home', ic:'home'},
+  {id:'kitchen', n:'Kitchen', ic:'mug'}, {id:'screens', n:'Screens and presenting', ic:'display'}
+];
+const BANDS = ['#00a651','#50b848','#bed630','#fff200','#fdb913','#f37021','#e0262b'];
+
+/* ===== Icons (line icons drawn on a 24-unit grid) ===== */
+const ICONS = {
+  bolt:[['path','M13 2 4 14h7l-1 8 9-12h-7z']],
+  car:[['path','M3 16v-3.5L5.5 7h13l2.5 5.5V16z'],['path','M3 12.5h18'],['circle',7,16,2],['circle',17,16,2]],
+  route:[['circle',6,19,2],['circle',18,5,2],['path','M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16']],
+  flame:[['path','M12 3c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0c0-3 2-4.5 3-6.5 1 2 2 3 3 3 0-3-1-5 0-7z']],
+  oven:[['rect',3,4,18,16,2],['path','M3 9h18M7 6.5h.01M10 6.5h.01'],['rect',7,12,10,5,1]],
+  wash:[['rect',4,3,16,18,2],['circle',12,13,4.5],['path','M7.5 6h2']],
+  fryer:[['path','M6 8h12l-1.2 11.5a1.5 1.5 0 0 1-1.5 1.5H8.7a1.5 1.5 0 0 1-1.5-1.5z'],['path','M9 4.5h6M12 4.5V8']],
+  proj:[['rect',2,8,20,9,2],['circle',15,12.5,2.5],['path','M5.5 12.5h4M6 17v2.5M18 17v2.5']],
+  display:[['rect',3,4,18,12,1.5],['path','M12 16v4M8 20h8']],
+  shower:[['path','M4 21V8a4 4 0 0 1 8 0'],['path','M9 9h6'],['path','M10 13v1M13 13v1M16 13v1M11.5 16.5v1M14.5 16.5v1']],
+  play:[['rect',2,4,20,14,2],['path','M10 8.5v5l4.5-2.5z'],['path','M8 21h8']],
+  mug:[['path','M5 8h11v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z'],['path','M16 10h1.5a2.5 2.5 0 0 1 0 5H16'],['path','M8.5 3.5v2M12.5 3.5v2']],
+  toast:[['path','M5.5 10A3.6 3.6 0 0 1 7 3.5h10A3.6 3.6 0 0 1 18.5 10v10h-13z']],
+  micro:[['rect',2,5,20,14,2],['rect',5,8,10,8,1],['path','M18.5 9v.01M18.5 12v.01M18.5 15v.01']],
+  home:[['path','M3 11 12 4l9 7'],['path','M5.5 9.5V20h13V9.5']],
+  chat:[['path','M4 5h16v11H9l-5 4z']],
+  code:[['path','m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14']],
+  card:[['rect',3,5,18,14,2],['path','M3 10h18M7 15h3']]
+};
+const NS='http://www.w3.org/2000/svg';
+function icon(name, cls){
+  const s=document.createElementNS(NS,'svg'); s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('aria-hidden','true');
+  s.setAttribute('class', cls||'ic');
+  for(const p of ICONS[name]||ICONS.bolt){
+    const e=document.createElementNS(NS,p[0]);
+    if(p[0]==='path') e.setAttribute('d',p[1]);
+    else if(p[0]==='circle'){e.setAttribute('cx',p[1]);e.setAttribute('cy',p[2]);e.setAttribute('r',p[3]);}
+    else {e.setAttribute('x',p[1]);e.setAttribute('y',p[2]);e.setAttribute('width',p[3]);e.setAttribute('height',p[4]);e.setAttribute('rx',p[5]||0);}
+    s.appendChild(e);
+  }
+  return s;
+}
+/* Safe DOM builder: text only through textContent */
+function h(tag, attrs, ...kids){
+  const e=document.createElement(tag);
+  if(attrs) for(const [k,v] of Object.entries(attrs)){
+    if(v==null||v===false) continue;
+    if(k==='class') e.className=v; else if(k==='style') e.setAttribute('style',v); else e.setAttribute(k,v);
+  }
+  for(const k of kids.flat()){ if(k==null||k===false) continue; e.appendChild(typeof k==='string'||typeof k==='number'?document.createTextNode(String(k)):k); }
+  return e;
+}
+function fmt(x){
+  if(x<10) return x.toFixed(1);
+  if(x<1000) return String(Math.round(x));
+  const p=Math.pow(10,Math.floor(Math.log10(x))-2);
+  return (Math.round(x/p)*p).toLocaleString('en-GB');
+}
+const count = u => WEEK_WH/u.wh;
+const money = p => '£'+(WEEK_WH/1000*p).toFixed(2);
+
+/* ===== Styles: tokens, fonts and the one-line good/weak ===== */
+const STYLES = {
+ S0:{name:'Current Research Snacks', good:'Familiar; matches the rest of the site', weak:'Plain; nothing to remember it by',
+   f:{body:'Inter, system-ui, sans-serif', disp:'"Source Serif 4", Georgia, serif', num:'"Source Serif 4", Georgia, serif', wdisp:700, wnum:700, r:'.6em'},
+   light:{bg:'#fbfaf7',panel:'#ffffff',fg:'#1d2433',mut:'#5c677b',pri:'#202f61',onpri:'#ffffff',acc:'#f0a830',line:'#e8e2d9',soft:'#f3f1ec'},
+   dark:{bg:'#14171f',panel:'#1b1f2a',fg:'#e6e8ee',mut:'#9aa3b5',pri:'#9db4ff',onpri:'#14171f',acc:'#f0b350',line:'#2d3342',soft:'#232838'}},
+ S1:{name:'Kitchen table', good:'Warm and readable; the ladder reads like a menu', weak:'Quiet; the big number shouts least',
+   f:{body:'"Public Sans", system-ui, sans-serif', disp:'Newsreader, Georgia, serif', num:'Newsreader, Georgia, serif', wdisp:600, wnum:600, r:'.25em'},
+   light:{bg:'#f1f3ee',panel:'#fbfcf9',fg:'#1a2420',mut:'#55615b',pri:'#1d6a4c',onpri:'#ffffff',acc:'#e3b23c',line:'#d6dbd2',soft:'#e6eae2'},
+   dark:{bg:'#111916',panel:'#17211d',fg:'#e7ece7',mut:'#a2aea7',pri:'#83cfac',onpri:'#0f1a15',acc:'#e3b23c',line:'#2a3631',soft:'#1e2a25'}},
+ S2:{name:'Big numbers', good:'The figure lands from across a room or a feed', weak:'Loud; long lists get heavy',
+   f:{body:'Archivo, system-ui, sans-serif', disp:'Archivo, system-ui, sans-serif', num:'Archivo, system-ui, sans-serif', wdisp:850, wnum:900, wddisp:'118%', wdnum:'112%', r:'0'},
+   light:{bg:'#ffffff',panel:'#edf1f6',fg:'#0d1b2a',mut:'#4a5868',pri:'#0a4fd6',onpri:'#ffffff',acc:'#ffd23f',line:'#d3dbe5',soft:'#e3e9f1',blk:'#0d1b2a',blkfg:'#ffd23f',blktx:'#ffffff'},
+   dark:{bg:'#09121d',panel:'#112033',fg:'#f1f5fa',mut:'#a9b7c8',pri:'#7aaaff',onpri:'#09121d',acc:'#ffd23f',line:'#24374d',soft:'#18293f',blk:'#ffd23f',blkfg:'#09121d',blktx:'#09121d'}},
+ S3:{name:'Energy label', good:'Everyone knows the look; bands show size at a glance', weak:'Label colours can read as a grade, good or bad',
+   f:{body:'Barlow, system-ui, sans-serif', disp:'"Barlow Condensed", "Arial Narrow", sans-serif', num:'"Barlow Condensed", "Arial Narrow", sans-serif', wdisp:800, wnum:800, r:'.3em'},
+   light:{bg:'#f3f4f1',panel:'#ffffff',fg:'#141c17',mut:'#535d57',pri:'#00703c',onpri:'#ffffff',acc:'#fff200',line:'#1a221d',soft:'#e8ebe6'},
+   dark:{bg:'#101512',panel:'#181f1b',fg:'#eef2ef',mut:'#a6b0aa',pri:'#4cc28a',onpri:'#0d1410',acc:'#fff200',line:'#cfd6d1',soft:'#202823'}},
+ S4:{name:'Meter reading', good:'Calm and exact; the hero looks like a real meter', weak:'Cool and technical for a general reader',
+   f:{body:'"IBM Plex Sans", system-ui, sans-serif', disp:'"IBM Plex Sans", system-ui, sans-serif', num:'"IBM Plex Mono", ui-monospace, monospace', wdisp:600, wnum:500, r:'.35em'},
+   light:{bg:'#eceff3',panel:'#ffffff',fg:'#152029',mut:'#4f5d6a',pri:'#00706a',onpri:'#ffffff',acc:'#00a39a',line:'#d3d9df',soft:'#e3e8ed',meter:'#152029',meterfg:'#5ee0d4'},
+   dark:{bg:'#0e141a',panel:'#151d25',fg:'#e2e8ee',mut:'#95a3b0',pri:'#45d0c3',onpri:'#0b1216',acc:'#45d0c3',line:'#26313c',soft:'#1c252e',meter:'#05090c',meterfg:'#5ee0d4'}}
+};
+(function injectStyleTokens(){
+  const decl = t => Object.entries(t).map(([k,v])=>`--${k}:${v}`).join(';');
+  let css='';
+  for(const [id,s] of Object.entries(STYLES)){
+    const f=s.f;
+    const fonts=`--f-body:${f.body};--f-disp:${f.disp};--f-num:${f.num};--w-disp:${f.wdisp};--w-num:${f.wnum};--r:${f.r};${f.wddisp?'--wd-disp:'+f.wddisp+';':''}${f.wdnum?'--wd-num:'+f.wdnum+';':''}`;
+    css+=`.${id}{${fonts}${decl(s.light)}}`;
+    css+=`:root[data-theme="dark"] .${id}{${decl(s.dark)}}`;
+    css+=`@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .${id}{${decl(s.dark)}}}`;
+  }
+  const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+})();
+
+/* ===== Steps and options ===== */
+const STEPS = [
+  {key:'style', q:'Which style?', lbl:'Style', opts:['S0','S1','S2','S3','S4'], rec:'S4'},
+  {key:'layout', q:'How is the page laid out?', lbl:'Layout', rec:'A1', opts:['A1','A2','A3']},
+  {key:'comp', q:'How are the comparisons shown?', lbl:'Comparisons', rec:'B1', opts:['B1','B2','B3','B4']},
+  {key:'named', q:'Tea and toast, Stream and scones: keep the names?', lbl:'Named units', rec:'keep', opts:['promote','keep','ditch']},
+  {key:'card', q:'Which picture to share?', lbl:'Share card', rec:'C1', opts:['C1','C2','C3']},
+  {key:'final', q:'Your combination', lbl:'Result'}
+];
+const OPT = {
+  A1:{name:'Guided picker', good:'Three plain choices, then two controls', weak:'Chat-and-agent users must pick one'},
+  A2:{name:'Sentence calculator', good:'Reads as plain English; answer right below', weak:'Tappable words can be missed'},
+  A3:{name:'Dashboard', good:'Everything changeable; answer stays in view', weak:'Most to take in on a first visit'},
+  B1:{name:'Car first, then a ladder', good:'Order explains itself; reads well aloud', weak:'Long list of numbers'},
+  B2:{name:'Picture rows', good:'Quantity is seen, not only read', weak:'Each row has its own icon scale'},
+  B3:{name:'Grouped by where it goes', good:'Readers find the unit that fits their life', weak:'Order across groups less obvious'},
+  B4:{name:'Two named stars', good:'Memorable; works at every size', weak:'The car no longer leads'},
+  promote:{name:'Keep and promote', good:'Gives the snack its own voice', weak:'Pushes the car down'},
+  keep:{name:'Keep, in the list', good:'Links to the earlier snack; car still leads', weak:'Names need a short gloss'},
+  ditch:{name:'Ditch', good:'Plain units; nothing to explain', weak:'Loses the snack’s own units'},
+  C1:{name:'Square, 1080 × 1080', good:'Fills a phone feed', weak:'Cropped as a link preview'},
+  C2:{name:'Wide, 1200 × 630', good:'Link previews and slides', weak:'Room for only three units'},
+  C3:{name:'Square, named units first', good:'Most recognisable picture', weak:'Goes only with keeping the names'}
+};
+for(const [k,s] of Object.entries(STYLES)) OPT[k]={name:s.name, good:s.good, weak:s.weak};
+
+/* ===== State (localStorage wrapped) ===== */
+const KEY='aie-picker-v1';
+let state={step:0, cmp:false, picks:{}};
+try{ const raw=localStorage.getItem(KEY); if(raw){ const p=JSON.parse(raw); if(p&&typeof p==='object'&&p.picks) state=Object.assign(state,p); } }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+for(const s of STEPS) if(s.opts && !s.opts.includes(state.picks[s.key])) delete state.picks[s.key];
+if(!(state.step>=0&&state.step<STEPS.length)) state.step=0;
+const pick = k => state.picks[k] || STEPS.find(s=>s.key===k).rec;
+const summary = () => ['style','layout','comp','named','card'].map(pick).join(' + ');
+
+/* ===== Mock components ===== */
+function brand(){ return h('div',{class:'brand'}, icon('bolt'), 'Research Snacks: AI electricity'); }
+function heroNum(){
+  const n=h('div',{class:'hero-num'}), d=h('span',{class:'digits'});
+  for(const ch of '85.5') d.appendChild(h('span',{class:'dg'+(ch==='.'?' pt':'')}, ch));
+  n.appendChild(d);
+  n.appendChild(h('span',{class:'u'},'kWh'));
+  return n;
+}
+function hero(o){
+  return h('div',{class:'hero'}, heroNum(),
+    h('div',{class:'hero-lab'},'One week of Claude Code'),
+    h('div',{class:'hero-sub'}, `${fmt(count(UNITS[0]))} full charges of an electric car. ${money(PRICE_NOW)} at today’s price cap${o&&o.short?'':', '+money(PRICE_2027)+' from 1 January 2027'}.`));
+}
+function label(u, named){
+  if(u.named && named==='keep') return h('span',{class:'l'}, u.n, h('small',null,u.named));
+  return h('span',{class:'l'}, u.n);
+}
+function row(u, i, named){
+  const max=Math.log10(70000), min=Math.log10(20);
+  const w=Math.max(6,((Math.log10(u.wh)-min)/(max-min))*100);
+  const band=BANDS[Math.min(6,Math.floor(i*7/UNITS.length))];
+  return h('div',{class:'row'+(u.named&&named!=='ditch'?' star':''), style:`--band:${band}`},
+    icon(u.ic), h('span',{class:'n'}, fmt(count(u))), label(u,named), h('span',{class:'lead'}),
+    h('span',{class:'bar',title:'Size of one unit'}, h('i',{style:`width:${w.toFixed(1)}%`})));
+}
+function stars(){
+  const m=UNITS.find(u=>u.id==='mug'), s=UNITS.find(u=>u.id==='stream');
+  return h('div',{class:'stars'},
+    h('div',{class:'starc'}, h('div',{class:'nm'}, icon('mug'), 'Tea and toast'), h('div',{class:'big'}, fmt(count(m))), h('div',{class:'mut'},'mugs of tea, 26.5 Wh each')),
+    h('div',{class:'starc'}, h('div',{class:'nm'}, icon('play'), 'Stream and scones'), h('div',{class:'big'}, fmt(count(s))), h('div',{class:'mut'},'hours of streaming video')));
+}
+function leadCar(){
+  const c=UNITS[0];
+  return h('div',{class:'lead-car'}, icon('car'), h('div',null, h('b',null, fmt(count(c))), ' ', c.n, h('div',{class:'mut'}, c.sub+'.')));
+}
+function comparisons(id, named, opts){
+  opts=opts||{};
+  const lim=opts.limit||UNITS.length;
+  const rest=UNITS.slice(1);
+  if(id==='B4' || named==='promote' && opts.allowPromote!==false && id!=='B2' && id!=='B3'){
+    const list=rest.filter(u=>!u.named).slice(0, Math.max(2,lim-3));
+    return h('div',null, stars(), h('div',{class:'lad'}, [UNITS[0],...list].map((u,i)=>row(u,i,'ditch'))));
+  }
+  if(id==='B2'){
+    return h('div',null, leadCar(), ...rest.slice(0,Math.min(lim,7)).map(u=>{
+      const c=count(u), scale=Math.pow(10,Math.max(0,Math.floor(Math.log10(c)))), k=c/scale, full=Math.floor(k);
+      const icons=h('div',{class:'icons'});
+      for(let i=0;i<full;i++) icons.appendChild(icon(u.ic));
+      const fr=k-full; if(fr>.05){ const p=icon(u.ic,'ic part'); p.style.setProperty('--cut',((1-fr)*100).toFixed(0)+'%'); icons.appendChild(p); }
+      return h('div',{class:'prow'}, h('div',{class:'t'}, h('b',null,fmt(c)), u.n+(u.named&&named==='keep'?` (${u.named})`:''), h('small',null, scale===1?'one icon = 1':`one icon = ${scale.toLocaleString('en-GB')}`)), icons);
+    }));
+  }
+  if(id==='B3'){
+    const gcol={travel:'var(--pri)',home:'var(--fg)',kitchen:'var(--fg)',screens:'var(--fg)'};
+    return h('div',{class:'groups'}, GROUPS.map(g=>h('div',{class:'grp',style:`--gc:${gcol[g.id]}`},
+      h('h5',null, icon(g.ic), g.n),
+      UNITS.filter(u=>u.g===g.id).slice(0, opts.limit?3:9).map((u,i)=>row(u,i,named)))));
+  }
+  // B1
+  return h('div',null, leadCar(), h('div',{class:'lad'}, rest.slice(0,lim-1).map((u,i)=>row(u,i+1,named))),
+    lim<UNITS.length ? h('div',{class:'more'}, `and ${UNITS.length-lim} more`) : null);
+}
+function shareCard(id, named){
+  const wide=id==='C2', promoteCard=id==='C3';
+  const pickU = wide ? ['car','heater','stream'] : ['car','heater','wash','mug'];
+  const li=pickU.map((k,i)=>{ const u=UNITS.find(x=>x.id===k);
+    return h('li',{style:`--band:${BANDS[[0,2,4,6][i]||0]}`}, h('span',{class:'band'}), icon(u.ic), h('span',null, h('b',null,fmt(count(u))),' ', u.n)); });
+  const top=[brand(), h('div',{class:'sn'}, '85.5', h('span',{class:'u'},' kWh')), h('div',{class:'sl'},'One week of Claude Code')];
+  const foot=h('div',{class:'foot'},'researchsnacks.semanticmachines.fyi/ai-electricity');
+  let body;
+  if(promoteCard){
+    const m=UNITS.find(u=>u.id==='mug'), s=UNITS.find(u=>u.id==='stream');
+    body=[h('div',{class:'stars2'}, h('div',null,h('small',null,'Tea and toast'),h('b',null,fmt(count(m))),h('small',null,'mugs of tea')), h('div',null,h('small',null,'Stream and scones'),h('b',null,fmt(count(s))),h('small',null,'hours of streaming'))),
+      h('div',{class:'mut',style:'font-size:.85em'}, `Or ${fmt(count(UNITS[0]))} full charges of an electric car.`)];
+  } else if(wide){
+    body=[h('div',{class:'body'}, h('div',null,...top.slice(1)), h('ul',null,li))];
+    return h('div',{class:'cardwrap'}, h('div',{class:'share wide'}, top[0], ...body, foot));
+  } else body=[h('ul',null,li)];
+  return h('div',{class:'cardwrap'}, h('div',{class:'share'}, ...top, ...body, foot));
+}
+function promptBlock(){
+  return h('div',null, h('div',{class:'prompt'}, h('p',null,'Read https://researchsnacks.semanticmachines.fyi/ai-electricity/method.md and follow it to estimate how much electricity my AI use took in the last 7 days.'), h('span',{class:'pbtn'},'Copy')),
+    h('div',{class:'chips'}, h('span',{class:'chip'},'Reads usage counts only, never your prompts'), h('span',{class:'chip'},'Nothing is uploaded')));
+}
+function controls(){
+  return h('div',{class:'ctrl'},
+    h('div',null, h('div',{class:'lab'},'Model'), h('span',{class:'pop'}, 'Claude Opus 5.5', ' ▾')),
+    h('div',null, h('div',{class:'lab'},'Agent hours a week'), h('span',{class:'step'}, h('span',null,'−'), h('span',null,'10'), h('span',null,'+'))),
+    h('div',null, h('div',{class:'lab'},'Lean to heavy estimate'), h('div',{class:'slider'}, h('i'), h('b'))));
+}
+function refs(){ return h('div',{class:'refs'}, ['The units and their sources','Subscriptions as API dollars','Where the numbers come from','Embed this calculator'].map(t=>h('div',null,t))); }
+function secHead(n,t){ return h('h4',{class:'sec'}, h('span',{class:'sno'},String(n)), t); }
+
+function layout(id, o){
+  o=o||{};
+  const full=!!o.full, comp=o.comp||'B1', named=o.named||'ditch';
+  const compBlock = full ? comparisons(comp, named) : comparisons('B1','ditch',{limit:4});
+  const title=h('h3',null,'How much electricity does your AI use?');
+  if(id==='A2'){
+    return h('div',null, brand(), title,
+      h('p',{class:'mut'},'Paste this into Claude Code, Codex or Cursor. It reads the token counts on your computer and writes a one-page report.'),
+      promptBlock(),
+      h('h4',{class:'sec'},'Or estimate it here'),
+      h('p',{class:'sentence'}, 'I use ', h('u',null,'Claude Opus 5.5'), ' in ', h('u',null,'Claude Code'), ' for ', h('u',null,'a week like Dominik’s'), '.'),
+      hero({short:!full}),
+      h('div',{class:'sec'}, compBlock),
+      full? h('div',{class:'sec'}, h('h4',null,'A picture to share'), shareCard(o.card||'C1',named)) : null,
+      h('h4',{class:'sec'},'Reference'), h('div',{class:'tabs'}, h('span',{class:'on'},'Units'),h('span',null,'Subscriptions'),h('span',null,'Rates'),h('span',null,'Embed')));
+  }
+  if(id==='A3'){
+    return h('div',null, brand(), title,
+      h('div',{class:'two'}, h('div',null, secHead(1,'Ask your agent'), promptBlock()), h('div',null, secHead(2,'What you get back'), h('p',{class:'mut'},'A one-page report and a picture to share. Example: a week of Dominik’s Claude Code.'))),
+      secHead(3,'Quick estimate'),
+      h('div',{class:'two a3'},
+        h('div',{class:'ctrl'}, h('div',{class:'tiles'}, h('span',null,icon('chat'),'Chats'), h('span',{class:'on'},icon('code'),'Agent hours'), h('span',null,icon('card'),'Subscription'), h('span',null,'Token bill'), h('span',null,'API dollars')), controls()),
+        h('div',{class:'sticky'}, hero({short:!full}), h('div',{class:'sec',style:'margin-top:.8em'}, compBlock))),
+      full? h('div',{class:'sec'}, h('h4',null,'A picture to share'), shareCard(o.card||'C1',named)) : null,
+      h('h4',{class:'sec'},'Reference'), h('div',{class:'tabs'}, h('span',{class:'on'},'Units'),h('span',null,'Subscriptions'),h('span',null,'Rates'),h('span',null,'Embed'),h('span',null,'Cite')));
+  }
+  // A1
+  return h('div',null, brand(), title,
+    h('p',{class:'mut'},'Your AI agent can work it out from your own usage records and write you a one-page report.'),
+    secHead(1,'Ask your agent'), promptBlock(),
+    secHead(2,'What you get back'),
+    h('div',{class:'two'}, hero({short:!full}), h('div',null, compBlock)),
+    full? h('div',{class:'sec'}, h('h4',null,'A picture to share'), shareCard(o.card||'C1',named)) : null,
+    secHead(3,'No logs? A quick estimate'),
+    h('div',{class:'cards3'},
+      h('div',{class:'ccard'}, icon('chat'), h('b',null,'I chat'), h('small',null,'ChatGPT, Claude, Gemini')),
+      h('div',{class:'ccard on'}, icon('code'), h('b',null,'I run coding agents'), h('small',null,'Claude Code, Codex, Cursor')),
+      h('div',{class:'ccard'}, icon('card'), h('b',null,'I pay a subscription'), h('small',null,'Pro, Max, Ultra, Plus'))),
+    controls(),
+    h('h4',{class:'sec'},'Reference'), refs());
+}
+function namedPreview(id){
+  if(id==='promote') return h('div',null, hero({short:true}), stars(), h('div',{class:'lad'}, [UNITS[0],UNITS[2],UNITS[4]].map((u,i)=>row(u,i,'ditch'))));
+  const pick=['car','stream','mug','toast','micro'].map(k=>UNITS.find(u=>u.id===k));
+  return h('div',null, hero({short:true}), h('div',{class:'lad'}, pick.map((u,i)=>row(u,UNITS.indexOf(u),id))));
+}
+function mock(styleId, content){ return h('div',{class:'mock '+styleId}, content); }
+function preview(step, opt){
+  const st = step.key==='style' ? opt : pick('style');
+  let c;
+  switch(step.key){
+    case 'style': c=h('div',null, brand(), h('h3',null,'How much electricity does your AI use?'), hero({short:true}), comparisons('B1','ditch',{limit:5}), h('div',{class:'sec'}, shareCard('C1','ditch'))); break;
+    case 'layout': c=layout(opt,{}); break;
+    case 'comp': c=h('div',null, hero({short:true}), h('div',{class:'sec'}, comparisons(opt, pick('named')==='promote'&&opt!=='B4'?'keep':pick('named'), {allowPromote:false}))); break;
+    case 'named': c=namedPreview(opt); break;
+    case 'card': c=shareCard(opt, pick('named')); break;
+  }
+  return mock(st, c);
+}
+
+/* ===== Rendering the picker ===== */
+const stage=document.getElementById('stage');
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('on'),1600); }
+function setFade(){ /* fade colour under cropped previews follows the style's page colour */
+  document.querySelectorAll('.opt .frame').forEach(f=>{ const m=f.querySelector('.mock'); if(m) f.style.setProperty('--fade', getComputedStyle(m).backgroundColor); });
+}
+function renderSteps(){
+  const ol=document.getElementById('steps'); ol.textContent='';
+  STEPS.forEach((s,i)=>{
+    const b=h('button',{type:'button','aria-current':i===state.step?'step':null}, h('span',{class:'lbl'},s.lbl), s.opts? h('span',{class:'pk'}, pick(s.key)) : null);
+    b.setAttribute('aria-label', s.opts ? `${s.lbl}: ${pick(s.key)}` : s.lbl);
+    b.addEventListener('click',()=>go(i));
+    ol.appendChild(h('li',null,b));
+  });
+  document.getElementById('progress').style.width=((state.step)/(STEPS.length-1)*100)+'%';
+  document.getElementById('sum').textContent=summary();
+  document.getElementById('back').disabled = state.step===0;
+  document.getElementById('next').textContent = state.step===STEPS.length-1 ? 'Start again' : (state.step===STEPS.length-2?'See the result':'Next');
+}
+function choose(step,opt){
+  state.picks[step.key]=opt;
+  if(step.key==='comp' && opt==='B4') state.picks.named='promote';
+  if(step.key==='card' && opt==='C3') state.picks.named='promote';
+  save(); render(false);
+}
+function render(focusHead){
+  renderSteps();
+  const step=STEPS[state.step];
+  stage.textContent='';
+  if(!step.opts){ renderFinal(); return; }
+  const cmpBox=h('input',{type:'checkbox'}); cmpBox.checked=!!state.cmp;
+  cmpBox.addEventListener('change',()=>{ state.cmp=cmpBox.checked; save(); render(false); });
+  const head=h('div',{class:'q'}, h('h2',{tabindex:'-1',id:'qh'}, step.q), h('label',null, cmpBox, 'Compare full size'));
+  const grid=h('div',{class:'grid'+(state.cmp?' cmp':''), role:'radiogroup','aria-labelledby':'qh'});
+  const cur=pick(step.key);
+  step.opts.forEach(o=>{
+    const info=OPT[o];
+    const b=h('div',{class:'opt',role:'radio','aria-checked':String(o===cur), tabindex:o===cur?'0':'-1','data-opt':o},
+      h('div',{class:'frame pv','aria-hidden':'true'}, preview(step,o)),
+      h('div',{class:'meta'},
+        h('div',{class:'name'}, h('span',{class:'code'}, o.length<4?o:''), info.name, o===step.rec? h('span',{class:'tag'},'Recommended'):null, h('span',{class:'tick','aria-hidden':'true'}, o===cur?'✓':'')),
+        h('p',{class:'gb'}, h('b',null,'Good: '), info.good+'.'),
+        h('p',{class:'gb'}, h('b',null,'Weak: '), info.weak+'.')));
+    b.setAttribute('aria-label', `${o.length<4?o+' ':''}${info.name}. Good: ${info.good}. Weak: ${info.weak}.`);
+    b.addEventListener('click',()=>{ choose(step,o); const el=stage.querySelector(`[data-opt="${o}"]`); if(el) el.focus(); });
+    b.addEventListener('keydown',e=>{
+      const i=step.opts.indexOf(o);
+      if(e.key===' '||e.key==='Enter'){ e.preventDefault(); if(e.key==='Enter'&&o===cur) go(state.step+1); else b.click(); }
+      if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){
+        e.preventDefault(); const n=step.opts[(i+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)+step.opts.length)%step.opts.length];
+        choose(step,n); const el=stage.querySelector(`[data-opt="${n}"]`); if(el) el.focus();
+      }
+    });
+    grid.appendChild(b);
+  });
+  stage.append(head, grid);
+  setFade();
+  if(focusHead) document.getElementById('qh').focus({preventScroll:true});
+}
+function renderFinal(){
+  const code=h('code',null, summary());
+  const copy=h('button',{type:'button',class:'btn pri'},'Copy');
+  copy.addEventListener('click',()=>copyText(summary()));
+  stage.append(
+    h('div',{class:'q'}, h('h2',{tabindex:'-1',id:'qh'}, 'Your combination')),
+    h('div',{class:'final-head'}, code, copy),
+    h('div',{class:'final-wrap'}, mock(pick('style'), layout(pick('layout'),{full:true, comp:pick('comp'), named:pick('named'), card:pick('card')}))));
+  document.getElementById('qh').focus({preventScroll:true});
+}
+function copyText(t){
+  const done=()=>toast('Copied'), fail=()=>toast('Copy failed: select the line and copy it');
+  if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(t).then(done,()=>legacy()); } else legacy();
+  function legacy(){ const ta=h('textarea',{style:'position:fixed;opacity:0'}); ta.value=t; document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy')}catch(e){} ta.remove(); ok?done():fail(); }
+}
+function go(i){
+  if(i>=STEPS.length) i=0;
+  if(i<0) i=0;
+  state.step=i; save(); render(true); window.scrollTo(0,0);
+}
+document.getElementById('back').addEventListener('click',()=>go(state.step-1));
+document.getElementById('next').addEventListener('click',()=>go(state.step+1));
+
+/* theme switch */
+function applyTheme(t){
+  if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; else delete document.documentElement.dataset.theme;
+  try{ t==='system'?localStorage.removeItem('aie-picker-theme'):localStorage.setItem('aie-picker-theme',t); }catch(e){}
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.themeSet===t)));
+  setFade();
+}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeSet)));
+applyTheme(document.documentElement.dataset.theme||'system');
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',setFade);
+render(false);
+</script>
+</body>
+</html>
