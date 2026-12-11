@@ -1,0 +1,4 @@
+label,big,line,everyday,detail
+"Any model, per dollar",65 Wh,of electricity per US dollar of API spend,≈ 2.5 mugs of tea ≈ 51 minutes of streaming,90% interval 22 to 170 Wh
+Claude Opus 5.5,1.2 kWh,"per million output tokens, output price only",≈ 46 mugs of tea ≈ 16 hours of streaming,90% interval 0.35 to 4.5 kWh
+One Opus 5.5 agent call,2.5 Wh,per call from a coding agent,≈ 1/10 of a mug of tea ≈ 2 minutes of streaming,90% interval 0.7 to 9 Wh. OpenAI's mean ChatGPT query: 2.9 Wh

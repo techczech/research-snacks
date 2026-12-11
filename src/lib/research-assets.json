@@ -299,6 +299,25 @@
     "code/export_counts.py": "snacks/2026-12-09-search-smuggling/code/export_counts.py",
     "code/reproduce.py": "snacks/2026-12-09-search-smuggling/code/reproduce.py"
   },
+  "2026-12-09-openai-water-electricity": {
+    "data/anthropic-financials.csv": "snacks/2026-12-09-openai-water-electricity/data/anthropic-financials.csv",
+    "data/council-positions.csv": "snacks/2026-12-09-openai-water-electricity/data/council-positions.csv",
+    "data/everyday-units.csv": "snacks/2026-12-09-openai-water-electricity/data/everyday-units.csv",
+    "data/model-prices.csv": "snacks/2026-12-09-openai-water-electricity/data/model-prices.csv",
+    "data/paper-table1.csv": "snacks/2026-12-09-openai-water-electricity/data/paper-table1.csv",
+    "data/priors.csv": "snacks/2026-12-09-openai-water-electricity/data/priors.csv",
+    "data/server-constants.csv": "snacks/2026-12-09-openai-water-electricity/data/server-constants.csv",
+    "data/server-scenarios.csv": "snacks/2026-12-09-openai-water-electricity/data/server-scenarios.csv",
+    "data/session-tokens.csv": "snacks/2026-12-09-openai-water-electricity/data/session-tokens.csv",
+    "data/source-checksums.csv": "snacks/2026-12-09-openai-water-electricity/data/source-checksums.csv",
+    "data/tariffs.csv": "snacks/2026-12-09-openai-water-electricity/data/tariffs.csv",
+    "data/token-type-rates.csv": "snacks/2026-12-09-openai-water-electricity/data/token-type-rates.csv",
+    "code/charts.py": "snacks/2026-12-09-openai-water-electricity/code/charts.py",
+    "code/compare.py": "snacks/2026-12-09-openai-water-electricity/code/compare.py",
+    "code/council.py": "snacks/2026-12-09-openai-water-electricity/code/council.py",
+    "code/model.py": "snacks/2026-12-09-openai-water-electricity/code/model.py",
+    "code/reproduce.py": "snacks/2026-12-09-openai-water-electricity/code/reproduce.py"
+  },
   "2026-12-10-ai-electricity-calculator": {
     "data/claude-code-week-aggregates.json": "snacks/2026-12-10-ai-electricity-calculator/data/claude-code-week-aggregates.json",
     "data/subscription-multipliers.csv": "snacks/2026-12-10-ai-electricity-calculator/data/subscription-multipliers.csv",
