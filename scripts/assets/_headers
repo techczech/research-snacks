@@ -13,9 +13,9 @@
   Content-Type: text/markdown; charset=utf-8
 
 # Any site may frame any page (Dominik, 11 Dec 2026: the AI electricity calculator, its embed view and its snack
-# must work in an <iframe>). A public static site with no logins or forms that change anything, so it is opened site-wide.
-/*
-  Content-Security-Policy: frame-ancestors *
+# must work in an <iframe>). A public static site with no logins, so it is open site-wide by sending no framing header:
+# no X-Frame-Options and no CSP frame-ancestors. Do not add `frame-ancestors *`: it blocks hosts on non-network
+# schemes (a local file, some app webviews), which an absent header allows.
 
 # Static scripts and styles may be fetched by frames with an opaque origin (an embedder that sandboxes the calculator).
 /_astro/*
