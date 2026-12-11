@@ -11,7 +11,7 @@ tools: ["Claude Code (Claude Opus 5.5: method, log test, calculator, page)", "Cl
 data_sources: ["One week of Dominik's Claude Code usage counts (aggregates only)", "Published estimates of what Claude and ChatGPT subscriptions are worth in API dollars (11 December 2026)", "Electricity-per-dollar rates from the Research Snacks electricity estimate (10 December 2026)", "UK Tea & Infusions Association, National Energy Action, IEA, Which? and Bosch figures for the everyday units"]
 aim: "Give people a way to estimate the electricity of their own AI use from their own usage records: a method their coding agent follows on their computer, which reads only token counts, prices them at list prices, turns the dollars into data-centre electricity and draws a one-page report. A small calculator on the page illustrates the arithmetic for people without logs to hand."
 prompted_by: {title: "Dominik's request for an agent-first calculator", url: "https://researchsnacks.semanticmachines.fyi/2026-12-10-ai-electricity-calculator/#what-dominik-asked-for", background: "On 10 December 2026, after the electricity estimate snack turned API prices into electricity per token, Dominik asked for a calculator that people could run on their own use: point their agent at a method, let it count their tokens and get an answer in everyday units."}
-finding: "The method is a single Markdown file at researchsnacks.semanticmachines.fyi/ai-electricity/method.md. Run on one week of Dominik's Claude Code use in December 2026, it counted 31,945 calls over 136 agent hours, worth $3,392 at list prices: about 86 kWh in the data centre (27 to 260 kWh, 90% range): 3,400 mugs of tea, or 270 miles in an electric car. That is about 2.7 Wh a call and 630 Wh an agent hour, and 46% of it came from re-reading cached context. A subscription is turned into API dollars with published estimates of what each plan is worth: a $200 Claude plan used to 80% of its limit comes to about $3,200 of API use and 80 kWh a month."
+finding: "The method is a single Markdown file at researchsnacks.semanticmachines.fyi/ai-electricity/method.md. Run on one week of Dominik's Claude Code use in December 2026, it counted 31,945 calls over 136 agent hours, worth $3,392 at list prices: about 86 kWh in the data centre (27 to 260 kWh, 90% range): 3,300 mugs of tea, or 270 miles in an electric car. That is about 2.7 Wh a call and 630 Wh an agent hour, and 46% of it came from re-reading cached context. A subscription is turned into API dollars with published estimates of what each plan is worth: a $200 Claude plan used to 80% of its limit comes to about $3,200 of API use and 80 kWh a month."
 summary: "Ask your AI agent how much electricity your AI use took. A one-page method tells Claude Code, Codex or another agent to read only the token counts in your local logs, price them at list prices and convert them to data-centre electricity, then report in kWh, mugs of tea and minutes of streaming. Tested on one week of Dominik's Claude Code use: 86 kWh (27 to 260), about 2.7 Wh a call. Subscriptions are turned into API dollars with published estimates of what each plan is worth."
 category: technology
 tags: ["AI energy use", "electricity", "tokens", "coding agents", "calculators"]
@@ -51,7 +51,7 @@ He named the units: a mug of tea for "tea and toast" and minutes of streaming fo
 
 The calculator is a method: one Markdown file that a person gives to their coding agent. The agent finds the usage logs on that computer, reads only the model names, times and token counts, prices the tokens at list prices and turns the dollars into data-centre electricity. It then writes a one-page HTML report in the person's own folder. The logs are not uploaded anywhere; the agent passes on only the counts it needs. List prices are what the providers charge per token on their APIs, whatever the person actually paid.
 
-On one week of Dominik's Claude Code use in December 2026, the method gave 86 kWh, with a 90% range of 27 to 260 kWh (the uncertainty in turning prices into electricity). That is about 3,400 mugs of tea or 1,100 hours of streaming: in larger units, about 86 washing-machine loads, 43 hours of a 2 kW heater, or 270 miles in an electric car (one and a fifth full charges).
+On one week of Dominik's Claude Code use in December 2026, the method gave 86 kWh, with a 90% range of 27 to 260 kWh (the uncertainty in turning prices into electricity). That is about 3,300 mugs of tea or 1,100 hours of streaming: in larger units, about 86 washing-machine loads, 43 hours of a 2 kW heater, or 270 miles in an electric car (one and a fifth full charges).
 
 The figure is counted from the tokens the models processed, so time an agent spends waiting for a tool or a person adds nothing. Agent hours are used only to express the rate per hour.
 
@@ -81,20 +81,20 @@ For people without logs to hand, the calculator does the same arithmetic with ty
 
 | Measure | Central | 90% range | Mugs of tea | Streaming |
 |---|---:|---:|---:|---:|
-| Total | 85.5 kWh | 27.4–259.9 kWh | 3,421 | 1,096 hours |
-| Per day | 12.2 kWh | 3.9–37.1 kWh | 489 | 157 hours |
-| Per agent hour | 629 Wh | 201–1,910 Wh | 25.1 | 8.1 hours |
-| Per call | 2.68 Wh | 0.86–8.13 Wh | 0.11 | 2.1 minutes |
+| Total | 85.5 kWh | 27.4–259.9 kWh | 3,289 | 1,096 hours |
+| Per day | 12.2 kWh | 3.9–37.1 kWh | 470 | 157 hours |
+| Per agent hour | 629 Wh | 201–1,910 Wh | 24.2 | 8.1 hours |
+| Per call | 2.68 Wh | 0.86–8.13 Wh | 0.10 | 2.1 minutes |
 
 A call is one model response. An agent hour is an hour in which one agent was working, counted from the gaps between its calls; two agents working side by side for an hour make two agent hours. Wall-clock time counts an hour once, however many agents were working in it. The agents made 31,945 calls in 136 agent hours: 235 calls an agent hour. They often ran side by side, so the same work took 68 hours of wall-clock time, or 472 calls an hour. At list prices the week's tokens would have cost $3,392, which works out at 25.2 Wh per list-price dollar. The 90% range is the uncertainty of the electricity-per-dollar rates; the token counts themselves are exact.
 
 In larger units, the week's 85.5 kWh is 86 washing-machine loads at 40 °C, 43 hours of a 2 kW heater, 273 miles in an electric car or 1.2 full charges of its battery. A day of this work (12.2 kWh) would drive an electric car about 39 miles.
 
-**How this was calculated.** Claude Code usage records for the 7 days to 10 December 2026, 22:50 UK time, read from the session logs on one computer (model, time and token counts only; each response counted once). Tokens priced at Anthropic's list prices of 10 December 2026 and converted with the Anthropic rates in the table under [Electricity per dollar](#electricity-per-dollar). An agent hour adds up the gaps of 5 minutes or less between calls in each session; wall-clock time does the same over all sessions merged. Mugs at 25 Wh, streaming at 1.3 Wh a minute; the larger units are in the table under [Tea and toast, stream and scones](#tea-and-toast-stream-and-scones).
+**How this was calculated.** Claude Code usage records for the 7 days to 10 December 2026, 22:50 UK time, read from the session logs on one computer (model, time and token counts only; each response counted once). Tokens priced at Anthropic's list prices of 10 December 2026 and converted with the Anthropic rates in the table under [Electricity per dollar](#electricity-per-dollar). An agent hour adds up the gaps of 5 minutes or less between calls in each session; wall-clock time does the same over all sessions merged. Mugs at 26 Wh, streaming at 1.3 Wh a minute; the larger units are in the table under [Tea and toast, stream and scones](#tea-and-toast-stream-and-scones).
 
 ### Where it went
 
-![Horizontal bar chart titled "One week of coding agents: 85.5 kWh, mostly re-reading context": data-centre electricity by token type in one week of Dominik's Claude Code use, December 2026. Cache read 39.2 kWh (1,568 mugs of tea), output 26.0 kWh (1,041 mugs), cache write 20.2 kWh (809 mugs), uncached input 0.1 kWh (3 mugs).](charts/1-week-by-token-type.png)
+![Horizontal bar chart titled "One week of coding agents: 85.5 kWh, mostly re-reading context": data-centre electricity by token type in one week of Dominik's Claude Code use, December 2026. Cache read 39.2 kWh (1,508 mugs of tea), output 26.0 kWh (1,001 mugs), cache write 20.2 kWh (778 mugs), uncached input 0.1 kWh (3 mugs).](charts/1-week-by-token-type.png)
 
 | Token type | Tokens (millions) | List price | kWh | Share |
 |---|---:|---:|---:|---:|
@@ -113,10 +113,10 @@ The calls-per-hour figure depends on how long a pause counts as a break. The met
 
 | Pause that ends active time | Agent hours | Calls per agent hour | Wh per agent hour | Mugs per agent hour |
 |---|---:|---:|---:|---:|
-| 2 minutes | 93.4 | 342 | 916 | 36.6 |
-| 5 minutes (method) | 136.1 | 235 | 629 | 25.1 |
-| 10 minutes | 192.9 | 166 | 443 | 17.7 |
-| 15 minutes | 236.8 | 135 | 361 | 14.4 |
+| 2 minutes | 93.4 | 342 | 916 | 35.2 |
+| 5 minutes (method) | 136.1 | 235 | 629 | 24.2 |
+| 10 minutes | 192.9 | 166 | 443 | 17.1 |
+| 15 minutes | 236.8 | 135 | 361 | 13.9 |
 
 The total for the week does not change with the cut-off; only the per-hour figures do.
 
@@ -151,12 +151,12 @@ Neither Anthropic nor OpenAI says what its plans are worth in API dollars. The m
 
 | Plan | API dollars at 80% | kWh a month | 90% range | With the plan's lowest and highest multiplier | Mugs of tea | Streaming |
 |---|---:|---:|---:|---:|---:|---:|
-| Claude Pro | $320 | 8.0 | 2.6–25.6 | 4.0–18.0 | 320 | 103 hours |
-| Claude Max | $1,600 | 40.0 | 12.8–128.0 | 20.0–90.0 | 1,600 | 513 hours |
-| Claude Ultra | $3,200 | 80.0 | 25.6–256.0 | 40.0–180.0 | 3,200 | 1,026 hours |
-| ChatGPT Plus | $208 | 8.3 | 2.7–26.6 | 7.0–9.6 | 333 | 107 hours |
-| ChatGPT Pro ($100) | $640 | 25.6 | 8.3–81.9 | 22.4–48.0 | 1,024 | 328 hours |
-| ChatGPT Pro ($200) | $3,840 | 153.6 | 49.9–491.5 | 140.8–185.6 | 6,144 | 1,969 hours |
+| Claude Pro | $320 | 8.0 | 2.6–25.6 | 4.0–18.0 | 308 | 103 hours |
+| Claude Max | $1,600 | 40.0 | 12.8–128.0 | 20.0–90.0 | 1,538 | 513 hours |
+| Claude Ultra | $3,200 | 80.0 | 25.6–256.0 | 40.0–180.0 | 3,077 | 1,026 hours |
+| ChatGPT Plus | $208 | 8.3 | 2.7–26.6 | 7.0–9.6 | 320 | 107 hours |
+| ChatGPT Pro ($100) | $640 | 25.6 | 8.3–81.9 | 22.4–48.0 | 985 | 328 hours |
+| ChatGPT Pro ($200) | $3,840 | 153.6 | 49.9–491.5 | 140.8–185.6 | 5,908 | 1,969 hours |
 
 Dominik's measured week (86 kWh) used about as much as a month of the $200 Claude plan at 80% of its limit (80 kWh). His week was heavy use, with several agents often running at once; the plan figure is a month of one plan.
 
@@ -180,7 +180,7 @@ The method turns list-price dollars into electricity separately for each kind of
 
 | Unit | Wh | Source |
 |---|---:|---|
-| Mug of tea ("tea and toast") | 25 | Boiling a litre takes 0.106 kWh ([UK Tea & Infusions Association](https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet)); a mug is 250 ml. |
+| Mug of tea ("tea and toast") | 26 | Boiling a litre takes 0.106 kWh ([UK Tea & Infusions Association](https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet)); a mug is 250 ml, which the Association puts at 0.026 kWh. |
 | Slice of toast | 20 | A toaster draws 800 to 1,500 W ([National Energy Action](https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf)); 1,000 W for about 2.5 minutes toasts two slices. The time is an assumption. |
 | Minute of streaming ("stream and scones") | 1.3 | 77 Wh an hour of streaming video in 2019, counting the screen, the network and the data centre ([IEA](https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines)). |
 | Washing-machine load at 40 °C | 1,000 | A 9 kg washer uses 0.62 kWh for a 4 kg mixed load and 1.35 kWh for a full cotton load at 40 °C ([Bosch consumption values](https://media3.bosch-home.com/Documents/9001553321_B.pdf)); 1 kWh is taken as one load. |
@@ -189,6 +189,10 @@ The method turns list-price dollars into electricity separately for each kind of
 | Full charge of an electric car | 70,000 | The average battery of battery-electric cars sold in the EU in 2025 was close to 70 kWh ([IEA](https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries)). Charging losses are not included. |
 
 Every unit, with its source and date, is in the [units file](data/everyday-units.csv). Results under 1 kWh are shown in mugs, toast and streaming minutes; from 1 kWh, the calculator and the report add washes, heater hours, electric-car miles and full charges, keeping mugs alongside. The AI figures count the data centre only and the household units count the appliance only. Streaming is the one unit with a data-centre share in it. The other rungs of the calculator's ladder assume a 1,000 W microwave, a 9 kW electric shower (the NEA leaflet gives 7,000 to 10,500 W) and a 10 W LED bulb. The names "tea and toast" and "stream and scones" are Dominik's.
+
+## Updates
+
+- 11 December 2026: A mug of tea is now 26 Wh, the UK Tea & Infusions Association's own figure for a 250 ml mug, instead of 25 Wh, in the calculator, the method, the example report and this page. The electricity estimates are unchanged; the week comes to about 3,300 mugs instead of 3,400. This matches the [electricity estimate snack](https://researchsnacks.semanticmachines.fyi/2026-12-09-openai-water-electricity/).
 
 ## How this was made
 

@@ -1,5 +1,5 @@
 token_type,kwh,kwh_low,kwh_high,mugs_of_tea,share_pct
-Cache read,39.2,11.8,127.4,1568,45.8
-Cache write,20.2,6.1,61.3,809,23.6
-Output,26.0,9.5,71.0,1041,30.4
+Cache read,39.2,11.8,127.4,1508,45.8
+Cache write,20.2,6.1,61.3,778,23.6
+Output,26.0,9.5,71.0,1001,30.4
 Uncached input,0.1,0.0,0.2,3,0.1
