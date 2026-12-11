@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI electricity calculator: redesign options</title>
+<script>try{var t=localStorage.getItem('aie-opt-theme');if(t&&t!=='system')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d2433;--card:#f6f5f1;--primary:#202f61;--sec:#eee6db;--mut:#626e83;--acc:#f0a830;--bd:#e8e2d9;--open:#2f7a55;--tan:#f7ecda;
+ --travel:#1f5f8b;--home:#2b7f7d;--kitchen:#a8650f;--screen:#2f7a55;--on-primary:#fff;--panel:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--fg:#e6e8ee;--card:#1b1f2a;--primary:#9db4ff;--sec:#262b38;--mut:#9aa3b5;--bd:#2d3342;--tan:#1f2431;
+ --travel:#7fb6e0;--home:#6cc7c4;--kitchen:#f0b350;--screen:#7fcf9f;--on-primary:#14171f;--panel:#1b1f2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171f;--fg:#e6e8ee;--card:#1b1f2a;--primary:#9db4ff;--sec:#262b38;--mut:#9aa3b5;--bd:#2d3342;--tan:#1f2431;
+ --travel:#7fb6e0;--home:#6cc7c4;--kitchen:#f0b350;--screen:#7fcf9f;--on-primary:#14171f;--panel:#1b1f2a;color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:112.5%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:2rem}h2{font-size:1.55rem}h3{font-size:1.2rem}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:68rem;margin:0 auto;padding:24px 16px 80px}
+.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.25em}
+.small{font-size:.9rem;color:var(--mut)}
+.tbs{display:inline-block;font-size:.8rem;border:1px dashed var(--kitchen);color:var(--kitchen);border-radius:6px;padding:0 6px;white-space:nowrap;vertical-align:.1em}
+hr.part{border:0;border-top:1px solid var(--bd);margin:56px 0 32px}
+
+/* intro */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.intro{max-width:44rem}
+.optlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:10px 24px;margin:20px 0;padding:0;list-style:none}
+.optlist li{padding:8px 0;border-top:1px solid var(--bd)}
+.optlist b{display:inline-block;min-width:2.2em;color:var(--primary)}
+.applied{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin:16px 0}
+.applied ul{margin:.3em 0 0;padding-left:1.2em}
+
+/* controls: segmented (Research Snacks .aie-seg), chips (.aie-chip), stepper, slider, picker (popover, web-design-elements #5) */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{border:0;border-right:1px solid var(--bd);background:transparent;color:var(--fg);padding:8px 12px;font:inherit;font-size:.92rem;cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:44px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+.chip{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px;font:inherit;font-size:.92rem;cursor:pointer;min-height:40px;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.field{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.field>.lab{font-size:.92rem;font-weight:600}
+.stepper{display:inline-flex;align-items:stretch;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--panel);width:max-content;max-width:100%}
+.stepper button{border:0;background:var(--card);color:var(--fg);width:44px;font-size:1.2rem;cursor:pointer}
+.stepper input{border:0;background:transparent;color:var(--fg);font:inherit;font-weight:700;font-size:1.1rem;text-align:center;width:5.5ch;-moz-appearance:textfield;padding:8px 0}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper .unit{align-self:center;padding:0 12px 0 0;color:var(--mut);font-size:.9rem}
+.slider{display:flex;align-items:center;gap:12px}
+.slider input{flex:1;accent-color:var(--primary);min-width:0}
+.slider output{font-weight:700;min-width:3.5ch;text-align:right}
+.picker-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--bd);border-radius:10px;background:var(--panel);color:var(--fg);font:inherit;padding:8px 12px;cursor:pointer;min-height:44px;max-width:100%;text-align:left}
+.picker-btn small{color:var(--mut);font-size:.82rem}
+[popover].menu{margin:0;border:1px solid var(--bd);border-radius:12px;background:var(--panel);color:var(--fg);padding:6px;box-shadow:0 12px 32px rgb(0 0 0/.18);max-height:min(70vh,26rem);overflow:auto;width:min(20rem,calc(100vw - 32px))}
+.menu .grp{font-size:.8rem;color:var(--mut);padding:8px 10px 2px;font-weight:600}
+.menu button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;background:transparent;color:var(--fg);font:inherit;font-size:.95rem;text-align:left;padding:8px 10px;border-radius:8px;cursor:pointer}
+.menu button:hover,.menu button[aria-checked="true"]{background:var(--card)}
+.menu button[aria-checked="true"]{font-weight:700}
+.menu button small{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:10px;background:var(--panel);color:var(--fg);font:inherit;font-size:.95rem;padding:8px 14px;cursor:pointer;min-height:44px;text-decoration:none}
+.btn.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary);font-weight:600}
+
+/* option blocks */
+.opt{margin:40px 0 0}
+.opt-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.opt-head h3{font-size:1.35rem;margin:0}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:14px 0 0;font-size:.95rem}
+.notes p{margin:0}.notes b{display:block}
+.notes .patterns{grid-column:1/-1;color:var(--mut);font-size:.9rem}
+@media (max-width:640px){.notes{grid-template-columns:1fr}}
+.frame{border:1px solid var(--bd);border-radius:14px;background:var(--bg);margin:14px auto 0;container-type:inline-size;overflow:hidden;transition:max-width .2s}
+@media (prefers-reduced-motion:reduce){.frame{transition:none}}
+.frame.phone{max-width:390px}
+.frame .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--bd);font-size:.85rem;color:var(--mut)}
+.frame .bar .logo{font-weight:700;color:var(--fg)}
+.page{padding:24px 24px 32px}
+@container (max-width:520px){.page{padding:16px}}
+.page h2{font-size:1.6rem}
+@container (max-width:520px){.page h2{font-size:1.35rem}}
+.lede{font-size:1.05rem;max-width:40rem}
+.sec{margin:28px 0 0}
+.sec>h3{display:flex;align-items:center;gap:10px}
+.stepno{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--primary);color:var(--on-primary);font-family:Inter,system-ui,sans-serif;font-size:.85rem;font-weight:700}
+.prompt{display:flex;gap:12px;align-items:flex-start;background:var(--tan);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.prompt p{margin:0;font-family:ui-monospace,Menlo,monospace;font-size:.88rem;flex:1;min-width:0;overflow-wrap:anywhere}
+.split>*,.calc>*,.dash>*{min-width:0}
+@container (max-width:520px){.prompt{flex-direction:column}}
+.promises{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;list-style:none;margin:10px 0 0;font-size:.9rem;color:var(--mut)}
+.promises li{display:flex;gap:6px;align-items:center}
+.report-thumb{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;border:1px solid var(--bd);border-radius:12px;padding:14px;background:var(--panel)}
+.report-thumb .mini{width:150px;aspect-ratio:4/5;border:1px solid var(--bd);border-radius:8px;background:var(--bg);padding:10px;font-size:.55rem;line-height:1.3;overflow:hidden}
+.report-thumb .mini b{font-size:1rem;display:block;font-family:"Source Serif 4",Georgia,serif}
+.report-thumb .mini i{display:block;height:5px;background:var(--sec);border-radius:3px;margin:5px 0}
+@container (max-width:520px){.report-thumb{grid-template-columns:1fr}.report-thumb .mini{width:100%;aspect-ratio:16/9}}
+
+/* calculator shells */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
+@container (max-width:720px){.calc{grid-template-columns:1fr}}
+.result{border:1px solid var(--bd);border-radius:14px;background:var(--panel);padding:16px}
+.result .kwh{color:var(--mut);font-size:.92rem;margin:4px 0 10px}
+.hero{display:flex;gap:12px;align-items:center}
+.hero .icon{width:2.4rem;height:2.4rem;color:var(--travel)}
+.hero .big{font-family:"Source Serif 4",Georgia,serif;font-size:1.6rem;font-weight:700;line-height:1.15}
+.mini-ladder{list-style:none;margin:10px 0 0;padding:0}
+.mini-ladder li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--bd);font-size:.95rem}
+.mini-ladder li .icon{color:var(--mut)}
+.mini-ladder li b{margin-left:auto;white-space:nowrap}
+.result .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@container (max-width:520px){.choice{grid-template-columns:1fr}}
+.choice button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:1px solid var(--bd);border-radius:12px;background:var(--panel);color:var(--fg);font:inherit;padding:14px;cursor:pointer;text-align:left}
+@container (max-width:520px){.choice button{flex-direction:row;align-items:center}}
+.choice button .icon{width:1.8rem;height:1.8rem;color:var(--primary)}
+.choice button span{font-weight:700;font-size:1.05rem}
+.choice button small{color:var(--mut);font-size:.85rem}
+@container (max-width:520px){.choice button small{display:none}}
+.choice button[aria-pressed="true"]{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary) inset}
+.more-ways{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem;color:var(--mut)}
+.inputs{padding:4px 0}
+/* A2 sentence */
+.sentence{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;line-height:2.1;margin:8px 0 0}
+@container (max-width:520px){.sentence{font-size:1.15rem;line-height:2.2}}
+.tok{font:inherit;color:var(--primary);background:transparent;border:0;border-bottom:2px solid var(--primary);padding:0 2px;cursor:pointer;font-weight:700}
+input.tok{width:4ch;text-align:center;-moz-appearance:textfield;border-radius:0}
+input.tok::-webkit-outer-spin-button,input.tok::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.answer{margin:14px 0 0;padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--bd)}
+.answer .says{font-family:"Source Serif 4",Georgia,serif;font-size:1.3rem;margin:0 0 8px}
+.answer .says .icon{color:var(--travel)}
+.ref-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+/* A3 dashboard */
+.split{display:grid;grid-template-columns:3fr 2fr;gap:20px}
+@container (max-width:720px){.split{grid-template-columns:1fr}}
+.dash{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
+.dash .result{position:sticky;top:12px}
+@container (max-width:720px){.dash{grid-template-columns:1fr}.dash .result{order:-1;position:sticky;top:0;z-index:2;padding:10px 12px;border-radius:12px;box-shadow:0 6px 16px rgb(0 0 0/.12)}.dash .result .mini-ladder,.dash .result .actions,.dash .result .kwh{display:none}.dash .result .hero .big{font-size:1.15rem}.dash .result .compact-line{display:block}}
+.compact-line{display:none;font-size:.85rem;color:var(--mut);margin-top:2px}
+.dash .scroller{max-height:none}
+.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+@container (max-width:520px){.modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.modes button{border:0;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);background:var(--panel);color:var(--fg);font:inherit;font-size:.82rem;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-height:64px}
+.modes button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--bd);margin-top:10px}
+.tabs button{border:0;border-bottom:3px solid transparent;background:transparent;color:var(--mut);font:inherit;font-size:.92rem;padding:8px 10px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--primary);font-weight:600}
+.tabpanel{padding:12px 0;font-size:.95rem}
+details.ref{border-top:1px solid var(--bd)}
+details.ref:last-of-type{border-bottom:1px solid var(--bd)}
+details.ref summary{cursor:pointer;padding:12px 0;font-weight:600;display:flex;gap:10px;align-items:center}
+details.ref p{margin:0 0 12px;font-size:.95rem}
+.chatref{font-size:.85rem;color:var(--mut);margin:6px 0 0}
+
+/* Part B */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:14px}
+@media (max-width:860px){.pair{grid-template-columns:1fr}}
+.case{border:1px solid var(--bd);border-radius:14px;background:var(--panel);padding:16px;min-width:0}
+.case>.cap{font-size:.88rem;color:var(--mut);margin:0 0 10px}
+.b-hero{display:flex;gap:14px;align-items:center;padding:4px 0 12px}
+.b-hero .icon{width:3rem;height:3rem;color:var(--travel)}
+.b-hero .big{font-family:"Source Serif 4",Georgia,serif;font-size:1.9rem;font-weight:700;line-height:1.1}
+@media (max-width:420px){.b-hero .big{font-size:1.5rem}}
+.b-hero .sub{color:var(--mut);font-size:.92rem}
+.commute{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:.95rem}
+.commute .icon{color:var(--travel);margin-top:2px}
+.ladder{list-style:none;margin:0;padding:0}
+.ladder li{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--bd)}
+.ladder li .icon{color:var(--g,var(--mut))}
+.ladder .what{font-size:.95rem}
+.ladder .n{font-weight:700;text-align:right;white-space:nowrap}
+.ladder .size{grid-column:2/4;display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--mut)}
+.ladder .size i{display:block;height:4px;border-radius:2px;background:var(--g,var(--mut));opacity:.55}
+.toosmall{font-size:.85rem;color:var(--mut);margin:10px 0 0}
+.picto{list-style:none;margin:0;padding:0}
+.picto li{padding:9px 0;border-top:1px solid var(--bd)}
+.picto .row{display:flex;flex-wrap:wrap;gap:2px;color:var(--g,var(--primary))}
+.picto .row .icon{width:1.6rem;height:1.6rem}
+.picto .ic{position:relative;display:inline-block;width:1.6rem;height:1.6rem}
+.picto .ic .ghost{position:absolute;inset:0;opacity:.2}
+.picto .ic .fill{position:absolute;inset:0;overflow:hidden}
+.picto .lbl{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;margin-top:2px}
+.picto .lbl span:last-child{color:var(--mut);white-space:nowrap}
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.rooms{grid-template-columns:1fr}}
+.room{border:1px solid var(--bd);border-radius:12px;padding:12px;background:var(--bg)}
+.room.lead{grid-column:1/-1}
+.room h4{margin:0 0 6px;display:flex;align-items:center;gap:8px;font-size:1rem;color:var(--g)}
+.room ul{list-style:none;margin:0;padding:0}
+.room li{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:.93rem;border-top:1px solid var(--bd)}
+.room li .icon{color:var(--g)}
+.room li b{margin-left:auto;white-space:nowrap;padding-left:8px}
+.room.lead .leadnum{font-family:"Source Serif 4",Georgia,serif;font-size:1.6rem;font-weight:700;margin:2px 0 8px}
+
+/* Part C */
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:14px}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+.cardbox{border:1px solid var(--bd);border-radius:14px;padding:12px;background:var(--panel);min-width:0}
+.cardbox svg.share{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--bd)}
+.cardbox .cap{font-size:.88rem;color:var(--mut);margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.scen{margin:4px 0 12px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}
+.scen .row1{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem}
+.scen input[type=range]{width:100%;margin:8px 0 2px;accent-color:var(--primary);height:28px}
+.scen .ticks{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut)}
+.scen .now{font-weight:700}
+.scen button{min-height:32px;padding:4px 10px;font-size:.85rem}
+.stars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+@media (max-width:420px){.stars{grid-template-columns:1fr}}
+.star{border-radius:12px;background:var(--tan);padding:14px;text-align:center}
+.star .pair-ic{display:flex;justify-content:center;gap:6px;color:var(--kitchen)}
+.star.scr .pair-ic{color:var(--screen)}
+.star .pair-ic .icon{width:2.6rem;height:2.6rem}
+.star .nm{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:1.05rem;margin-top:4px}
+.star .n{font-family:"Source Serif 4",Georgia,serif;font-size:2rem;font-weight:700;line-height:1.1;margin-top:6px}
+.star .t{font-size:.88rem;color:var(--mut)}
+.reco{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px 20px;margin-top:40px}
+.theme-switch .seg button{min-height:36px;padding:6px 10px}
+dialog.ref-dlg{border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--fg);max-width:36rem;width:calc(100% - 32px);padding:20px}
+dialog.ref-dlg::backdrop{background:rgb(15 24 43/.65)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-briefcase" viewBox="0 0 24 24"> <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </symbol>
+<symbol id="i-car" viewBox="0 0 24 24"> <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /> </symbol>
+<symbol id="i-check" viewBox="0 0 24 24"> <path d="M20 6 9 17l-5-5" /> </symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"> <path d="m6 9 6 6 6-6" /> </symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"> <path d="M10 2v2" /> <path d="M14 2v2" /> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /> <path d="M6 2v2" /> </symbol>
+<symbol id="i-cookie" viewBox="0 0 24 24"> <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" /> <path d="M8.5 8.5v.01" /> <path d="M16 15.5v.01" /> <path d="M12 12v.01" /> <path d="M11 17v.01" /> <path d="M7 14v.01" /> </symbol>
+<symbol id="i-cooking-pot" viewBox="0 0 24 24"> <path d="M2 12h20" /> <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="m4 8 16-4" /> <path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8" /> </symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"> <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </symbol>
+<symbol id="i-credit-card" viewBox="0 0 24 24"> <rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" /> </symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"> <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /> </symbol>
+<symbol id="i-heater" viewBox="0 0 24 24"> <path d="M11 8c2-3-2-3 0-6" /> <path d="M15.5 8c2-3-2-3 0-6" /> <path d="M6 10h.01" /> <path d="M6 14h.01" /> <path d="M10 16v-4" /> <path d="M14 16v-4" /> <path d="M18 16v-4" /> <path d="M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3" /> <path d="M5 20v2" /> <path d="M19 20v2" /> </symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"> <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /> </symbol>
+<symbol id="i-microwave" viewBox="0 0 24 24"> <rect width="20" height="15" x="2" y="4" rx="2" /> <rect width="8" height="7" x="6" y="8" rx="1" /> <path d="M18 8v7" /> <path d="M6 19v2" /> <path d="M18 19v2" /> </symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"> <rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /> </symbol>
+<symbol id="i-plug-zap" viewBox="0 0 24 24"> <path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /> <path d="m2 22 3-3" /> <path d="M7.5 13.5 10 11" /> <path d="M10.5 16.5 13 14" /> <path d="m18 3-4 4h6l-4 4" /> </symbol>
+<symbol id="i-presentation" viewBox="0 0 24 24"> <path d="M2 3h20" /> <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /> <path d="m7 21 5-5 5 5" /> </symbol>
+<symbol id="i-projector" viewBox="0 0 24 24"> <path d="M5 7 3 5" /> <path d="M9 6V3" /> <path d="m13 7 2-2" /> <circle cx="9" cy="13" r="3" /> <path d="M11.83 12H20a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h2.17" /> <path d="M16 16h2" /> </symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"> <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </symbol>
+<symbol id="i-route" viewBox="0 0 24 24"> <circle cx="6" cy="19" r="3" /> <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /> <circle cx="18" cy="5" r="3" /> </symbol>
+<symbol id="i-sandwich" viewBox="0 0 24 24"> <path d="m2.37 11.223 8.372-6.777a2 2 0 0 1 2.516 0l8.371 6.777" /> <path d="M21 15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5.25" /> <path d="M3 15a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h9" /> <path d="m6.67 15 6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2" /> <rect width="20" height="4" x="2" y="11" rx="1" /> </symbol>
+<symbol id="i-shower-head" viewBox="0 0 24 24"> <path d="m4 4 2.5 2.5" /> <path d="M13.5 6.5a4.95 4.95 0 0 0-7 7" /> <path d="M15 5 5 15" /> <path d="M14 17v.01" /> <path d="M10 16v.01" /> <path d="M13 13v.01" /> <path d="M16 10v.01" /> <path d="M11 20v.01" /> <path d="M17 14v.01" /> <path d="M20 11v.01" /> </symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"> <polyline points="4 17 10 11 4 5" /> <line x1="12" x2="20" y1="19" y2="19" /> </symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"> <rect width="20" height="15" x="2" y="7" rx="2" ry="2" /> <polyline points="17 2 12 7 7 2" /> </symbol>
+<symbol id="i-utensils" viewBox="0 0 24 24"> <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /> </symbol>
+<symbol id="i-washing-machine" viewBox="0 0 24 24"> <path d="M3 6h3" /> <path d="M17 6h.01" /> <rect width="18" height="20" x="3" y="2" rx="2" /> <circle cx="12" cy="13" r="5" /> <path d="M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5" /> </symbol>
+<symbol id="i-wind" viewBox="0 0 24 24"> <path d="M12.8 19.6A2 2 0 1 0 14 16H2" /> <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /> <path d="M9.8 4.4A2 2 0 1 1 11 8H2" /> </symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </symbol>
+</svg>
+<main class="wrap" id="main">
+<div class="top">
+ <div class="intro">
+  <h1>AI electricity calculator: redesign options</h1>
+  <p>Mock-ups only; nothing here is live. The page at <a href="https://researchsnacks.semanticmachines.fyi/ai-electricity/">/ai-electricity/</a> is unchanged. Pick one from each part and reply with the codes, for example <b>“A2 + B1 + C1”</b>. Mixing is fine (“A1 with A3's sticky result”).</p>
+ </div>
+ <div class="theme-switch"><span class="small">Theme</span><br><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="system" aria-pressed="true">System</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></div></div>
+</div>
+<ul class="optlist">
+ <li><b>A1</b> Guided picker: three big cards (chat, coding agent, subscription), then two or three controls and the answer beside them</li>
+ <li><b>A2</b> Sentence calculator: “I use [model] for [10] [agent hours] a week”, answer as a sentence underneath</li>
+ <li><b>A3</b> Dashboard: mode tiles and controls on the left, live result on the right that stays on screen while you scroll</li>
+ <li><b>B1</b> Electric-car headline and a ladder of everyday units, biggest unit first</li>
+ <li><b>B2</b> Picture rows: one row per unit, each icon worth a stated amount</li>
+ <li><b>B3</b> Grouped by where the energy goes: Travel, Home, Kitchen, Screens and presenting</li>
+ <li><b>B4</b> <i>Keep and promote:</i> Tea and toast and Stream and scones as the two stars, everything else beneath (B1–B3 are <i>ditch</i>: plain units only)</li>
+ <li><b>C1</b> Square share card (1080 × 1080) for social posts</li>
+ <li><b>C2</b> Wide share card (1200 × 630) for link previews and slides</li>
+ <li><b>C3</b> <i>Keep and promote:</i> square card led by Tea and toast and Stream and scones</li>
+</ul>
+<div class="applied">
+ <b>Every option already includes what you asked for at 15:15 to 15:17:</b>
+ <ul>
+  <li>The model choice works in every mode, chats included. A chat's energy now depends on the model; the ChatGPT figures (0.33 Wh typical, 2.9 Wh average) are shown as a reference point.</li>
+  <li>The answer sits right next to the controls, on a phone too.</li>
+  <li>No bare browser radio buttons or number boxes: segmented controls and chips (already on Research Snacks), steppers, a slider with its value, and a model menu that opens as a popover (the site-wide pattern for pickers).</li>
+  <li>The electric car comes first, with a weekly-commute line and its cost in pounds; air-fryer and oven units are added.</li>
+  <li>A downloadable picture of the result (Part C).</li>
+  <li>A slider on every result: drag between the lean and the heavy estimate and every number, and the picture, follows; arrow keys work; “Back to central” snaps it back.</li>
+  <li>The LED bulb is gone; “an hour of presenting” (room projector, big meeting-room screen) sits with streaming, so a talk's screen can be set against the AI used to prepare it.</li>
+  <li><b>Your Tea and toast / Stream and scones choice:</b> B1–B3 and C1–C2 drop the names and use plain units (<b>ditch</b>); B4 and C3 make the two named units the stars (<b>keep and promote</b>).</li>
+ </ul>
+ <p class="small" style="margin:.6em 0 0">Figures marked <span class="tbs">to be sourced</span> are placeholders: the commute (about 100 miles a week, ≈ 31 kWh), the 25p per kWh price, the air fryer (1.5 kW for 20 minutes ≈ 0.5 kWh), the oven (≈ 1 kWh for an hour including preheat), a room projector for an hour (≈ 0.3 kWh, 250–350 W), a big meeting-room screen for an hour (≈ 0.2 kWh, 100–300 W), and the chat sizes per model (short chat 1,500 tokens in and 400 out; long chat 12,000 in and 2,500 out).</p>
+</div>
+
+<h2 style="margin-top:40px">Part A: page layout</h2>
+<p>Each mock-up is the whole page, top to bottom, in the order the page needs: (1) give your agent one prompt and it measures your own use; (2) what you get back; (3) a quick estimate for people without logs; (4) reference material, put away. All the calculator's current abilities are still here (model, chats, agent hours, token bill, API dollars, subscription with multiplier and % use), but each shows only when needed. Use <b>Phone width</b> to see the layout at 390 px. The calculators work.</p>
+
+<!-- ================= A1 ================= -->
+<section class="opt" id="A1">
+ <div class="opt-head"><h3>A1 · Guided picker</h3><div class="seg" role="group" aria-label="Frame width"><button type="button" data-w="wide" aria-pressed="true">Wide</button><button type="button" data-w="phone" aria-pressed="false">Phone width</button></div></div>
+ <div class="frame"><div class="bar"><span class="logo">Research Snacks</span><span>· AI electricity</span></div>
+ <div class="page">
+  <h2>How much electricity does your AI use?</h2>
+  <p class="lede">Your AI agent can work it out from your own usage records and write you a one-page report.</p>
+  <div class="sec"><h3><span class="stepno">1</span>Ask your agent</h3>
+   <div class="prompt"><p>Read https://researchsnacks.semanticmachines.fyi/ai-electricity/method.md and follow it to estimate how much electricity my AI use took in the last 7 days…</p><button class="btn primary" type="button"><svg class="icon"><use href="#i-copy"/></svg>Copy</button></div>
+   <ul class="promises"><li><svg class="icon"><use href="#i-check"/></svg>Reads usage counts only, never your prompts</li><li><svg class="icon"><use href="#i-check"/></svg>Nothing is uploaded</li><li><svg class="icon"><use href="#i-check"/></svg>Claude Code, Codex, Gemini CLI, API exports</li></ul>
+   <p class="small">No web access, or a chat app? <a href="#">Copy the whole method</a>.</p>
+  </div>
+  <div class="sec"><h3><span class="stepno">2</span>What you get back</h3>
+   <div class="report-thumb"><div class="mini"><b>85.5 kWh</b>one week of Claude Code<i></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:55%"></i></div><div><p style="margin:0 0 8px">A one-page report in your own folder, and a picture to share. This one is a week of Dominik's Claude Code use: <b>1.2 full charges of an electric car</b>.</p><a class="btn" href="#"><svg class="icon"><use href="#i-route"/></svg>Open the example report</a></div></div>
+  </div>
+  <div class="sec"><h3><span class="stepno">3</span>No logs? A quick estimate</h3>
+   <div class="choice" role="group" aria-label="How you use AI" data-a1-choice>
+    <button type="button" data-k="chats" aria-pressed="false"><svg class="icon"><use href="#i-message-square"/></svg><span>I chat</span><small>ChatGPT, Claude, Gemini in the browser or app</small></button>
+    <button type="button" data-k="hours" aria-pressed="true"><svg class="icon"><use href="#i-terminal"/></svg><span>I run coding agents</span><small>Claude Code, Codex, Cursor</small></button>
+    <button type="button" data-k="sub" aria-pressed="false"><svg class="icon"><use href="#i-credit-card"/></svg><span>I pay a subscription</span><small>Pro, Max, Ultra, Plus</small></button>
+   </div>
+   <div class="more-ways">Know your numbers? <button type="button" class="chip" data-a1-more="tokens" aria-pressed="false">Token bill</button><button type="button" class="chip" data-a1-more="dollars" aria-pressed="false">API dollars</button></div>
+   <div class="calc" data-calc="A1"><div class="inputs" data-inputs></div><div class="result" data-result aria-live="polite"></div></div>
+  </div>
+  <div class="sec"><h3>Reference</h3>
+   <details class="ref"><summary><svg class="icon"><use href="#i-zap"/></svg>The units and their sources</summary><p>Mug of tea 26 Wh, slice of toast 20 Wh, streaming 1.3 Wh a minute (IEA), heater, washing load, electric car, air fryer, oven… each with its source, as on the current page.</p></details>
+   <details class="ref"><summary><svg class="icon"><use href="#i-credit-card"/></svg>Subscriptions as API dollars</summary><p>The plans table and how the multipliers were found.</p></details>
+   <details class="ref"><summary><svg class="icon"><use href="#i-plug-zap"/></svg>Where the numbers come from</summary><p>The rates table (Wh per list-price dollar by token type) and chat figures.</p></details>
+   <details class="ref"><summary><svg class="icon"><use href="#i-copy"/></svg>Embed this calculator</summary><p>The iframe snippet with Copy.</p></details>
+  </div>
+ </div></div>
+ <div class="notes">
+  <p><b>Good at</b>Asks people about their use in their own words; a first-time visitor sees three choices and then two or three controls, nothing else. Token bill and API dollars stay one tap away.</p>
+  <p><b>Weak at</b>Someone who both chats and runs agents has to pick one (or add them up). Three big cards take a screen's height on a phone before the first control.</p>
+  <p class="patterns">Controls: choice cards (new; the big-button rule in app-design-elements #23), chips for “Know your numbers?” (Research Snacks <code>.aie-chip</code>), model menu as a popover (web-design-elements #5), steppers for counts (new to the site), slider with its value for % of the plan's limit, segmented control for short/long chat (Research Snacks <code>.aie-seg</code>). Reference: four collapsed sections (<code>&lt;details&gt;</code>, works without JavaScript).</p>
+ </div>
+</section>
+
+<!-- ================= A2 ================= -->
+<section class="opt" id="A2">
+ <div class="opt-head"><h3>A2 · Sentence calculator</h3><div class="seg" role="group" aria-label="Frame width"><button type="button" data-w="wide" aria-pressed="true">Wide</button><button type="button" data-w="phone" aria-pressed="false">Phone width</button></div></div>
+ <div class="frame"><div class="bar"><span class="logo">Research Snacks</span><span>· AI electricity</span></div>
+ <div class="page">
+  <h2>How much electricity does your AI use?</h2>
+  <div class="split">
+   <div>
+    <p class="lede" style="margin-top:0"><b>Ask your agent.</b> Paste this into Claude Code, Codex or Cursor. It reads the token counts on your computer and writes a one-page report.</p>
+    <div class="prompt"><p>Read https://researchsnacks.semanticmachines.fyi/ai-electricity/method.md and follow it…</p><button class="btn primary" type="button"><svg class="icon"><use href="#i-copy"/></svg>Copy</button></div>
+    <ul class="promises"><li><svg class="icon"><use href="#i-check"/></svg>Usage counts only</li><li><svg class="icon"><use href="#i-check"/></svg>Nothing uploaded</li></ul>
+   </div>
+   <div class="report-thumb" style="grid-template-columns:1fr"><div class="mini" style="width:100%;aspect-ratio:16/9"><b>85.5 kWh</b>one week of Claude Code<i></i><i style="width:70%"></i><i style="width:85%"></i></div><a class="btn" href="#"><svg class="icon"><use href="#i-route"/></svg>What you get back: example report</a></div>
+  </div>
+  <div class="sec"><h3>Or estimate it here</h3>
+   <div data-calc="A2"><p class="sentence" data-inputs></p><div class="answer" data-result aria-live="polite"></div></div>
+  </div>
+  <div class="sec"><h3>Reference</h3>
+   <div class="ref-links">
+    <button class="btn" type="button" data-dlg="Units and sources"><svg class="icon"><use href="#i-zap"/></svg>Units and sources</button>
+    <button class="btn" type="button" data-dlg="Subscriptions as API dollars"><svg class="icon"><use href="#i-credit-card"/></svg>Subscriptions</button>
+    <button class="btn" type="button" data-dlg="Rates per dollar"><svg class="icon"><use href="#i-plug-zap"/></svg>Rates</button>
+    <button class="btn" type="button" data-dlg="Embed this calculator"><svg class="icon"><use href="#i-copy"/></svg>Embed</button>
+   </div>
+  </div>
+ </div></div>
+ <div class="notes">
+  <p><b>Good at</b>Reads as plain English and fits one line of controls, so the answer is always directly below on a phone. Every mode is the same sentence with different words in it, so there is no mode switch to learn.</p>
+  <p><b>Weak at</b>The underlined words must look tappable or people will not find them. A token bill with four numbers makes a long sentence; it gets its own second line.</p>
+  <p class="patterns">Controls: underlined words in the sentence each open a popover menu (web-design-elements #5); numbers are typed in place with the same underline. Reference opens in styled dialogs (web-design-elements #5, kit <code>dialog.css</code>); the page keeps a plain section with the same text for readers without JavaScript and for the Markdown copy.</p>
+ </div>
+</section>
+
+<!-- ================= A3 ================= -->
+<section class="opt" id="A3">
+ <div class="opt-head"><h3>A3 · Dashboard with a result that stays on screen</h3><div class="seg" role="group" aria-label="Frame width"><button type="button" data-w="wide" aria-pressed="true">Wide</button><button type="button" data-w="phone" aria-pressed="false">Phone width</button></div></div>
+ <div class="frame"><div class="bar"><span class="logo">Research Snacks</span><span>· AI electricity</span></div>
+ <div class="page">
+  <h2>How much electricity does your AI use?</h2>
+  <div class="split">
+   <div><h3 style="display:flex;gap:10px;align-items:center"><span class="stepno">1</span>Ask your agent</h3><div class="prompt"><p>Read https://researchsnacks.semanticmachines.fyi/ai-electricity/method.md and follow it…</p><button class="btn primary" type="button"><svg class="icon"><use href="#i-copy"/></svg>Copy</button></div><ul class="promises"><li><svg class="icon"><use href="#i-check"/></svg>Usage counts only</li><li><svg class="icon"><use href="#i-check"/></svg>Nothing uploaded</li></ul></div>
+   <div><h3 style="display:flex;gap:10px;align-items:center"><span class="stepno">2</span>What you get back</h3><div class="report-thumb" style="grid-template-columns:1fr"><div class="mini" style="width:100%;aspect-ratio:16/9"><b>85.5 kWh</b>one week of Claude Code<i></i><i style="width:70%"></i></div><a class="btn" href="#"><svg class="icon"><use href="#i-route"/></svg>Example report</a></div></div>
+  </div>
+  <div class="sec"><h3><span class="stepno">3</span>Quick estimate</h3>
+   <div class="dash" data-calc="A3"><div class="inputs" data-inputs></div><div class="result" data-result aria-live="polite"></div></div>
+  </div>
+  <div class="sec"><h3>Reference</h3>
+   <div class="tabs" role="tablist" data-tabs><button role="tab" aria-selected="true" data-tab="0">Units</button><button role="tab" aria-selected="false" data-tab="1">Subscriptions</button><button role="tab" aria-selected="false" data-tab="2">Rates</button><button role="tab" aria-selected="false" data-tab="3">Embed</button><button role="tab" aria-selected="false" data-tab="4">Cite</button></div>
+   <div class="tabpanel" data-tabpanel>The units and their sources, as on the current page.</div>
+  </div>
+ </div></div>
+ <div class="notes">
+  <p><b>Good at</b>Everything is visible and changeable at once for people who like to explore; the answer stays on screen while you scroll the controls (on a phone it becomes a bar pinned to the top of the calculator).</p>
+  <p><b>Weak at</b>Closest to today's page, so the most to take in for a first visit; five mode tiles still ask the reader to know what “token bill” means.</p>
+  <p class="patterns">Controls: mode tiles as a segmented control with icons (Research Snacks <code>.aie-seg</code>, widened), model popover, steppers, slider, chips for presets. Reference as tabs inside one section (web-design-elements “Frame”: further pages are tabs inside a section).</p>
+ </div>
+</section>
+
+<hr class="part">
+<h2>Part B: comparison visuals</h2>
+<p>Each option is shown twice, each with its own scenario slider (drag it, or use the arrow keys): Dominik's measured week (85.5 kWh; range 27 to 260 kWh) and one short chat with Claude Opus 5.5 (a small result). The electric car always comes first. For small results it switches from full charges to miles and then metres, so it still leads. Units too small to give a readable number are listed at the end, not shown as zeros.</p>
+<div class="seg" role="group" aria-label="Small example" style="margin-top:6px" data-small-pick><button type="button" data-small="chat-short" aria-pressed="true">Small: one short chat</button><button type="button" data-small="chat-long" aria-pressed="false">one long chat</button><button type="button" data-small="hour" aria-pressed="false">an hour of coding agent</button></div>
+
+<section class="opt" id="B1"><div class="opt-head"><h3>B1 · Car headline and a ladder, biggest unit first <span class="small">(plain units: ditch the names)</span></h3></div>
+ <div class="pair"><div class="case" data-b="B1" data-wh="big"></div><div class="case" data-b="B1" data-wh="small"></div></div>
+ <div class="notes"><p><b>Good at</b>One clear headline, then a list sorted by how big each unit is (the grey bar shows the unit's size), so the order explains itself. Easiest to read aloud and to fit in the calculator's result panel.</p><p><b>Weak at</b>A long list of numbers; the reader has to pick a favourite unit out of eleven. Less visual than B2.</p></div>
+</section>
+
+<section class="opt" id="B2"><div class="opt-head"><h3>B2 · Picture rows <span class="small">(plain units)</span></h3></div>
+ <div class="pair"><div class="case" data-b="B2" data-wh="big"></div><div class="case" data-b="B2" data-wh="small"></div></div>
+ <div class="notes"><p><b>Good at</b>The quantity can be seen, not just read: 1.2 cars against 43 heaters. A part-filled icon shows fractions of a mug for small results.</p><p><b>Weak at</b>Each row has its own scale (one icon = 10, 100, 1,000), which people misread; needs the scale printed on every row. Taller on a phone.</p></div>
+</section>
+
+<section class="opt" id="B3"><div class="opt-head"><h3>B3 · Grouped by where the energy goes <span class="small">(plain units)</span></h3></div>
+ <div class="pair"><div class="case" data-b="B3" data-wh="big"></div><div class="case" data-b="B3" data-wh="small"></div></div>
+ <div class="notes"><p><b>Good at</b>People find the comparison that suits their life (driver, cook, presenter). Travel leads because it holds the biggest units; within each group the biggest unit comes first. Each group has one colour and one icon.</p><p><b>Weak at</b>The order across groups is less obvious than a single ladder. Four boxes need more space; for a small result Travel and Home are nearly empty.</p></div>
+</section>
+
+<section class="opt" id="B4"><div class="opt-head"><h3>B4 · Tea and toast, Stream and scones as the stars <span class="small">(keep and promote the names)</span></h3></div>
+ <div class="pair"><div class="case" data-b="B4" data-wh="big"></div><div class="case" data-b="B4" data-wh="small"></div></div>
+ <div class="notes"><p><b>Good at</b>Two memorable named units that work at every size, from one chat (a sip of a breakfast, seconds of streaming) to a week (thousands of breakfasts). Gives the snack its own voice and makes the share picture recognisable.</p><p><b>Weak at</b>The car no longer leads; it moves to the top of the list under the two stars. “Tea and toast” is now a mug plus a slice (46 Wh), so it no longer equals one mug as on today's page (or we keep it as one mug, 26 Wh, and drop the toast from the sum).</p></div>
+</section>
+
+<hr class="part">
+<h2>Part C: a picture to share</h2>
+<p>A PNG of someone's result, to post or put in a slide. It shows only what they entered or what the report measured: the energy, the model, the period and the comparisons. No name unless they type one. The buttons below really download a PNG made in your browser; nothing is uploaded.</p>
+<ul>
+ <li><b>On the web calculator:</b> a “Download picture” button beside the result. The page draws the card as SVG from the same numbers, turns it into a PNG in the browser (canvas) and saves it. No server.</li>
+ <li><b>From the agent's report:</b> the method tells the agent to write the same card as an SVG file next to the report, using the card template published with the method, and to turn it into a PNG with whatever the computer has (macOS <code>sips</code> or <code>qlmanage</code>, <code>rsvg-convert</code>, or a headless browser). If none of these is available, it keeps the SVG and says so. The report links to the picture.</li>
+</ul>
+<div class="scen-host" data-card-scen></div>
+<div class="seg" role="group" aria-label="Card data" data-card-pick><button type="button" data-card="big" aria-pressed="true">Dominik's week</button><button type="button" data-card="small" aria-pressed="false">One short chat</button></div>
+<div class="cards">
+ <div class="cardbox"><p class="cap"><b>C1 · Square, 1080 × 1080</b><button class="btn" type="button" data-dl="C1"><svg class="icon"><use href="#i-check"/></svg>Download PNG</button></p><div data-card-host="C1"></div></div>
+ <div class="cardbox"><p class="cap"><b>C2 · Wide, 1200 × 630</b><button class="btn" type="button" data-dl="C2"><svg class="icon"><use href="#i-check"/></svg>Download PNG</button></p><div data-card-host="C2"></div></div>
+</div>
+<div class="cards" style="grid-template-columns:minmax(0,1fr)"><div class="cardbox" style="max-width:560px"><p class="cap"><b>C3 · Square, keep and promote the names</b><button class="btn" type="button" data-dl="C3"><svg class="icon"><use href="#i-check"/></svg>Download PNG</button></p><div data-card-host="C3"></div></div></div>
+<div class="notes"><p><b>C1 good at / weak at</b>Fills a phone screen in Instagram, LinkedIn and Bluesky feeds; room for the car headline and four comparisons. Cropped to a strip when used as a link preview.</p><p><b>C2 good at / weak at</b>The size sites use for link previews, and fits a slide; it could also become the page's own preview image. Room for only three comparisons, and small on a phone feed.</p><p><b>C3 good at / weak at</b>The most recognisable picture: two named units people can repeat. Goes with B4; the car becomes a single line.</p></div>
+
+<div class="reco">
+ <h2 style="font-size:1.3rem">My recommendation (the design agent's, not a judges' score): A1 + B1 + C1, with A3's pinned result on phones</h2>
+ <p><b>A1</b> because most visitors will not know their tokens, and three plain choices get them to an answer with two controls; the reference material is out of the way but still on the page. Borrow A3's bar pinned to the top of the calculator so the answer never leaves the phone screen.</p>
+ <p><b>B1</b> because one ladder in a fixed order explains itself, reads well aloud and fits the result panel at both small and large sizes; the same ladder can appear in the agent's report so both look alike. B3's group colours could tint B1's icons.</p>
+ <p><b>C1</b> as the default picture (most sharing happens in phone feeds), with C2 also generated for link previews and slides; both come from one template.</p>
+ <p class="small">Before building: source the placeholders (commute, price per kWh, air fryer, oven) and calibrate the chat sizes per model against the published ChatGPT figures.</p>
+</div>
+</main>
+
+<dialog class="ref-dlg" data-refdlg><h3 data-refdlg-title></h3><p>Here the full text of this reference section would appear, as on the current page, with its sources and tables.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+
+<script>
+// ---------- data: copied from src/components/AieCalculator.astro (10–11 Dec 2026) ----------
+const PRICES={'Claude Fable 5.2':['anthropic',8,40],'Claude Opus 5.5':['anthropic',4,20],'Claude Sonnet 5.5':['anthropic',2,10],'Claude Haiku 5.5':['anthropic',0.1,0.5],
+ 'Gemini 4 Carbon':['other',4,20],'Gemini 4 Neon':['other',3,15],'Gemini 4 Hydrogen':['other',1.5,7.5],'Gemini 3.8 Flash':['other',0.75,3.75],
+ 'GPT-6.2 Astra':['openai',8,40],'GPT-6.2 Sol':['openai',2,10],'GPT-6.1 Terra':['openai',1,5],'GPT-6 Luna':['openai',0.1,0.5],'GPT-5.6 Sol':['openai',5,30]};
+const PROV={anthropic:'Anthropic',openai:'OpenAI',other:'Google'};
+const RATES={anthropic:{out:[55,20,150],inp:[38,12,110],write:[33,10,100],read:[20,6,65],agentUsd:[25,8,80],chatUsd:[50,18,140]},
+ openai:{out:[88,32,240],inp:[61,19,176],write:[53,16,160],read:[32,10,104],agentUsd:[40,13,128],chatUsd:[80,29,224]},
+ other:{out:[82,30,225],inp:[57,20,165],write:[50,17,150],read:[30,9,100],agentUsd:[38,12,120],chatUsd:[75,27,210]}};
+const PLANS={'Claude Pro ($20)':{price:20,mult:[20,10,45],model:'Claude Opus 5.5'},'Claude Max ($100)':{price:100,mult:[20,10,45],model:'Claude Opus 5.5'},
+ 'Claude Ultra ($200)':{price:200,mult:[20,10,45],model:'Claude Opus 5.5'},'ChatGPT Plus ($20)':{price:20,mult:[13,11,15],model:'GPT-6.2 Sol'},
+ 'ChatGPT Pro ($100)':{price:100,mult:[8,7,15],model:'GPT-6.2 Sol'},'ChatGPT Pro ($200)':{price:200,mult:[24,22,29],model:'GPT-6.2 Sol'}};
+const CALL={read:162800,write:4230,inp:16,out:830};
+// Chat per model (new, placeholder sizes to be calibrated): tokens of a typical chat × that model's list prices × the Wh-per-dollar rate for each token type.
+const CHATP={short:{inp:1500,out:400},long:{inp:12000,out:2500}};
+// ---------- units: biggest first ----------
+const PRICE_KWH=0.25, COMMUTE_WH=100/3.19*1000;
+const U=[
+ {k:'evCharge',g:'travel',i:'car',wh:70000,kind:'count',one:'full charge of an electric car',many:'full charges of an electric car'},
+ {k:'commute',g:'travel',i:'briefcase',wh:COMMUTE_WH,kind:'count',one:'week of an average commute by electric car',many:'weeks of an average commute by electric car',tbs:1},
+ {k:'heater',g:'home',i:'heater',wh:2000,kind:'time',sec:3600,of:'of a 2 kW heater'},
+ {k:'oven',g:'kitchen',i:'cooking-pot',wh:1000,kind:'count',one:'hour of electric-oven cooking',many:'hours of electric-oven cooking',tbs:1},
+ {k:'wash',g:'home',i:'washing-machine',wh:1000,kind:'count',one:'washing-machine load at 40 °C',many:'washing-machine loads at 40 °C'},
+ {k:'airfryer',g:'kitchen',i:'wind',wh:500,kind:'count',one:'20-minute air-fryer session',many:'20-minute air-fryer sessions',tbs:1},
+ {k:'evMile',g:'travel',i:'route',wh:1000/3.19,kind:'dist'},
+ {k:'projector',g:'screen',i:'projector',wh:300,kind:'time',sec:3600,of:'of presenting with a room projector',tbs:1},
+ {k:'display',g:'screen',i:'monitor',wh:200,kind:'time',sec:3600,of:'of presenting on a big meeting-room screen',tbs:1},
+ {k:'shower',g:'home',i:'shower-head',wh:150,kind:'time',sec:60,of:'of an electric shower'},
+ {k:'stream',g:'screen',i:'tv',wh:78,kind:'time',sec:3600,of:'of streaming video'},
+ {k:'mug',g:'kitchen',i:'coffee',wh:26,kind:'count',one:'mug of tea',many:'mugs of tea'},
+ {k:'toast',g:'kitchen',i:'sandwich',wh:20,kind:'count',one:'slice of toast',many:'slices of toast'},
+ {k:'microwave',g:'kitchen',i:'microwave',wh:17,kind:'time',sec:60,of:'of a microwave'},
+];
+const UK=Object.fromEntries(U.map(u=>[u.k,u]));
+const GROUPS={travel:{name:'Travel',i:'car'},home:{name:'Home',i:'heater'},kitchen:{name:'Kitchen',i:'utensils'},screen:{name:'Screens and presenting',i:'presentation'}};
+// Named units (option B4 / C3): Tea and toast = a mug of tea + a slice of toast; Stream and scones = time spent streaming video.
+const TT={wh:46,one:'breakfast of tea and toast',many:'breakfasts of tea and toast'};
+function teaToast(wh){const n=wh/TT.wh;return n>=1?{n:fmt(n),t:fmt(n)==='1'?TT.one:TT.many}:{n:'1/'+fmt(1/n),t:'of a breakfast of tea and toast'};}
+function streamScones(wh){const d=dur(wh/1.3*60)||'under a second';const [a,...b]=d.split(' ');return {n:a,t:b.join(' ')+' of streaming'};}
+const fmt=x=>x>=100?Math.round(x).toLocaleString('en-GB'):x>=10?x.toFixed(0):x>=1?(+x.toFixed(1)).toString():x>=0.01?x.toFixed(2):x>0?String(Number(x.toPrecision(1))):'0';
+const energy=wh=>wh>=1000?fmt(wh/1000)+' kWh':fmt(wh)+' Wh';
+const money=wh=>{const p=wh/1000*PRICE_KWH*100;return p>=100?'£'+fmt(p/100):p>=0.1?fmt(p)+'p':'under 0.1p';};
+const dur=s=>s>=7200?fmt(s/3600)+' hours':s>=3600?fmt(s/3600)+' hour':s>=120?fmt(s/60)+' minutes':s>=60?'1 minute':s>=1?fmt(s)+(fmt(s)==='1'?' second':' seconds'):null;
+const ic=(n,cls='icon')=>`<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+function phrase(u,wh){ // returns {n:number-string, t:text} or null if too small to read
+ const n=wh/u.wh;
+ if(u.kind==='time'){const d=dur(n*u.sec);if(!d)return null;const [a,...b]=d.split(' ');return {n:a,t:b.join(' ')+' '+u.of};}
+ if(u.kind==='dist'){const mi=n;if(mi>=1)return {n:fmt(mi),t:(fmt(mi)==='1'?'mile':'miles')+' in an electric car'};const m=mi*1609;return m>=1?{n:fmt(m),t:'metres in an electric car'}:null;}
+ if(n>=1)return {n:fmt(n),t:fmt(n)==='1'?u.one:u.many};
+ if(n>=0.01)return {n:'1/'+fmt(1/n),t:'of a '+u.one};
+ return null;}
+function heroCar(wh){const c=wh/70000;if(c>=0.1)return {big:`${fmt(c)} ${fmt(c)==='1'?'full charge':'full charges'} of an electric car`,s:'Electric car, average 70 kWh battery'};
+ const mi=wh/(1000/3.19);if(mi>=0.5)return {big:`${fmt(mi)} miles in an electric car`,s:'Electric car, 3.19 miles per kWh'};
+ return {big:`Drives an electric car ${fmt(mi*1609)} metres`,s:'Electric car, 3.19 miles per kWh'};}
+function commuteLine(wh){const w=wh/COMMUTE_WH;let t;
+ if(w>=0.2)t=`<b>${fmt(w)} weeks</b> of an average commute by electric car (about 100 miles a week, ${money(COMMUTE_WH)} a week to charge).`;
+ else{const days=w*5;t=days>=0.05?`<b>${fmt(days)} of a day's</b> commute by electric car.`:`<b>${fmt(wh/COMMUTE_WH*100*1609)} metres</b> of an average commute by electric car.`;}
+ return `<div class="commute">${ic('briefcase')}<span>${t} The electricity would cost <b>${money(wh)}</b> at a UK household price. <span class="tbs">to be sourced</span></span></div>`;}
+
+// ---------- engine ----------
+function tokWh(m,t){const [p,i,o]=PRICES[m];const r=RATES[p];return [0,1,2].map(k=>t.read*i*0.1/1e6*r.read[k]+t.write*i*1.25/1e6*r.write[k]+t.inp*i/1e6*r.inp[k]+t.out*o/1e6*r.out[k]);}
+function compute(s){const m=s.model;
+ if(s.mode==='chats'){const c=CHATP[s.chatKind];return tokWh(m,{read:0,write:0,inp:c.inp*s.chats,out:c.out*s.chats});}
+ if(s.mode==='hours'){return tokWh(m,CALL).map(x=>x*s.hours*s.cph);}
+ if(s.mode==='tokens')return tokWh(m,{read:s.tRead*1e6,write:s.tWrite*1e6,inp:s.tIn*1e6,out:s.tOut*1e6});
+ const per=RATES[PRICES[m][0]][s.profile==='agent'?'agentUsd':'chatUsd'];
+ if(s.mode==='sub'){const p=PLANS[s.plan];const usd=p.price*p.mult[0]*s.months*s.util/100;return per.map(x=>x*usd);}
+ return per.map(x=>x*s.usd);}
+const newState=()=>({mode:'hours',model:'Claude Opus 5.5',chats:20,chatKind:'short',hours:10,cph:235,tRead:38.3,tWrite:0.99,tIn:0,tOut:0.195,usd:200,profile:'agent',plan:'Claude Ultra ($200)',months:1,util:80});
+
+// ---------- shared controls ----------
+let pid=0;
+function modelPicker(s,onc){const id='pk'+(++pid);const [p]=PRICES[s.model];
+ const groups={};for(const [m,[pr,i,o]] of Object.entries(PRICES))(groups[pr]=groups[pr]||[]).push([m,i,o]);
+ const menu=Object.entries(groups).map(([pr,ms])=>`<div class="grp">${PROV[pr]}</div>`+ms.map(([m,i,o])=>`<button type="button" role="menuitemradio" aria-checked="${m===s.model}" data-m="${m}">${m}<small>$${i} / $${o}</small></button>`).join('')).join('');
+ return {html:`<button type="button" class="picker-btn" popovertarget="${id}"><span>${s.model} <small>${PROV[p]}</small></span>${ic('chevron-down')}</button><div popover class="menu" id="${id}" role="menu">${menu}</div>`,
+  wire(root){const pop=root.querySelector('#'+id);const btn=root.querySelector(`[popovertarget="${id}"]`);if(!pop||!btn)return;
+   pop.addEventListener('toggle',e=>{if(e.newState==='open'){const r=btn.getBoundingClientRect();pop.style.position='fixed';pop.style.left=Math.max(16,Math.min(r.left,innerWidth-pop.offsetWidth-16))+'px';pop.style.top=Math.min(r.bottom+6,innerHeight-pop.offsetHeight-16)+'px';}});
+   pop.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{s.model=b.dataset.m;pop.hidePopover();onc();});}};}
+function listPicker(id,cur,items,onpick){return {html:`<button type="button" class="picker-btn" popovertarget="${id}"><span>${cur}</span>${ic('chevron-down')}</button><div popover class="menu" id="${id}" role="menu">${items.map(x=>`<button type="button" role="menuitemradio" aria-checked="${x===cur}" data-v="${x}">${x}</button>`).join('')}</div>`,
+ wire(root){const pop=root.querySelector('#'+id);const btn=root.querySelector(`[popovertarget="${id}"]`);if(!pop||!btn)return;pop.addEventListener('toggle',e=>{if(e.newState==='open'){const r=btn.getBoundingClientRect();pop.style.position='fixed';pop.style.left=Math.max(16,Math.min(r.left,innerWidth-pop.offsetWidth-16))+'px';pop.style.top=Math.min(r.bottom+6,innerHeight-pop.offsetHeight-16)+'px';}});
+  pop.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{pop.hidePopover();onpick(b.dataset.v);});}};}
+const stepper=(key,val,step,unit,label)=>`<div class="field"><span class="lab">${label}</span><div class="stepper"><button type="button" data-step="${key}" data-d="-${step}" aria-label="Less">−</button><input inputmode="decimal" data-num="${key}" value="${val}" aria-label="${label}"><span class="unit">${unit}</span><button type="button" data-step="${key}" data-d="${step}" aria-label="More">+</button></div></div>`;
+const segc=(key,cur,opts)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button type="button" data-seg="${key}" data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('')}</div>`;
+function wireCommon(root,s,redraw,update){
+ root.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const k=b.dataset.step;s[k]=Math.max(0,+(s[k]+ +b.dataset.d).toFixed(3));redraw();});
+ root.querySelectorAll('[data-num]').forEach(inp=>inp.oninput=()=>{const v=parseFloat(inp.value);if(!isNaN(v)){s[inp.dataset.num]=v;update();}});
+ root.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{s[b.dataset.seg]=b.dataset.v;redraw();});
+ root.querySelectorAll('[data-range]').forEach(r=>r.oninput=()=>{s[r.dataset.range]=+r.value;r.nextElementSibling.textContent=r.value+'%';update();});}
+const CHATREF=`<p class="chatref">Reference: OpenAI reports 0.33 Wh for a typical ChatGPT message and 2.9 Wh on average. Chat sizes per model <span class="tbs">to be calibrated</span></p>`;
+function modeInputs(s,mp,planPick){
+ if(s.mode==='chats')return `<div class="field"><span class="lab">Model</span>${mp.html}</div>${stepper('chats',s.chats,1,'chats','How many chats')}<div class="field"><span class="lab">Kind of chat</span>${segc('chatKind',s.chatKind,[['short','Short question'],['long','Long, with reasoning']])}</div>${CHATREF}`;
+ if(s.mode==='hours')return `<div class="field"><span class="lab">Model</span>${mp.html}</div>${stepper('hours',s.hours,1,'hours','Agent hours')}<details><summary class="small" style="cursor:pointer">Adjust calls per hour (235 measured)</summary>${stepper('cph',s.cph,5,'calls','Calls per hour')}</details>`;
+ if(s.mode==='sub')return `<div class="field"><span class="lab">Plan</span>${planPick.html}</div><div class="field"><span class="lab">How much of the plan's limit you use</span><div class="slider"><input type="range" min="10" max="100" step="5" value="${s.util}" data-range="util" aria-label="Percent of limit used"><output>${s.util}%</output></div></div>${stepper('months',s.months,1,'months','Months')}<div class="field"><span class="lab">Model</span>${mp.html}</div>`;
+ if(s.mode==='tokens')return `<div class="field"><span class="lab">Model</span>${mp.html}</div>${stepper('tRead',s.tRead,1,'M','Cache read')}${stepper('tWrite',s.tWrite,0.1,'M','Cache write')}${stepper('tIn',s.tIn,0.1,'M','Uncached input')}${stepper('tOut',s.tOut,0.05,'M','Output')}`;
+ return `<div class="field"><span class="lab">Model</span>${mp.html}</div>${stepper('usd',s.usd,10,'$','API bill at list price')}<div class="field"><span class="lab">Kind of use</span>${segc('profile',s.profile,[['agent','Agent, mostly cached'],['chat','Chat, mostly output']])}</div>`;}
+function resultHTML(s,wh,lo,hi){const h=heroCar(wh);const per={chats:'',hours:'',tokens:'',dollars:'',sub:' a month'}[s.mode];
+ const rows=U.filter(u=>u.k!=='evCharge'&&u.k!=='commute').map(u=>[u,phrase(u,wh)]).filter(x=>x[1]);const pick=[...rows.filter(([u])=>u.wh>=1000).slice(0,2),...rows.filter(([u])=>u.wh<1000)].slice(0,4);
+ return `<div class="hero">${ic('car')}<div><div class="big">${h.big}</div><div class="compact-line">${energy(wh)} · ${phrase(UK.mug,wh)?phrase(UK.mug,wh).n+' '+phrase(UK.mug,wh).t:''}</div></div></div>
+ <p class="kwh">${energy(wh)}${per} in the data centre (likely ${energy(lo)} to ${energy(hi)}) · ${money(wh)} at a UK household price</p>
+ <ul class="mini-ladder">${pick.map(([u,p])=>`<li>${ic(u.i)}<span>${p.t}</span><b>${p.n}</b></li>`).join('')}</ul>
+ <div class="actions"><button class="btn" type="button">${ic('check')}Download picture</button><a class="btn" href="#B1">All comparisons</a></div>`;}
+
+// ---------- A1 ----------
+(function(){const root=document.querySelector('[data-calc="A1"]');const s=newState();
+ const choice=document.querySelector('[data-a1-choice]');const more=document.querySelectorAll('[data-a1-more]');
+ function draw(){const mp=modelPicker(s,draw);const pp=listPicker('a1plan',s.plan,Object.keys(PLANS),v=>{s.plan=v;s.model=PLANS[v].model;draw();});
+  root.querySelector('[data-inputs]').innerHTML=modeInputs(s,mp,pp);mp.wire(root);pp.wire(root);wireCommon(root,s,draw,update);update();
+  choice.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===s.mode));more.forEach(b=>b.setAttribute('aria-pressed',b.dataset.a1More===s.mode));}
+ function update(){const [c,lo,hi]=compute(s);root.querySelector('[data-result]').innerHTML=resultHTML(s,c,lo,hi);}
+ choice.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.mode=b.dataset.k;draw();});more.forEach(b=>b.onclick=()=>{s.mode=b.dataset.a1More;draw();});
+ draw();})();
+
+// ---------- A2 ----------
+(function(){const root=document.querySelector('[data-calc="A2"]');const s=newState();s.period='a week';
+ const MODES=[['chats','chats'],['hours','agent hours'],['sub','a subscription'],['dollars','dollars of API use'],['tokens','millions of tokens']];
+ const numTok=(k)=>`<input class="tok" inputmode="decimal" data-num="${k}" value="${s[k]}" aria-label="${k}" style="width:${String(s[k]).length+1}ch">`;
+ function draw(){const mp=modelPicker(s,draw);mp.html=mp.html.replace('class="picker-btn"','class="tok"').replace(/<small>[^<]*<\/small>/,'');
+  const mdp=listPicker('a2mode',MODES.find(m=>m[0]===s.mode)[1],MODES.map(m=>m[1]),v=>{s.mode=MODES.find(m=>m[1]===v)[0];draw();});mdp.html=mdp.html.replace('class="picker-btn"','class="tok"');
+  const per=listPicker('a2per',s.period,['a day','a week','a month'],v=>{s.period=v;draw();});per.html=per.html.replace('class="picker-btn"','class="tok"');
+  const pp=listPicker('a2plan',s.plan,Object.keys(PLANS),v=>{s.plan=v;s.model=PLANS[v].model;draw();});pp.html=pp.html.replace('class="picker-btn"','class="tok"');
+  const ck=listPicker('a2ck',s.chatKind==='short'?'short':'long',['short','long'],v=>{s.chatKind=v;draw();});ck.html=ck.html.replace('class="picker-btn"','class="tok"');
+  const pf=listPicker('a2pf',s.profile==='agent'?'agent work':'chat',['agent work','chat'],v=>{s.profile=v==='chat'?'chat':'agent';draw();});pf.html=pf.html.replace('class="picker-btn"','class="tok"');
+  let t;
+  if(s.mode==='chats')t=`I have ${numTok('chats')} ${ck.html} ${mdp.html} ${per.html} with ${mp.html}.`;
+  else if(s.mode==='hours')t=`I use ${mp.html} for ${numTok('hours')} ${mdp.html} ${per.html}.`;
+  else if(s.mode==='sub')t=`I pay for ${mdp.html}: ${pp.html}, and use ${numTok('util')}% of its limit, mostly with ${mp.html}.`;
+  else if(s.mode==='dollars')t=`I spend ${numTok('usd')} ${mdp.html} ${per.html} on ${mp.html}, for ${pf.html}.`;
+  else t=`I use ${mp.html} for ${mdp.html}: ${numTok('tRead')} cache read, ${numTok('tWrite')} cache write, ${numTok('tIn')} input and ${numTok('tOut')} output, ${per.html}.`;
+  const inp=root.querySelector('[data-inputs]');inp.innerHTML=t;[mp,mdp,per,pp,ck,pf].forEach(x=>x.wire(root));
+  inp.querySelectorAll('[data-num]').forEach(i=>i.oninput=()=>{const v=parseFloat(i.value);i.style.width=(i.value.length+1)+'ch';if(!isNaN(v)){s[i.dataset.num]=v;update();}});update();}
+ function update(){const [c,lo,hi]=compute(s);const h=heroCar(c);const m=phrase(UK.mug,c),tv=phrase(UK.stream,c);const per=s.mode==='sub'?' a month':s.mode==='tokens'?'':' '+s.period;
+  root.querySelector('[data-result]').innerHTML=`<p class="says">${ic('car')} That is about <b>${h.big}</b>${per}.</p><p style="margin:0 0 8px">Or ${m?m.n+' '+m.t:''}${tv?', or '+tv.n+' '+tv.t:''}. ${energy(c)} in the data centre (likely ${energy(lo)} to ${energy(hi)}), ${money(c)} at a UK household price.</p>${s.mode==='chats'?CHATREF:''}<div class="actions" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button">${ic('check')}Download picture</button><a class="btn" href="#B1">All comparisons</a></div>`;}
+ draw();})();
+
+// ---------- A3 ----------
+(function(){const root=document.querySelector('[data-calc="A3"]');const s=newState();
+ const M=[['chats','Chats','message-square'],['hours','Agent hours','terminal'],['sub','Subscription','credit-card'],['dollars','API dollars','zap'],['tokens','Token bill','plug-zap']];
+ function draw(){const mp=modelPicker(s,draw);const pp=listPicker('a3plan',s.plan,Object.keys(PLANS),v=>{s.plan=v;s.model=PLANS[v].model;draw();});
+  root.querySelector('[data-inputs]').innerHTML=`<div class="field"><span class="lab">Start from</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="chip" type="button" data-pre="chat">One chat</button><button class="chip" type="button" data-pre="hour">An hour of coding agent</button><button class="chip" type="button" data-pre="ultra">A $200 subscription</button></div></div>
+   <div class="field"><span class="lab">Count my use as</span><div class="modes" role="group">${M.map(([k,l,i])=>`<button type="button" data-mode="${k}" aria-pressed="${k===s.mode}">${ic(i)}${l}</button>`).join('')}</div></div>${modeInputs(s,mp,pp)}`;
+  mp.wire(root);pp.wire(root);wireCommon(root,s,draw,update);
+  root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{s.mode=b.dataset.mode;draw();});
+  root.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{const p=b.dataset.pre;if(p==='chat'){s.mode='chats';s.chats=1;s.chatKind='short';}if(p==='hour'){s.mode='hours';s.hours=1;s.cph=235;s.model='Claude Opus 5.5';}if(p==='ultra'){s.mode='sub';s.plan='Claude Ultra ($200)';s.model='Claude Opus 5.5';s.util=80;s.months=1;}draw();});update();}
+ function update(){const [c,lo,hi]=compute(s);root.querySelector('[data-result]').innerHTML=resultHTML(s,c,lo,hi);}
+ draw();
+ const tabs=document.querySelector('[data-tabs]'),panel=document.querySelector('[data-tabpanel]');const T=['The units and their sources, as on the current page.','The subscriptions table and how the multipliers were found.','The rates table: Wh per list-price dollar by token type.','The iframe snippet with a Copy button.','How to cite this page (the site-wide “Cite this page” block).'];
+ tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));panel.textContent=T[+b.dataset.tab];});})();
+
+// ---------- frames, theme, dialogs ----------
+document.querySelectorAll('.opt-head [data-w]').forEach(b=>b.onclick=()=>{const sec=b.closest('.opt');sec.querySelector('.frame').classList.toggle('phone',b.dataset.w==='phone');sec.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{const t=b.dataset.themeSet;if(t==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;try{localStorage.setItem('aie-opt-theme',t);}catch(e){}document.querySelectorAll('[data-theme-set]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+(function(){let t='system';try{t=localStorage.getItem('aie-opt-theme')||'system';}catch(e){}document.querySelectorAll('[data-theme-set]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.themeSet===t));})();
+const dlg=document.querySelector('[data-refdlg]');document.querySelectorAll('[data-dlg]').forEach(b=>b.onclick=()=>{dlg.querySelector('[data-refdlg-title]').textContent=b.dataset.dlg;dlg.showModal();});
+
+// ---------- Part B ----------
+const BIG=85500;
+const SMALLS={'chat-short':{wh:()=>compute({...newState(),mode:'chats',chats:1,chatKind:'short'})[0],cap:'One short chat with Claude Opus 5.5'},
+ 'chat-long':{wh:()=>compute({...newState(),mode:'chats',chats:1,chatKind:'long'})[0],cap:'One long chat with reasoning, Claude Opus 5.5'},
+ 'hour':{wh:()=>compute({...newState(),mode:'hours',hours:1})[0],cap:'One hour of a coding agent, Claude Opus 5.5'}};
+let smallKey='chat-short';
+const gv=g=>`--g:var(--${g})`;
+function tooSmall(wh){const t=U.filter(u=>!phrase(u,wh)&&u.k!=='evCharge'&&u.k!=='evMile');return t.length?`<p class="toosmall">Too small to count in: ${t.map(u=>u.many||u.of.replace(/^of an? /,'')).join(', ')}.</p>`:'';}
+function B1(wh){const h=heroCar(wh);const rows=U.filter(u=>u.k!=='evCharge'&&u.k!=='commute').map(u=>[u,phrase(u,wh)]).filter(x=>x[1]);
+ const L=x=>Math.log10(x),mx=L(70000),mn=L(10);
+ return `<div class="b-hero">${ic('car')}<div><div class="big">${h.big}</div><div class="sub">${energy(wh)} · ${h.s}</div></div></div>${commuteLine(wh)}
+ <ul class="ladder">${rows.map(([u,p])=>`<li style="${gv(u.g)}">${ic(u.i)}<span class="what">${p.t}${u.tbs?' <span class="tbs">to be sourced</span>':''}</span><span class="n">${p.n}</span><span class="size"><i style="width:${(8+(L(u.wh)-mn)/(mx-mn)*60).toFixed(0)}%"></i>${u.kind==='time'?energy(u.wh/u.sec*(u.sec>=3600?3600:60))+(u.sec>=3600?' an hour':' a minute'):energy(u.wh)+' each'}</span></li>`).join('')}</ul>${tooSmall(wh)}`;}
+function picRow(u,n,label){let scale=1;while(n/scale>10)scale*=10;const k=n/scale;const full=Math.floor(k),part=k-full;let icons='';
+ for(let j=0;j<full;j++)icons+=ic(u.i);
+ if(part>0.04||full===0)icons+=`<span class="ic">${ic(u.i,'icon ghost')}<span class="fill" style="width:${Math.max(part,0.04)*100}%">${ic(u.i)}</span></span>`;
+ return `<li style="${gv(u.g)}"><div class="row" aria-hidden="true">${icons}</div><div class="lbl"><span><b>${label.n}</b> ${label.t}</span><span>one icon = ${scale===1?'1':fmt(scale)}</span></div></li>`;}
+function B2(wh){const h=heroCar(wh);const car=U[0];const cn=wh/70000;let first;
+ if(cn>=0.1)first=picRow(car,cn,{n:fmt(cn),t:fmt(cn)==='1'?'full charge of an electric car':'full charges of an electric car'});
+ else{const mi=wh/(1000/3.19);first=mi>=0.5?picRow(UK.evMile,mi,{n:fmt(mi),t:'miles in an electric car'}):picRow(UK.evMile,mi*1609,{n:fmt(mi*1609),t:'metres in an electric car'});}
+ const rows=U.filter(u=>!['evCharge','evMile'].includes(u.k)).map(u=>{const n=wh/u.wh,p=phrase(u,wh);if(!p)return '';
+  if(u.kind==='time'){const s=n*u.sec;const [unit,div]=s>=7200?['hours',3600]:s>=120?['minutes',60]:['seconds',1];return picRow(u,s/div,p);}return picRow(u,n,p);}).join('');
+ return `<p class="cap" style="margin-top:0"><b>${energy(wh)}</b></p>${commuteLine(wh)}<ul class="picto">${first}${rows}</ul>${tooSmall(wh)}`;}
+function B3(wh){const h=heroCar(wh);const order=['travel','home','kitchen','screen'];
+ return `<div class="rooms">${order.map((g,ix)=>{const us=U.filter(u=>u.g===g&&u.k!=='evCharge').map(u=>[u,phrase(u,wh)]).filter(x=>x[1]);
+  const head=`<h4 style="${gv(g)}">${ic(GROUPS[g].i)}${GROUPS[g].name}</h4>`;
+  if(ix===0)return `<div class="room lead" style="${gv(g)}">${head}<div class="leadnum">${h.big}</div><p class="small" style="margin:0 0 8px">${energy(wh)} in all · ${money(wh)} at a UK household price <span class="tbs">to be sourced</span></p><ul>${us.map(([u,p])=>`<li>${ic(u.i)}<span>${p.t}</span><b>${p.n}</b></li>`).join('')}</ul></div>`;
+  return `<div class="room" style="${gv(g)}">${head}${us.length?`<ul>${us.map(([u,p])=>`<li>${ic(u.i)}<span>${p.t}${u.tbs?' <span class="tbs">to be sourced</span>':''}</span><b>${p.n}</b></li>`).join('')}</ul>`:'<p class="small" style="margin:0">Too small to count here.</p>'}</div>`;}).join('')}</div>`;}
+function B4(wh){const t=teaToast(wh),st=streamScones(wh);
+ const big=U.filter(u=>u.wh>=500||u.k==='evMile').map(u=>[u,phrase(u,wh)]).filter(x=>x[1]);
+ const evc=wh/70000;const car=evc>=0.1?{n:fmt(evc),t:fmt(evc)==='1'?'full charge of an electric car':'full charges of an electric car'}:null;
+ const rest=U.filter(u=>u.wh<500&&!['evMile','mug','toast'].includes(u.k)&&u.k!=='stream').map(u=>[u,phrase(u,wh)]).filter(x=>x[1]);
+ return `<p class="cap" style="margin-top:0"><b>${energy(wh)}</b> · ${money(wh)} at a UK household price</p>
+ <div class="stars"><div class="star"><div class="pair-ic">${ic('coffee')}${ic('sandwich')}</div><div class="nm">Tea and toast</div><div class="n">${t.n}</div><div class="t">${t.t}</div></div>
+ <div class="star scr"><div class="pair-ic">${ic('tv')}${ic('cookie')}</div><div class="nm">Stream and scones</div><div class="n">${st.n}</div><div class="t">${st.t}</div></div></div>
+ <ul class="ladder">${car?`<li style="${gv('travel')}">${ic('car')}<span class="what">${car.t}</span><span class="n">${car.n}</span></li>`:''}${big.filter(([u])=>u.k!=='evCharge').map(([u,p])=>`<li style="${gv(u.g)}">${ic(u.i)}<span class="what">${p.t}${u.tbs?' <span class="tbs">to be sourced</span>':''}</span><span class="n">${p.n}</span></li>`).join('')}
+ ${rest.map(([u,p])=>`<li style="${gv(u.g)}">${ic(u.i)}<span class="what">${p.t}${u.tbs?' <span class="tbs">to be sourced</span>':''}</span><span class="n">${p.n}</span></li>`).join('')}</ul>`;}
+const BF={B1,B2,B3,B4};
+// Scenario slider: −100 lean (low end of the 90% range) … 0 central … +100 heavy (high end); log interpolation.
+const scen=(c,lo,hi,t)=>t>=0?c*Math.pow(hi/c,t/100):c*Math.pow(lo/c,-t/100);
+function scenSlider(lo,c,hi,onv){const el=document.createElement('div');el.className='scen';
+ el.innerHTML=`<div class="row1"><span>Scenario: <span class="now" data-now></span></span><button type="button" class="btn" data-snap>${ic('rotate-ccw')}Back to central</button></div>
+ <input type="range" min="-100" max="100" step="5" value="0" aria-label="Scenario between the lean and the heavy estimate">
+ <div class="ticks"><span>Lean · ${energy(lo)}</span><span>Central · ${energy(c)}</span><span>Heavy · ${energy(hi)}</span></div>`;
+ const r=el.querySelector('input'),now=el.querySelector('[data-now]');
+ const set=t=>{const wh=scen(c,lo,hi,t);const lab=t===0?'central':t<0?'leaner':'heavier';now.textContent=`${lab}, ${energy(wh)}`;r.setAttribute('aria-valuetext',`${lab}, ${energy(wh)}`);onv(wh);};
+ let ptr=false;r.addEventListener('pointerdown',()=>ptr=true);
+ r.addEventListener('input',()=>{let t=+r.value;if(ptr&&Math.abs(t)<=6&&t!==0){t=0;r.value=0;}set(t);}); // snap to central only when dragging; arrow keys move freely
+ r.addEventListener('change',()=>ptr=false);
+ el.querySelector('[data-snap]').onclick=()=>{r.value=0;set(0);r.focus();};
+ set(0);return el;}
+const BIGR=[27000,85500,260000];
+function smallR(){const k=smallKey;const st=k==='hour'?{...newState(),mode:'hours',hours:1}:{...newState(),mode:'chats',chats:1,chatKind:k==='chat-long'?'long':'short'};const [c,lo,hi]=compute(st);return [lo,c,hi];}
+function drawB(){const sr=smallR();document.querySelectorAll('[data-b]').forEach(el=>{const big=el.dataset.wh==='big';const [lo,c,hi]=big?BIGR:sr;
+ el.innerHTML=`<p class="cap">${big?"Dominik's measured week of Claude Code":SMALLS[smallKey].cap}</p>`;const body=document.createElement('div');
+ el.append(scenSlider(lo,c,hi,wh=>{body.innerHTML=BF[el.dataset.b](wh);}),body);});}
+document.querySelectorAll('[data-small]').forEach(b=>b.onclick=()=>{smallKey=b.dataset.small;document.querySelectorAll('[data-small]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawB();});
+drawB();
+
+// ---------- Part C: share cards as standalone SVG (fonts: system stacks, so the PNG renders the same anywhere) ----------
+const SYM=document.querySelector('svg[aria-hidden] ').innerHTML;
+let cardKey='big',cardWh=85500;
+function cardData(){return cardKey==='big'?{wh:cardWh,who:'One week of Claude Code · Claude Opus 5.5',period:'3–9 Dec 2026'}:{wh:cardWh,who:'One short chat · Claude Opus 5.5',period:''};}
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function useIcon(n,x,y,s,col){return `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-${n}"/></svg>`;}
+function topRows(wh,n){return U.filter(u=>!['evCharge','evMile'].includes(u.k)).map(u=>[u,phrase(u,wh)]).filter(x=>x[1]).filter(([u])=>!u.tbs||u.k==='commute').slice(0,n);}
+const SERIF="'Source Serif 4',Georgia,'Times New Roman',serif",SANS="Inter,'Helvetica Neue',Arial,sans-serif";
+const CC={bg:'#fbfaf7',fg:'#1d2433',mut:'#626e83',pri:'#202f61',acc:'#f0a830',card:'#f6f5f1',bd:'#e8e2d9',g:{travel:'#1f5f8b',home:'#2b7f7d',kitchen:'#a8650f',screen:'#2f7a55'}};
+function wrapText(t,max){const w=t.split(' ');const lines=[];let l='';for(const x of w){if((l+' '+x).trim().length>max){lines.push(l.trim());l=x;}else l+=' '+x;}lines.push(l.trim());return lines;}
+function cardC1(d){const h=heroCar(d.wh);const rows=topRows(d.wh,4);const hl=wrapText(h.big,22);
+ return `<svg class="share" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="Share card: ${esc(h.big)}"><defs>${SYM}</defs>
+ <rect width="1080" height="1080" fill="${CC.bg}"/>
+ <text x="80" y="120" font-family="${SANS}" font-size="34" fill="${CC.mut}">${esc(d.who)}${d.period?' · '+esc(d.period):''}</text>
+ <text x="80" y="190" font-family="${SERIF}" font-size="46" font-weight="700" fill="${CC.fg}">My AI used ${esc(energy(d.wh))} of electricity</text>
+ ${useIcon('car',80,250,130,CC.g.travel)}
+ ${hl.map((l,i)=>`<text x="240" y="${300+i*78}" font-family="${SERIF}" font-size="70" font-weight="700" fill="${CC.pri}">${esc(l)}</text>`).join('')}
+ <line x1="80" x2="1000" y1="${330+hl.length*78}" y2="${330+hl.length*78}" stroke="${CC.bd}" stroke-width="3"/>
+ ${rows.map(([u,p],i)=>{const y=400+hl.length*78+i*100;return useIcon(u.i,80,y-50,64,CC.g[u.g])+`<text x="170" y="${y}" font-family="${SANS}" font-size="40" fill="${CC.fg}"><tspan font-weight="700">${esc(p.n)}</tspan> ${esc(p.t)}</text>`;}).join('')}
+ <rect x="0" y="960" width="1080" height="120" fill="${CC.pri}"/>
+ <text x="80" y="1010" font-family="${SANS}" font-size="32" font-weight="700" fill="#fff">Research Snacks · How much electricity does your AI use?</text>
+ <text x="80" y="1052" font-family="${SANS}" font-size="28" fill="#dfe5f5">researchsnacks.semanticmachines.fyi/ai-electricity</text></svg>`;}
+function cardC2(d){const h=heroCar(d.wh);const rows=topRows(d.wh,3);const hl=wrapText(h.big,15);
+ return `<svg class="share" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Share card: ${esc(h.big)}"><defs>${SYM}</defs>
+ <rect width="1200" height="630" fill="${CC.bg}"/>
+ <rect x="0" y="0" width="470" height="630" fill="${CC.card}"/>
+ ${useIcon('car',60,70,110,CC.g.travel)}
+ ${hl.map((l,i)=>`<text x="60" y="${250+i*58}" font-family="${SERIF}" font-size="48" font-weight="700" fill="${CC.pri}">${esc(l)}</text>`).join('')}
+ <text x="60" y="${290+hl.length*62}" font-family="${SANS}" font-size="30" fill="${CC.fg}">${esc(energy(d.wh))} in the data centre</text>
+ <text x="60" y="${334+hl.length*62}" font-family="${SANS}" font-size="24" fill="${CC.mut}">${esc(d.who)}</text>
+ ${d.period?`<text x="60" y="${368+hl.length*62}" font-family="${SANS}" font-size="24" fill="${CC.mut}">${esc(d.period)}</text>`:''}
+ <text x="530" y="110" font-family="${SERIF}" font-size="38" font-weight="700" fill="${CC.fg}">That is also</text>
+ ${rows.map(([u,p],i)=>{const y=200+i*110;return useIcon(u.i,530,y-46,60,CC.g[u.g])+`<text x="612" y="${y-8}" font-family="${SANS}" font-size="44" font-weight="700" fill="${CC.fg}">${esc(p.n)}</text><text x="612" y="${y+28}" font-family="${SANS}" font-size="28" fill="${CC.mut}">${esc(p.t)}</text>`;}).join('')}
+ <text x="530" y="580" font-family="${SANS}" font-size="26" font-weight="700" fill="${CC.pri}">Research Snacks</text>
+ <text x="1140" y="580" text-anchor="end" font-family="${SANS}" font-size="24" fill="${CC.mut}">researchsnacks…/ai-electricity</text></svg>`;}
+function cardC3(d){const t=teaToast(d.wh),st=streamScones(d.wh);const h=heroCar(d.wh);
+ return `<svg class="share" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="Share card: ${esc(t.n+' '+t.t)}"><defs>${SYM}</defs>
+ <rect width="1080" height="1080" fill="${CC.bg}"/>
+ <text x="80" y="120" font-family="${SANS}" font-size="34" fill="${CC.mut}">${esc(d.who)}${d.period?' · '+esc(d.period):''}</text>
+ <text x="80" y="190" font-family="${SERIF}" font-size="46" font-weight="700" fill="${CC.fg}">My AI used ${esc(energy(d.wh))} of electricity. That is</text>
+ <rect x="80" y="240" width="445" height="470" rx="28" fill="#f7ecda"/><rect x="555" y="240" width="445" height="470" rx="28" fill="#e6f1ea"/>
+ ${useIcon('coffee',190,280,100,CC.g.kitchen)}${useIcon('sandwich',310,280,100,CC.g.kitchen)}
+ ${useIcon('tv',665,280,100,CC.g.screen)}${useIcon('cookie',785,280,100,CC.g.screen)}
+ <text x="302" y="450" text-anchor="middle" font-family="${SERIF}" font-size="44" font-weight="700" fill="${CC.fg}">Tea and toast</text>
+ <text x="777" y="450" text-anchor="middle" font-family="${SERIF}" font-size="44" font-weight="700" fill="${CC.fg}">Stream and scones</text>
+ <text x="302" y="570" text-anchor="middle" font-family="${SERIF}" font-size="96" font-weight="700" fill="${CC.pri}">${esc(t.n)}</text>
+ <text x="777" y="570" text-anchor="middle" font-family="${SERIF}" font-size="96" font-weight="700" fill="${CC.pri}">${esc(st.n)}</text>
+ ${wrapText(t.t,22).map((l,i)=>`<text x="302" y="${630+i*40}" text-anchor="middle" font-family="${SANS}" font-size="32" fill="${CC.mut}">${esc(l)}</text>`).join('')}
+ ${wrapText(st.t,22).map((l,i)=>`<text x="777" y="${630+i*40}" text-anchor="middle" font-family="${SANS}" font-size="32" fill="${CC.mut}">${esc(l)}</text>`).join('')}
+ ${useIcon('car',80,770,70,CC.g.travel)}<text x="175" y="820" font-family="${SANS}" font-size="38" fill="${CC.fg}">or ${esc(h.big.replace(/^Drives/,'driving'))}</text>
+ <rect x="0" y="960" width="1080" height="120" fill="${CC.pri}"/>
+ <text x="80" y="1010" font-family="${SANS}" font-size="32" font-weight="700" fill="#fff">Research Snacks · How much electricity does your AI use?</text>
+ <text x="80" y="1052" font-family="${SANS}" font-size="28" fill="#dfe5f5">researchsnacks.semanticmachines.fyi/ai-electricity</text></svg>`;}
+function drawC(){const d=cardData();document.querySelector('[data-card-host="C1"]').innerHTML=cardC1(d);document.querySelector('[data-card-host="C2"]').innerHTML=cardC2(d);document.querySelector('[data-card-host="C3"]').innerHTML=cardC3(d);}
+function cardScen(){const host=document.querySelector('[data-card-scen]');const [lo,c,hi]=cardKey==='big'?BIGR:(()=>{const [cc,l,h]=compute({...newState(),mode:'chats',chats:1,chatKind:'short'});return [l,cc,h];})();
+ host.replaceChildren(scenSlider(lo,c,hi,wh=>{cardWh=wh;drawC();}));}
+document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{cardKey=b.dataset.card;document.querySelectorAll('[data-card]').forEach(x=>x.setAttribute('aria-pressed',x===b));cardScen();});
+cardScen();
+// Download: inline the referenced symbols (an SVG loaded as an image cannot see the page), draw to canvas, save PNG. No upload.
+document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{const k=b.dataset.dl;const svg=document.querySelector(`[data-card-host="${k}"] svg`);
+ const src=new XMLSerializer().serializeToString(svg);const [w,h]=k==='C2'?[1200,630]:[1080,1080];
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+  c.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`ai-electricity-${{C1:'square',C2:'wide',C3:'tea-and-toast'}[k]}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);},'image/png');};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);});
+</script>
+</body>
+</html>
