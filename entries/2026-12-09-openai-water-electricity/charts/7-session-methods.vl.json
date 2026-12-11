@@ -1,0 +1,85 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "One $11.63 agent session, four ways",
+  "subtitle": "Electricity for one Claude Opus 5.5 coding session of 93 calls, Wh."
+ },
+ "height": 200,
+ "mark": {
+  "type": "bar"
+ },
+ "encoding": {
+  "y": {
+   "field": "method",
+   "type": "nominal",
+   "sort": [
+    "Output price only",
+    "By token type (council rates)",
+    "Flat 45 Wh per dollar (Anthropic)",
+    "Flat 99.5 Wh per dollar (first estimate)"
+   ],
+   "title": null
+  },
+  "x": {
+   "field": "wh",
+   "type": "quantitative",
+   "title": "Watt-hours"
+  },
+  "color": {
+   "field": "method",
+   "type": "nominal",
+   "legend": null,
+   "scale": {
+    "domain": [
+     "Output price only",
+     "By token type (council rates)",
+     "Flat 45 Wh per dollar (Anthropic)",
+     "Flat 99.5 Wh per dollar (first estimate)"
+    ],
+    "range": [
+     "#a9a8a2",
+     "#2e8b57",
+     "#e3b341",
+     "#eb6834"
+    ]
+   }
+  },
+  "tooltip": [
+   {
+    "field": "method"
+   },
+   {
+    "field": "wh",
+    "title": "Wh"
+   }
+  ]
+ },
+ "data": {
+  "url": "charts/7-session-methods.csv"
+ }
+}

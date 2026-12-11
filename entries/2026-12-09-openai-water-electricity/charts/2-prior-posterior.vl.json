@@ -1,0 +1,104 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "width": "container",
+ "config": {
+  "font": "Inter, system-ui, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#52514e",
+   "titleColor": "#52514e",
+   "gridColor": "#e4e3df",
+   "domainColor": "#e4e3df"
+  },
+  "legend": {
+   "orient": "top",
+   "title": null,
+   "labelFontSize": 13,
+   "symbolSize": 160
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 17,
+   "subtitleColor": "#52514e",
+   "subtitleFontSize": 13
+  }
+ },
+ "title": {
+  "text": "First estimate: OpenAI's measurements narrow it without moving it",
+  "subtitle": "Electricity per US dollar of API spend (kWh, log scale): share of model draws before and after calibration."
+ },
+ "height": 300,
+ "layer": [
+  {
+   "mark": {
+    "type": "area",
+    "interpolate": "step",
+    "opacity": 0.6
+   },
+   "encoding": {
+    "x": {
+     "field": "kwh_per_usd",
+     "type": "quantitative",
+     "scale": {
+      "type": "log",
+      "domain": [
+       0.006,
+       1.6
+      ]
+     },
+     "title": "kWh per US dollar of API spend"
+    },
+    "y": {
+     "field": "share_of_draws_pct",
+     "type": "quantitative",
+     "stack": null,
+     "title": "Share of model draws, %"
+    },
+    "color": {
+     "field": "distribution",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "Before calibration (prior)",
+       "After calibration (posterior)"
+      ],
+      "range": [
+       "#a9a8a2",
+       "#2a78d6"
+      ]
+     }
+    },
+    "tooltip": [
+     {
+      "field": "distribution"
+     },
+     {
+      "field": "kwh_per_usd",
+      "title": "kWh per $"
+     },
+     {
+      "field": "share_of_draws_pct",
+      "title": "% of draws"
+     }
+    ]
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "color": "#eb6834",
+    "strokeWidth": 2.5
+   },
+   "encoding": {
+    "x": {
+     "datum": 0.211
+    }
+   }
+  }
+ ],
+ "data": {
+  "url": "charts/2-prior-posterior.csv"
+ }
+}

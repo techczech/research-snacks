@@ -1,0 +1,22 @@
+quantity,member,round,central,p05,p95
+Wh per dollar of API spend,GPT-6.2 Astra,Round 1,70.0,20.0,220.0
+Wh per dollar of API spend,Gemini 4 Carbon,Round 1,73.0,34.0,160.0
+Wh per dollar of API spend,Claude Fable 5.2,Round 1,50.0,20.0,130.0
+Wh per dollar of API spend,GPT-6.2 Astra,Round 2,65.0,25.0,160.0
+Wh per dollar of API spend,Gemini 4 Carbon,Round 2,65.0,24.0,175.0
+Wh per dollar of API spend,Claude Fable 5.2,Round 2,60.0,22.0,160.0
+Wh per dollar of API spend,Adopted,Adopted,65.0,22.0,170.0
+"Claude Opus 5.5, kWh per million output tokens",GPT-6.2 Astra,Round 1,1.2,0.3,4.8
+"Claude Opus 5.5, kWh per million output tokens",Gemini 4 Carbon,Round 1,1.6,0.6,4.3
+"Claude Opus 5.5, kWh per million output tokens",Claude Fable 5.2,Round 1,1.0,0.25,3.5
+"Claude Opus 5.5, kWh per million output tokens",GPT-6.2 Astra,Round 2,1.2,0.3,4.8
+"Claude Opus 5.5, kWh per million output tokens",Gemini 4 Carbon,Round 2,1.4,0.42,4.6
+"Claude Opus 5.5, kWh per million output tokens",Claude Fable 5.2,Round 2,1.1,0.4,3.0
+"Claude Opus 5.5, kWh per million output tokens",Adopted,Adopted,1.2,0.35,4.5
+"The 93-call Opus 5.5 session, kWh",GPT-6.2 Astra,Round 1,0.32,0.065,1.6
+"The 93-call Opus 5.5 session, kWh",Gemini 4 Carbon,Round 1,0.59,0.22,1.61
+"The 93-call Opus 5.5 session, kWh",Claude Fable 5.2,Round 1,0.28,0.08,1.0
+"The 93-call Opus 5.5 session, kWh",GPT-6.2 Astra,Round 2,0.44,0.11,1.75
+"The 93-call Opus 5.5 session, kWh",Gemini 4 Carbon,Round 2,0.51,0.15,1.7
+"The 93-call Opus 5.5 session, kWh",Claude Fable 5.2,Round 2,0.32,0.1,1.05
+"The 93-call Opus 5.5 session, kWh",Adopted,Adopted,0.4,0.1,1.5
