@@ -298,5 +298,12 @@
     "code/charts.py": "snacks/2026-12-09-search-smuggling/code/charts.py",
     "code/export_counts.py": "snacks/2026-12-09-search-smuggling/code/export_counts.py",
     "code/reproduce.py": "snacks/2026-12-09-search-smuggling/code/reproduce.py"
+  },
+  "2026-12-10-ai-electricity-calculator": {
+    "data/claude-code-week-aggregates.json": "snacks/2026-12-10-ai-electricity-calculator/data/claude-code-week-aggregates.json",
+    "data/subscription-multipliers.csv": "snacks/2026-12-10-ai-electricity-calculator/data/subscription-multipliers.csv",
+    "data/subscription-sources.csv": "snacks/2026-12-10-ai-electricity-calculator/data/subscription-sources.csv",
+    "code/claude_code_week.py": "snacks/2026-12-10-ai-electricity-calculator/code/claude_code_week.py",
+    "code/reproduce.py": "snacks/2026-12-10-ai-electricity-calculator/code/reproduce.py"
   }
 }
