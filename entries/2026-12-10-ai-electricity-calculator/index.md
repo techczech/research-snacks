@@ -2,9 +2,10 @@
 id: 2026-12-10-ai-electricity-calculator
 title: "How much electricity does your AI use? Ask your agent"
 date: 2026-12-10
+shortlink: rs-6svb
 author: Dominik Lukeš
 kind: tool
-time_taken: "About 1 hour 20 minutes of agent work over two sittings (UK time, GMT): the method, the log test and a design mock-up from 22:48 on 10 December to 00:04 on 11 December, then the full build from 01:41 on 11 December, after Dominik approved the mock-up at 01:40."
+time_taken: "About 1 hour 20 minutes of agent work over two sittings, plus about 25 minutes for the embed view and release (UK time, GMT): the method, the log test and a design mock-up from 22:48 on 10 December to 00:04 on 11 December, then the full build from 01:41 on 11 December, after Dominik approved the mock-up at 01:40, and the embed view and release from 09:19."
 human_time: "An estimated 15 minutes of Dominik's time: the request, the unit names, the review of the mock-up and the changes he asked for (an estimate, not measured)."
 tools: ["Claude Code (Claude Opus 5.5: method, log test, calculator, page)", "Claude Haiku 5.5 (source retrieval; cold reader)", "Web search and source retrieval", "Python (log counts and tables)", "Vega-Lite and vl-convert (chart)"]
 data_sources: ["One week of Dominik's Claude Code usage counts (aggregates only)", "Published estimates of what Claude and ChatGPT subscriptions are worth in API dollars (11 December 2026)", "Electricity-per-dollar rates from the Research Snacks electricity estimate (10 December 2026)", "UK Tea & Infusions Association, National Energy Action, IEA, Which? and Bosch figures for the everyday units"]
@@ -67,6 +68,12 @@ The agent asks three things before it starts: which period (the prompt suggests 
 This is the report the method produced for Dominik's week. Every energy figure in it is also given in mugs of tea and minutes or hours of streaming.
 
 [Open the example report full-page](/tools/ai-electricity-report-example/ "Embed interactive tool")
+
+### The quick calculator
+
+For people without logs to hand, the calculator does the same arithmetic with typical numbers: one chat, an hour of a coding agent, a token bill, an API bill or a subscription. Other sites can embed it; the code to copy is under "Embed this calculator on your site" on [the calculator page](https://researchsnacks.semanticmachines.fyi/ai-electricity/#embed).
+
+[Open the AI electricity calculator](/ai-electricity/embed/ "Embed interactive tool")
 
 ## What one week of agent work used
 
@@ -200,6 +207,9 @@ All times UK (GMT).
 | 01:50–02:00 | This entry and the data package were written and a first preview deployed. |
 | 02:00–02:03 | A fresh Claude Haiku 5.5 reader read the entry and the tool page cold and listed undefined terms, unexplained steps and mismatches between the two pages. |
 | 02:05–02:25 | The coordinating session set the cache-write rule for electricity (above) and passed on Dominik's request for larger household units. The week was rerun with the rule, the units were sourced (NEA, Bosch, Which?, IEA; the Energy Saving Trust pages refused automated access). At 02:08 Dominik dropped a unit for a day of a UK home's electricity (Ofgem's typical figure leaves out heating, which most UK homes do with gas) and asked for a full electric-car charge instead. The cold reader's points were fixed. |
+| 02:26 | The full build was deployed to a branch preview for Dominik. |
+| 09:18 | Dominik approved publication and asked that the calculator be embeddable on other sites. |
+| From 09:19 | Claude Opus 5.5 made a view of the calculator without the site's header and footer for other sites to frame, opened the whole site to framing, added the embed code to the calculator page, minted the short link and released the snack and its data package. |
 
 ### Data and method
 
@@ -211,13 +221,13 @@ The Gemini CLI field names come from Google's source code and API documentation,
 
 ### Models, tools and tokens
 
-Claude Opus 5.5 wrote the method, ran the log test, searched for the plan values and built the page; Claude Haiku 5.5 helpers opened sources, and a fresh Claude Haiku 5.5 reader did the cold read. The instances are the two Claude Code sessions that built this snack, with their helpers; the coordinating session is not counted, because it ran several projects at once and its calls cannot be split by task.
+Claude Opus 5.5 wrote the method, ran the log test, searched for the plan values, built the page and its embed view; Claude Haiku 5.5 helpers opened sources, and a fresh Claude Haiku 5.5 reader did the cold read. The instances are the three Claude Code sessions that built and released this snack, with their helpers (the release session is counted up to the build that went live); the coordinating session is not counted, because it ran several projects at once and its calls cannot be split by task.
 
 | Agent | Harness | Model | Calls | Input (uncached) | Cached read | Cache write | Reasoning | Output | Total |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | AI electricity calculator ▸ Build: agent-first method and mock-up | Claude Code | claude-opus-5-5 | 47 | 96 | 6,858,493 | 156,762 | 10,618 | 47,840 | 7,063,191 |
 | Check everyday-unit sources | Claude Code | claude-haiku-5-5 | 3 | 6 | 83,994 | 81,720 | 1,518 | 3,989 | 169,709 |
-| AI electricity calculator ▸ Build: subscriptions, units, full build | Claude Code | claude-opus-5-5 | 96 | 196 | 20,459,415 | 292,829 | 27,998 | 121,487 | 20,873,927 |
+| AI electricity calculator ▸ Build: subscriptions, units, full build | Claude Code | claude-opus-5-5 | 125 | 258 | 30,130,775 | 319,385 | 30,137 | 136,531 | 30,586,949 |
 | Fetch washing machine kWh sources | Claude Code | claude-haiku-5-5 | 2 | 4 | 6,420 | 35,750 | 442 | 1,414 | 43,588 |
 | Fetch UK household unit sources | Claude Code | claude-haiku-5-5 | 3 | 6 | 74,641 | 90,936 | 1,043 | 3,176 | 168,759 |
 | Fetch Gemini CLI docs | Claude Code | claude-haiku-5-5 | 3 | 6 | 64,628 | 58,442 | 2,644 | 5,173 | 128,249 |
@@ -226,8 +236,9 @@ Claude Opus 5.5 wrote the method, ran the log test, searched for the plan values
 | Fetch Claude sub value pages | Claude Code | claude-haiku-5-5 | 3 | 6 | 49,953 | 54,276 | 3,789 | 7,966 | 112,201 |
 | Cold read of calculator snack | Claude Code | claude-haiku-5-5 | 2 | 4 | 5,635 | 34,424 | 16,542 | 19,667 | 59,730 |
 | Verify IEA battery size figure | Claude Code | claude-haiku-5-5 | 2 | 4 | 6,349 | 22,790 | 556 | 1,219 | 30,362 |
-| **Subtotal claude-opus-5-5** |  | **claude-opus-5-5** | **143** | **292** | **27,317,908** | **449,591** | **38,616** | **169,327** | **27,937,118** |
+| AI electricity calculator ▸ Build: embed and go-live | Claude Code | claude-opus-5-5 | 65 | 134 | 8,234,974 | 163,193 | 6,320 | 26,361 | 8,424,662 |
+| **Subtotal claude-opus-5-5** |  | **claude-opus-5-5** | **237** | **488** | **45,224,242** | **639,340** | **47,075** | **210,732** | **46,074,802** |
 | **Subtotal claude-haiku-5-5** |  | **claude-haiku-5-5** | **24** | **48** | **353,751** | **458,261** | **32,182** | **54,058** | **866,118** |
-| **Total** |  |  | **167** | **340** | **27,671,659** | **907,852** | **70,798** | **223,385** | **28,803,236** |
+| **Total** |  |  | **261** | **536** | **45,577,993** | **1,097,601** | **79,257** | **264,790** | **46,940,920** |
 
 Input (uncached) excludes cached reads and cache writes. Total = input (uncached) + cached read + cache write + output. Reasoning is part of Output and is not added again. Totals add recorded values only.

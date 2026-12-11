@@ -159,8 +159,7 @@ A slice of toast uses about the same as a mug of tea: about 20 Wh. A toaster dra
 
 **How this was calculated.** From `expected/everyday-equivalents.csv`: each figure in Wh divided by 26 Wh per mug of tea, and by 1.28 Wh per minute of streaming (the IEA's 77 Wh an hour divided by 60). The query figures are OpenAI's measured ones; the dollar, the million output tokens, the agent call and the session are the council's adopted figures.
 
-A companion calculator, to follow, turns a chat count, agent hours or a token bill into these units.
-<!-- TODO: link to the calculator snack once its path is fixed -->
+The [AI electricity calculator](https://researchsnacks.semanticmachines.fyi/ai-electricity/) turns a chat count, agent hours, a token bill, an API bill or a subscription into these units, and gives your AI agent a method to work it out from your own usage records ([how it was built](https://researchsnacks.semanticmachines.fyi/2026-12-10-ai-electricity-calculator/)).
 
 ## How the estimate was reached
 

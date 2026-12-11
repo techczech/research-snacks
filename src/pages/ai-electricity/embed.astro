@@ -1,0 +1,48 @@
+---
+// Chrome-free view of the illustration calculator for <iframe> embedding on other sites (Dominik, 11 Dec 2026).
+// Framing from any origin is allowed site-wide (see scripts/assets/_headers). Links open in a new tab.
+// Height: posts {type:'research-snack:tool-height', height} to the parent on load and resize, and answers
+// 'research-snack:measure-tool' (the protocol of the site's own .tool-embed frames). ?theme=light|dark forces a theme.
+import AieCalculator from '../../components/AieCalculator.astro';
+import { themePrepaint } from '../../scripts/kit/theme';
+import { BASE, cssVersion } from '../../lib/content';
+const full = `${BASE}/ai-electricity/`;
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="color-scheme" content="light dark" />
+  <title>AI electricity calculator (embed) · Research Snacks</title>
+  <meta name="description" content="Estimate the data-centre electricity of a chat, an hour of a coding agent, an API bill or a subscription, in mugs of tea and minutes of streaming." />
+  <link rel="canonical" href={full} />
+  <base target="_blank" />
+  <script is:inline set:html={themePrepaint()}></script>
+  <script is:inline>(function(){var t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="stylesheet" href={`/style.css?v=${cssVersion}`} />
+  <link rel="stylesheet" href="/house.css" />
+  <link rel="stylesheet" href="/compact.css" />
+</head>
+<body class="aie-embed">
+  <main class="aie">
+    <h1 class="aie-embed-title">How much electricity does your AI use?</h1>
+    <AieCalculator plansHref={`${full}#plans`} plansLabel="table on the full page" />
+    <p class="aie-small aie-attrib"><a href={full} rel="noopener">AI electricity calculator</a> by Dominik Lukeš, <a href={BASE + '/'} rel="noopener">Research Snacks</a> (CC BY 4.0). An illustration with typical numbers; <a href={full} rel="noopener">ask your own AI agent</a> for an estimate from your own usage records. Sources and method on the full page.</p>
+  </main>
+  <style is:global>
+  html,body.aie-embed{background:var(--bg);margin:0}
+  .aie-embed .aie{max-width:none;padding:12px 14px 8px;margin:0}
+  .aie-embed .aie-embed-title{font-size:1.25rem;margin:0 0 12px}
+  .aie-embed .aie-attrib{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--bd)}
+  </style>
+  <script>
+  // Tell the parent page how tall the content is, so a listening host can size the frame.
+  const post = () => parent !== window && parent.postMessage({type:'research-snack:tool-height', height:Math.ceil(document.documentElement.scrollHeight)}, '*');
+  new ResizeObserver(post).observe(document.body);
+  addEventListener('load', post);
+  addEventListener('message', ({data}) => {
+    if (data === 'research-snack:measure-tool') post();
+    if (data?.type === 'research-snack:tool-viewport' && (data.theme === 'light' || data.theme === 'dark') && !new URLSearchParams(location.search).get('theme')) document.documentElement.setAttribute('data-theme', data.theme);
+  });
+  </script>
+</body>
+</html>

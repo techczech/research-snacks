@@ -11,3 +11,8 @@
 
 /*.md
   Content-Type: text/markdown; charset=utf-8
+
+# Any site may frame any page (Dominik, 11 Dec 2026: the AI electricity calculator, its embed view and its snack
+# must work in an <iframe>). A public static site with no logins or forms that change anything, so it is opened site-wide.
+/*
+  Content-Security-Policy: frame-ancestors *
