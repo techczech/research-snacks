@@ -205,7 +205,10 @@ export function entryHTML(x: Entry): string {
         // /ai-electricity/embed/ is an Astro page (src/pages/ai-electricity/embed.astro), not a bundled tool.
         const page = path === '/ai-electricity/embed/';
         if (!existsSync(page ? join(ROOT, 'src/pages/ai-electricity/embed.astro') : join(ROOT, 'scripts/assets', path, 'index.html'))) throw new Error(`${x.id}: missing bundled tool ${path}`);
-        return `${link}<iframe class="tool-embed" title="${label.replace(/^Open the /, '').replace(/ full-page$/, '')}" src="${path}${page ? '' : '?embed=1'}" loading="lazy" ${path === '/tools/medicine-training-routes/' ? ' allow="clipboard-write"' : ''} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox${path === '/tools/medicine-training-routes/' ? ' allow-downloads' : ''}"></iframe>`;
+        const title = label.replace(/^Open the /, '').replace(/ full-page$/, '');
+        // Our own Astro page loads module scripts from /_astro/, which an opaque-origin (sandboxed) frame cannot fetch without CORS.
+        if (page) return `${link}<iframe class="tool-embed" title="${title}" src="${path}" loading="lazy"></iframe>`;
+        return `${link}<iframe class="tool-embed" title="${title}" src="${path}?embed=1" loading="lazy" ${path === '/tools/medicine-training-routes/' ? ' allow="clipboard-write"' : ''} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox${path === '/tools/medicine-training-routes/' ? ' allow-downloads' : ''}"></iframe>`;
       });
   }
   const making = split ? rendered.slice(split.index+split[0].length) : '';

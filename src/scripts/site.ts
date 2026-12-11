@@ -23,7 +23,8 @@ if (toolFrames.length) {
       theme:document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')},'*');
   };
   window.addEventListener('message', ({origin, source, data}) => {
-    if (origin !== 'null' || data?.type !== 'research-snack:tool-height'
+    // Bundled tools are sandboxed (origin 'null'); /ai-electricity/embed/ is a same-origin page.
+    if ((origin !== 'null' && origin !== location.origin) || data?.type !== 'research-snack:tool-height'
         || !Number.isInteger(data.height) || data.height < 1 || data.height > 100_000) return;
     const frame = toolFrames.find(tool => tool.contentWindow === source);
     if (frame) {frame.style.height = `${data.height + frame.offsetHeight - frame.clientHeight}px`;sendViewport(frame);}

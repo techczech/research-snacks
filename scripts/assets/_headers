@@ -16,3 +16,7 @@
 # must work in an <iframe>). A public static site with no logins or forms that change anything, so it is opened site-wide.
 /*
   Content-Security-Policy: frame-ancestors *
+
+# Static scripts and styles may be fetched by frames with an opaque origin (an embedder that sandboxes the calculator).
+/_astro/*
+  Access-Control-Allow-Origin: *
