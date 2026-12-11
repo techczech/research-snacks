@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI electricity: one week of Claude Code use, December 2026</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d2433;--mut:#5c6678;--card:#f2f1ec;--bd:#e3ddd2;--c1:#1f5f8b;--c2:#3e9c9a;--c3:#e0a030;--c4:#8b95a7;--accent:#1f5f8b}
+@media (prefers-color-scheme:dark){:root{--bg:#14171f;--fg:#e6e8ee;--mut:#a0a9ba;--card:#1d2230;--bd:#2e3547;--c1:#5ea8dc;--c2:#5cc2bf;--c3:#f0b44a;--c4:#8b95a7;--accent:#7fb6e6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+.kicker{color:var(--mut);font-size:.9rem;margin:0}
+.big{font-size:clamp(2.4rem,9vw,3.6rem);font-weight:750;line-height:1.05;margin:.2em 0 .1em;color:var(--accent)}
+.sub{font-size:1.15rem;margin:0 0 1.2em}
+h2{font-size:1.1rem;margin:1.8em 0 .5em}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px}
+svg text{fill:var(--fg);font:13px system-ui,sans-serif}
+svg .mut{fill:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;padding:0;list-style:none;font-size:.9rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ladder{list-style:none;margin:0;padding:0}
+.ladder li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.ladder li:last-child{border-bottom:0}
+.ladder b{font-variant-numeric:tabular-nums;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.how{font-size:.92rem;color:var(--mut)}
+.how b{color:var(--fg)}
+.say{font-size:1.05rem}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">One week of Dominik's Claude Code use in December 2026 · example report written by an agent from usage counts</p>
+<p class="big">≈ 3,400 mugs of tea</p>
+<p class="sub">86 kWh in the data centre (27 to 260 kWh) · about 1,100 hours of streaming</p>
+
+<p class="say">In one week, Claude Code agents made 31,945 calls over 136 agent hours (68 hours of wall-clock time, with agents often running side by side). At list prices that work would cost $3,392. It took about 86 kWh in the data centre, with a 90% range of 27 to 260 kWh: about 3,400 mugs of tea (1,100 to 10,400), or 1,100 hours of streaming (350 to 3,330). Most of it came from re-reading and writing cached context, not from writing answers.</p>
+
+<h2>How sure is this?</h2>
+<div class="panel">
+<svg viewBox="0 0 640 86" width="100%" role="img" aria-label="Range: low 27 kWh, central 86 kWh, high 260 kWh, on a log scale from 10 to 1,000 kWh">
+ <line x1="20" y1="40" x2="620" y2="40" stroke="var(--bd)" stroke-width="10" stroke-linecap="round"/>
+ <line x1="151" y1="40" x2="444" y2="40" stroke="var(--c2)" stroke-width="10" stroke-linecap="round"/>
+ <circle cx="300" cy="40" r="11" fill="var(--c1)" stroke="var(--bg)" stroke-width="3"/>
+ <text x="151" y="70" text-anchor="middle">27</text><text x="300" y="22" text-anchor="middle" font-weight="700">86 kWh</text><text x="444" y="70" text-anchor="middle">260</text>
+ <text x="20" y="70" class="mut">10</text><text x="620" y="70" text-anchor="end" class="mut">1,000 kWh</text>
+</svg>
+<p class="how">Log scale. The band is the 90% interval from the electricity-per-dollar rates; the dot is the central estimate.</p>
+</div>
+
+<h2>Where it went</h2>
+<div class="panel">
+<svg viewBox="0 0 640 48" width="100%" role="img" aria-label="Cache read 46%, output 30%, cache write 24%, uncached input under 1%">
+ <rect x="0" y="6" width="293" height="36" fill="var(--c1)"/><rect x="293" y="6" width="151" height="36" fill="var(--c2)"/><rect x="444" y="6" width="196" height="36" fill="var(--c3)"/>
+ <text x="12" y="30" fill="#fff" style="fill:#fff">46%</text><text x="305" y="30" style="fill:#fff">24%</text><text x="456" y="30" style="fill:#1d2433">30%</text>
+</svg>
+<ul class="legend"><li><i style="background:var(--c1)"></i>Cache read 39.2 kWh</li><li><i style="background:var(--c2)"></i>Cache write 20.2 kWh</li><li><i style="background:var(--c3)"></i>Output 26.0 kWh</li><li><i style="background:var(--c4)"></i>Uncached input 0.1 kWh</li></ul>
+</div>
+
+<h2>What 86 kWh is</h2>
+<div class="panel"><ul class="ladder">
+<li><span>Mugs of tea (25 Wh)</span><b>3,421</b></li>
+<li><span>Hours of streaming video (1.3 Wh a minute)</span><b>1,096</b></li>
+<li><span>Washing-machine loads at 40 °C (1 kWh)</span><b>86</b></li>
+<li><span>Hours of a 2 kW electric heater</span><b>43</b></li>
+<li><span>Miles in an electric car (3.19 miles per kWh)</span><b>273</b></li>
+<li><span>Full charges of an electric car (70 kWh)</span><b>1.2</b></li>
+<li><span>Slices of toast (20 Wh)</span><b>4,276</b></li>
+<li><span>Minutes of microwave (17 Wh)</span><b>5,031</b></li>
+<li><span>Minutes of electric shower (150 Wh)</span><b>570</b></li>
+<li><span>Hours of an LED bulb (10 Wh)</span><b>8,552</b></li>
+</ul></div>
+
+<h2>Per day, hour and call</h2>
+<div class="tw"><table>
+<thead><tr><th></th><th class="n">Central</th><th class="n">Range</th><th class="n">Mugs of tea</th><th class="n">Streaming</th></tr></thead>
+<tbody>
+<tr><td>Per day</td><td class="n">12.2 kWh</td><td class="n">3.9–37</td><td class="n">489</td><td class="n">157 h</td></tr>
+<tr><td>Per agent hour</td><td class="n">629 Wh</td><td class="n">201–1,910</td><td class="n">25</td><td class="n">8.1 h</td></tr>
+<tr><td>Per call</td><td class="n">2.7 Wh</td><td class="n">0.9–8.1</td><td class="n">0.11</td><td class="n">2.1 min</td></tr>
+</tbody></table></div>
+<p class="how">235 calls per agent hour (136 agent hours); 473 calls per wall-clock hour (68 hours).</p>
+
+<h2>By token type</h2>
+<div class="tw"><table>
+<thead><tr><th>Type</th><th class="n">Tokens (m)</th><th class="n">List price</th><th class="n">kWh</th><th class="n">Mugs of tea</th><th class="n">Streaming</th></tr></thead>
+<tbody>
+<tr><td>Cache read</td><td class="n">5,201</td><td class="n">$1,960.06</td><td class="n">39.2</td><td class="n">1,568</td><td class="n">503 h</td></tr>
+<tr><td>Cache write</td><td class="n">135.0</td><td class="n">$956.92</td><td class="n">20.2</td><td class="n">809</td><td class="n">259 h</td></tr>
+<tr><td>Output</td><td class="n">26.5</td><td class="n">$473.03</td><td class="n">26.0</td><td class="n">1,041</td><td class="n">334 h</td></tr>
+<tr><td>Uncached input</td><td class="n">0.5</td><td class="n">$2.06</td><td class="n">0.1</td><td class="n">3</td><td class="n">1 h</td></tr>
+<tr><td><b>Total</b></td><td class="n"></td><td class="n"><b>$3,392.08</b></td><td class="n"><b>85.5</b></td><td class="n"><b>3,421</b></td><td class="n"><b>1,096 h</b></td></tr>
+</tbody></table></div>
+
+<h2>By model</h2>
+<div class="tw"><table>
+<thead><tr><th>Model</th><th class="n">Calls</th><th class="n">List price</th><th class="n">kWh</th><th class="n">Mugs of tea</th><th class="n">Streaming</th></tr></thead>
+<tbody>
+<tr><td>Claude Opus 5.5</td><td class="n">25,559</td><td class="n">$2,837.17</td><td class="n">70.7</td><td class="n">2,827</td><td class="n">906 h</td></tr>
+<tr><td>Claude Sonnet 5.5</td><td class="n">5,392</td><td class="n">$332.90</td><td class="n">9.2</td><td class="n">368</td><td class="n">118 h</td></tr>
+<tr><td>Claude Fable 5.2</td><td class="n">646</td><td class="n">$221.04</td><td class="n">5.6</td><td class="n">225</td><td class="n">72 h</td></tr>
+<tr><td>Claude Haiku 5.5</td><td class="n">348</td><td class="n">$0.96</td><td class="n">0.03</td><td class="n">1</td><td class="n">0.4 h</td></tr>
+</tbody></table></div>
+
+<h2>How this was calculated</h2>
+<p class="how"><b>How this was calculated.</b> The agent read the usage counts (model, time, token counts) from Claude Code session logs for the 7 days to 10 December 2026, 22:50 UK time, without opening any message text. Each response was counted once. Tokens were priced at Anthropic list prices of 10 December 2026 (cache read 0.1× input; cache write 1.25× or 2× input for the 5-minute or 1-hour cache; for electricity every cache write counts at 1.25×, because the 1-hour premium pays for storage time, not computing) and converted with the Research Snacks rates for Anthropic: 55 Wh per output dollar, 38 per input dollar, 33 per cache-write dollar and 20 per cache-read dollar, with 90% intervals. Active time counts gaps of 5 minutes or less between calls in each session. Electricity is counted from tokens processed, so time agents spend waiting on tools adds nothing. The figures count data-centre electricity only; the household units count the appliance only. Not counted: Codex, Gemini and chat-app use. Method: researchsnacks.semanticmachines.fyi/ai-electricity/method.md</p>
+</main>
+</body>
+</html>

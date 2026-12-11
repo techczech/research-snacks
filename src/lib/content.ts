@@ -200,10 +200,12 @@ export function entryHTML(x: Entry): string {
   }
   if (isTool) {
     // Only an explicitly marked link to a bundled tool can become an iframe.
-    argument = argument.replace(/(<p><a href="(\/tools\/[a-z0-9-]+\/)" title="Embed interactive tool">([^<>]+)<\/a><\/p>)/g,
+    argument = argument.replace(/(<p><a href="(\/tools\/[a-z0-9-]+\/|\/ai-electricity\/embed\/)" title="Embed interactive tool">([^<>]+)<\/a><\/p>)/g,
       (link, _, path: string, label: string) => {
-        if (!existsSync(join(ROOT, 'scripts/assets', path, 'index.html'))) throw new Error(`${x.id}: missing bundled tool ${path}`);
-        return `${link}<iframe class="tool-embed" title="${label.replace(/^Open the /, '').replace(/ full-page$/, '')}" src="${path}?embed=1" loading="lazy" ${path === '/tools/medicine-training-routes/' ? ' allow="clipboard-write"' : ''} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox${path === '/tools/medicine-training-routes/' ? ' allow-downloads' : ''}"></iframe>`;
+        // /ai-electricity/embed/ is an Astro page (src/pages/ai-electricity/embed.astro), not a bundled tool.
+        const page = path === '/ai-electricity/embed/';
+        if (!existsSync(page ? join(ROOT, 'src/pages/ai-electricity/embed.astro') : join(ROOT, 'scripts/assets', path, 'index.html'))) throw new Error(`${x.id}: missing bundled tool ${path}`);
+        return `${link}<iframe class="tool-embed" title="${label.replace(/^Open the /, '').replace(/ full-page$/, '')}" src="${path}${page ? '' : '?embed=1'}" loading="lazy" ${path === '/tools/medicine-training-routes/' ? ' allow="clipboard-write"' : ''} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox${path === '/tools/medicine-training-routes/' ? ' allow-downloads' : ''}"></iframe>`;
       });
   }
   const making = split ? rendered.slice(split.index+split[0].length) : '';

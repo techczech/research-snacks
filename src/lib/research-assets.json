@@ -317,5 +317,14 @@
     "code/council.py": "snacks/2026-12-09-openai-water-electricity/code/council.py",
     "code/model.py": "snacks/2026-12-09-openai-water-electricity/code/model.py",
     "code/reproduce.py": "snacks/2026-12-09-openai-water-electricity/code/reproduce.py"
+  },
+  "2026-12-10-ai-electricity-calculator": {
+    "data/claude-code-week-aggregates.json": "snacks/2026-12-10-ai-electricity-calculator/data/claude-code-week-aggregates.json",
+    "data/subscription-multipliers.csv": "snacks/2026-12-10-ai-electricity-calculator/data/subscription-multipliers.csv",
+    "data/subscription-sources.csv": "snacks/2026-12-10-ai-electricity-calculator/data/subscription-sources.csv",
+    "code/claude_code_week.py": "snacks/2026-12-10-ai-electricity-calculator/code/claude_code_week.py",
+    "code/reproduce.py": "snacks/2026-12-10-ai-electricity-calculator/code/reproduce.py",
+    "data/everyday-units.csv": "snacks/2026-12-10-ai-electricity-calculator/data/everyday-units.csv",
+    "code/chart.py": "snacks/2026-12-10-ai-electricity-calculator/code/chart.py"
   }
 }
