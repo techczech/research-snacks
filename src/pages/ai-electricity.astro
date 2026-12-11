@@ -1,6 +1,5 @@
 ---
-// Design mock-up (10 Dec 2026), awaiting Dominik's approval before the full build.
-// Standalone page, not an entry: it holds the method prompt (the main product) and an illustration calculator.
+// Approved design (Dominik, 11 Dec 2026). Standalone page, not an entry: it holds the method prompt (the main product) and an illustration calculator.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -13,7 +12,6 @@ const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
 ---
 <BaseLayout title="AI electricity calculator · Research Snacks" description="Ask your own AI agent how much electricity your AI use took, from your own usage logs, in mugs of tea and minutes of streaming." active="" cite>
 <main id="main" class="wrap aie">
- <p class="aie-mock" role="note"><b>Design mock-up.</b> Layout and wording for review; the calculator works but is not final. Unit names are provisional.</p>
  <h1>How much electricity does your AI use?</h1>
  <p class="aie-lede">Your AI agent can work it out from your own usage records. Give it the method below; it reads the token counts on your computer, prices them, converts them to electricity and draws you a one-page report.</p>
 
@@ -28,8 +26,8 @@ const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
 
  <section class="aie-card" aria-labelledby="get">
   <h2 id="get"><span class="aie-step">2</span> What you get back</h2>
-  <p>A one-page report saved in your own folder. This one is a real week: the author's Claude Code use, 3 to 10 December 2026.</p>
-  <div class="aie-frame"><iframe src="/tools/ai-electricity-report-example/" title="Example report: one week of Claude Code" loading="lazy"></iframe></div>
+  <p>A one-page report saved in your own folder. This one is real: one week of Dominik's Claude Code use in December 2026, counted from his own logs.</p>
+  <div class="aie-frame"><iframe src="/tools/ai-electricity-report-example/" title="Example report: one week of Dominik's Claude Code use" loading="lazy"></iframe></div>
   <p class="aie-small"><a href="/tools/ai-electricity-report-example/">Open the example report full-page</a></p>
  </section>
 
@@ -40,7 +38,7 @@ const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
    <div class="aie-presets" role="group" aria-label="Presets">
     <button type="button" class="aie-chip on" data-preset="chat">One chat</button>
     <button type="button" class="aie-chip" data-preset="agent">An hour of coding agent</button>
-    <button type="button" class="aie-chip" data-preset="month">A $200 month</button>
+    <button type="button" class="aie-chip" data-preset="month">A $200 subscription</button>
    </div>
    <div class="aie-calc-grid">
     <form class="aie-inputs" data-inputs onsubmit="return false">
@@ -49,26 +47,32 @@ const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
       <label class="aie-radio"><input type="radio" name="mode" value="chats" checked> Chats</label>
       <label class="aie-radio"><input type="radio" name="mode" value="hours"> Agent hours</label>
       <label class="aie-radio"><input type="radio" name="mode" value="tokens"> Token bill</label>
-      <label class="aie-radio"><input type="radio" name="mode" value="dollars"> Dollars</label>
+      <label class="aie-radio"><input type="radio" name="mode" value="dollars"> API dollars</label>
+      <label class="aie-radio"><input type="radio" name="mode" value="sub"> Subscription</label>
      </fieldset>
      <div data-show="chats"><label>Chats<input type="number" name="chats" min="0" value="1"></label>
       <div class="aie-seg" role="group" aria-label="Kind of chat"><button type="button" class="on" data-chat="typical">Typical (0.33 Wh)</button><button type="button" data-chat="average">Average (2.9 Wh)</button></div></div>
-     <div data-show="hours" hidden><label>Agent hours<input type="number" name="hours" min="0" step="0.5" value="1"></label><label>Calls per hour<input type="number" name="cph" min="1" value="235"></label><p class="aie-small">235 is one heavy user's measured rate (135 to 342 depending on what counts as a pause).</p></div>
+     <div data-show="hours" hidden><label>Agent hours<input type="number" name="hours" min="0" step="0.5" value="1"></label><label>Calls per hour<input type="number" name="cph" min="1" value="235"></label><p class="aie-small">235 calls an hour, at the average tokens per call, is what Dominik's own week measured (135 to 342, depending on how long a pause ends an hour of work).</p></div>
      <div data-show="tokens" hidden>
       <label>Cache read (millions)<input type="number" name="t_read" min="0" step="0.1" value="20.7"></label>
       <label>Cache write (millions)<input type="number" name="t_write" min="0" step="0.01" value="0.30"></label>
       <label>Uncached input (millions)<input type="number" name="t_in" min="0" step="0.01" value="0"></label>
       <label>Output (millions)<input type="number" name="t_out" min="0" step="0.01" value="0.092"></label></div>
-     <div data-show="dollars" hidden><label>Dollars<input type="number" name="usd" min="0" value="200"></label>
-      <div class="aie-seg" role="group" aria-label="What the dollars are"><button type="button" class="on" data-bill="api">API bill</button><button type="button" data-bill="sub">Subscription</button></div>
-      <div class="aie-seg" role="group" aria-label="Kind of use"><button type="button" class="on" data-profile="agent">Agent, mostly cached</button><button type="button" data-profile="chat">Chat, mostly output</button></div>
-      <p class="aie-warn" data-subwarn hidden>A subscription buys several times more tokens than the same dollars of API. This shows the minimum; ask your agent for the real figure.</p></div>
+     <div data-show="dollars" hidden><label>API bill (dollars at list price)<input type="number" name="usd" min="0" value="200"></label></div>
+     <div data-show="sub" hidden>
+      <label>Plan<select name="plan" data-plan></select></label>
+      <label>Months<input type="number" name="months" min="0" step="1" value="1"></label>
+      <label>How much of the plan's limit you use (%)<input type="number" name="util" min="0" max="100" step="5" value="80"></label>
+      <p class="aie-small">A plan gives several times its price in API use. The multipliers are published estimates (<a href="#plans">table below</a>).</p></div>
+     <div data-show="dollars sub" hidden><div class="aie-seg" role="group" aria-label="Kind of use"><button type="button" class="on" data-profile="agent">Agent, mostly cached</button><button type="button" data-profile="chat">Chat, mostly output</button></div></div>
     </form>
     <div class="aie-out" aria-live="polite">
      <p class="aie-headline" data-headline></p>
      <p class="aie-kwh" data-kwh></p>
+     <p class="aie-conv" data-conv hidden></p>
      <div class="aie-range" data-range aria-hidden="true"><span class="band"></span><span class="dot"></span></div>
      <p class="aie-small" data-range-label></p>
+     <p class="aie-small" data-plan-range hidden></p>
      <ul class="aie-ladder" data-ladder></ul>
     </div>
    </div>
@@ -78,10 +82,26 @@ const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
  <section class="aie-card" aria-labelledby="units">
   <h2 id="units">The units</h2>
   <div class="aie-units">
-   <div><h3 data-unit-name="tea">Tea and toast</h3><p><b>25 Wh</b>: a mug of tea from the kettle, or a slice of toast. 250 ml at 0.106 kWh a litre (<a href="https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet">UK Tea &amp; Infusions Association</a>); a 1,000 W toaster for 3 minutes makes two slices (<a href="https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf">wattage: NEA</a>).</p></div>
+   <div><h3 data-unit-name="tea">Tea and toast</h3><p><b>25 Wh</b>: a mug of tea from the kettle. Boiling a litre takes 0.106 kWh (<a href="https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet">UK Tea &amp; Infusions Association</a>); a mug is 250 ml. A slice of toast is about <b>20 Wh</b>: a toaster draws about 1,000 W (<a href="https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf">NEA</a>), and two slices take about 2.5 minutes (our assumption).</p></div>
    <div><h3 data-unit-name="tv">Stream and scones</h3><p><b>1.3 Wh a minute</b> of streaming video: 77 Wh an hour in 2019, counting the screen, the network and the data centre (<a href="https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines">IEA</a>).</p></div>
   </div>
-  <p class="aie-small">AI figures count the data centre only; the kitchen units count the appliance only.</p>
+  <p class="aie-small">AI figures count the data centre only; the kitchen units count the appliance only. Streaming counts the screen, the network and the data centre.</p>
+ </section>
+
+ <section class="aie-card" aria-labelledby="plans">
+  <h2 id="plans">Subscriptions as API dollars</h2>
+  <p>A subscription is turned into the API bill the same work would have cost: <b>price × multiplier × how much of the limit you use</b>. A $200 plan worth 20 times its price, used to 80% of its limit, is $200 × 20 × 0.8 = $3,200 of API use. The electricity then follows from those dollars. Providers do not publish what their plans are worth in API dollars, so the multipliers below are published estimates from people who measured their own or their customers' use. The 80% is a default you can change.</p>
+  <div class="aie-tw"><table>
+   <thead><tr><th>Plan</th><th>Price a month</th><th>Multiplier</th><th>Range</th><th>API dollars at 80%</th></tr></thead>
+   <tbody>
+   <tr><td>Claude Pro</td><td>$20</td><td>20×</td><td>10–45×</td><td>$320</td></tr>
+   <tr><td>Claude Max</td><td>$100</td><td>20×</td><td>10–45×</td><td>$1,600</td></tr>
+   <tr><td>Claude Ultra (was Max 20x)</td><td>$200</td><td>20×</td><td>10–45×</td><td>$3,200</td></tr>
+   <tr><td>ChatGPT Plus</td><td>$20</td><td>13×</td><td>11–15×</td><td>$208</td></tr>
+   <tr><td>ChatGPT Pro</td><td>$100</td><td>8×</td><td>7–15×</td><td>$640</td></tr>
+   <tr><td>ChatGPT Pro</td><td>$200</td><td>24×</td><td>22–29×</td><td>$3,840</td></tr>
+   </tbody></table></div>
+  <p class="aie-small"><b>How this was calculated.</b> Anthropic says Max gives five times Pro's usage for five times the price, and Ultra ten times for ten times the price (<a href="https://support.claude.com/en/articles/11049741-what-is-the-max-plan">Max</a>, <a href="https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan">Ultra</a>), so one multiplier serves all three Claude plans. Its range runs from a blogger's estimate for Max (<a href="https://dev.to/metechtech/claude-subscription-vs-api-billing-how-anthropic-engineered-a-two-tier-market-153">MeTechTech</a>, 12.5×) to one measured month on the old Max 20x plan (<a href="https://ml0x.com/research/claude-max-vs-api-cost.html">ml0x</a>, 131×), scaled to Ultra's ten times Pro and without a temporary 50% boost (44×). ChatGPT figures are weekly Codex measurements turned into months: Plus from <a href="https://wokey.ai/codex-usage-limits">Wokey</a> (36 accounts, $53 a week) and <a href="https://finopsllm.com/research/codex-usage-limits-chatgpt-pro">FinOps LLM</a> ($67); Pro $100 from two single users near 7.6× (<a href="https://flaviocopes.com/ai-subscription-vs-api-pricing/">Copes</a>, FinOps LLM); Pro $200 from Wokey's 14 accounts ($1,095 a week). The central values are our judgement within each range. We found no published estimate for Google's plans. Sources checked 11 December 2026.</p>
  </section>
 
  <section class="aie-card" aria-labelledby="from">
@@ -102,7 +122,6 @@ const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
 .aie{max-width:880px;padding-bottom:40px}
 .aie h1{font-size:clamp(1.8rem,5vw,2.4rem);margin:.6em 0 .2em}
 .aie-lede{font-size:1.2rem;max-width:44em;color:var(--fg)}
-.aie-mock{background:var(--tan);border:1px dashed var(--acc);border-radius:8px;padding:8px 12px;font-size:.92rem;margin:16px 0 0}
 .aie-card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin:22px 0}
 .aie-card h2{font-size:1.3rem;margin:0 0 .5em;display:flex;align-items:center;gap:10px}
 .aie-card h3{font-size:1.05rem;margin:0 0 .3em}
@@ -138,6 +157,7 @@ const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
 .aie-out{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:16px}
 .aie-headline{font-size:clamp(1.5rem,4.5vw,2rem);font-weight:700;line-height:1.2;margin:0 0 .3em;color:var(--primary)}
 .aie-kwh{margin:0 0 10px}
+.aie-conv{margin:0 0 10px;font-size:.92rem;background:var(--tan);border-radius:6px;padding:6px 10px}
 .aie-range{position:relative;height:12px;background:var(--sec);border-radius:6px;margin:16px 0 4px}
 .aie-range .band{position:absolute;top:0;bottom:0;background:#3e9c9a;border-radius:6px}
 .aie-range .dot{position:absolute;top:-4px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#1f5f8b;border:3px solid var(--bg)}
@@ -155,7 +175,7 @@ const TOOL_SNACK = BASE + '/2026-12-10-ai-electricity-calculator/';
 
 <script>
 // Unit names live here so they are easy to rename.
-const UNITS = { tea: { name: 'Tea and toast', wh: 25, one: 'mug of tea', many: 'mugs of tea' }, tv: { name: 'Stream and scones', whPerMin: 1.3 } };
+const UNITS = { tea: { name: 'Tea and toast', wh: 25, one: 'mug of tea', many: 'mugs of tea' }, toast: { wh: 20 }, tv: { name: 'Stream and scones', whPerMin: 1.3 } };
 const PRICES: Record<string,[string,number,number]> = { // provider, input $/M, output $/M (10 Dec 2026)
  'Claude Fable 5.2':['anthropic',8,40],'Claude Opus 5.5':['anthropic',4,20],'Claude Sonnet 5.5':['anthropic',2,10],'Claude Haiku 5.5':['anthropic',0.1,0.5],
  'Gemini 4 Carbon':['other',4,20],'Gemini 4 Neon':['other',3,15],'Gemini 4 Hydrogen':['other',1.5,7.5],'Gemini 3.8 Flash':['other',0.75,3.75],
@@ -165,58 +185,87 @@ const RATES: Record<string,{out:R,inp:R,write:R,read:R,agentUsd:R,chatUsd:R}> = 
  anthropic:{out:[55,20,150],inp:[38,12,110],write:[33,10,100],read:[20,6,65],agentUsd:[28,9,90],chatUsd:[50,18,140]},
  openai:{out:[88,32,240],inp:[61,19,176],write:[53,16,160],read:[32,10,104],agentUsd:[45,14,144],chatUsd:[80,29,224]},
  other:{out:[82,30,225],inp:[57,20,165],write:[50,17,150],read:[30,9,100],agentUsd:[42,13,135],chatUsd:[75,27,210]}};
+// Subscription plans: price a month, published-estimate multiplier of API value (central, low, high), default model. Sources: #plans.
+const PLANS: Record<string,{price:number,mult:R,model:string}> = {
+ 'Claude Pro ($20)':{price:20,mult:[20,10,45],model:'Claude Opus 5.5'},
+ 'Claude Max ($100)':{price:100,mult:[20,10,45],model:'Claude Opus 5.5'},
+ 'Claude Ultra, was Max 20x ($200)':{price:200,mult:[20,10,45],model:'Claude Opus 5.5'},
+ 'ChatGPT Plus ($20)':{price:20,mult:[13,11,15],model:'GPT-6.2 Sol'},
+ 'ChatGPT Pro ($100)':{price:100,mult:[8,7,15],model:'GPT-6.2 Sol'},
+ 'ChatGPT Pro ($200)':{price:200,mult:[24,22,29],model:'GPT-6.2 Sol'}};
 const CHAT: Record<string,R> = { typical:[0.33,0.11,1.0], average:[2.9,2.4,3.5] };
-const CALL = { read:80000, write:2500, inp:1000, out:800 }; // a typical agent call
+const CALL = { read:162800, write:4230, inp:16, out:830 }; // average tokens per call in Dominik's measured week
 const root = document.querySelector('[data-calc]') as HTMLElement;
 const form = root.querySelector('[data-inputs]') as HTMLFormElement;
 const sel = root.querySelector('[data-model]') as HTMLSelectElement;
+const planSel = root.querySelector('[data-plan]') as HTMLSelectElement;
 for (const m of Object.keys(PRICES)) sel.add(new Option(m, m, false, m==='Claude Opus 5.5'));
-let chat='typical', bill='api', profile='agent';
+for (const p of Object.keys(PLANS)) planSel.add(new Option(p, p, false, p.startsWith('Claude Ultra')));
+let chat='typical', profile='agent';
 const v=(n:string)=>Number((form.elements.namedItem(n) as HTMLInputElement).value)||0;
 const fmt=(x:number)=>x>=100?Math.round(x).toLocaleString('en-GB'):x>=10?x.toFixed(0):x>=1?x.toFixed(1):x.toFixed(2);
+const usd=(x:number)=>'$'+Math.round(x).toLocaleString('en-GB');
+const energy=(wh:number)=>wh>=1000?fmt(wh/1000)+' kWh':fmt(wh)+' Wh';
+const mugs=(wh:number)=>{const m=wh/UNITS.tea.wh;return m>=1?`${fmt(m)} ${m<1.5?UNITS.tea.one:UNITS.tea.many}`:`${fmt(m)} of a mug of tea`;};
+const stream=(wh:number)=>{const m=wh/UNITS.tv.whPerMin;return m>=120?fmt(m/60)+' hours':m>=1?fmt(m)+' minutes':fmt(m*60)+' seconds';};
 const tokWh=(m:string,t:{read:number,write:number,inp:number,out:number}):R=>{const [p,i,o]=PRICES[m];const r=RATES[p];
  return [0,1,2].map(k=>t.read*i*0.1/1e6*r.read[k]+t.write*i*1.25/1e6*r.write[k]+t.inp*i/1e6*r.inp[k]+t.out*o/1e6*r.out[k]) as R;};
+const mode=()=>(form.elements.namedItem('mode') as RadioNodeList).value;
+const perDollar=()=>{const r=RATES[PRICES[sel.value][0]];return profile==='agent'?r.agentUsd:r.chatUsd;};
+function apiDollars(k:number){const p=PLANS[planSel.value];return p.price*p.mult[k]*v('months')*v('util')/100;}
 function calc(): R {
- const mode=(form.elements.namedItem('mode') as RadioNodeList).value, m=sel.value, r=RATES[PRICES[m][0]];
- if(mode==='chats')return CHAT[chat].map(x=>x*v('chats')) as R;
- if(mode==='hours'){const c=tokWh(m,CALL);return c.map(x=>x*v('hours')*v('cph')) as R;}
- if(mode==='tokens')return tokWh(m,{read:v('t_read')*1e6,write:v('t_write')*1e6,inp:v('t_in')*1e6,out:v('t_out')*1e6});
- return (profile==='agent'?r.agentUsd:r.chatUsd).map(x=>x*v('usd')) as R;
+ const md=mode(), m=sel.value, per=perDollar();
+ if(md==='chats')return CHAT[chat].map(x=>x*v('chats')) as R;
+ if(md==='hours'){const c=tokWh(m,CALL);return c.map(x=>x*v('hours')*v('cph')) as R;}
+ if(md==='tokens')return tokWh(m,{read:v('t_read')*1e6,write:v('t_write')*1e6,inp:v('t_in')*1e6,out:v('t_out')*1e6});
+ if(md==='sub')return per.map(x=>x*apiDollars(0)) as R;
+ return per.map(x=>x*v('usd')) as R;
 }
 function render(){
- const mode=(form.elements.namedItem('mode') as RadioNodeList).value;
- root.querySelectorAll<HTMLElement>('[data-show]').forEach(el=>el.hidden=el.dataset.show!==mode);
- sel.disabled = mode==='chats';
- (root.querySelector('[data-subwarn]') as HTMLElement).hidden = bill!=='sub';
- const [c,lo,hi]=calc(), mugs=c/UNITS.tea.wh, mins=c/UNITS.tv.whPerMin;
+ const md=mode();
+ root.querySelectorAll<HTMLElement>('[data-show]').forEach(el=>el.hidden=!el.dataset.show!.split(' ').includes(md));
+ sel.disabled = md==='chats';
+ const [c,lo,hi]=calc();
  const h=root.querySelector('[data-headline]') as HTMLElement;
- h.textContent = mugs>=1 ? `≈ ${fmt(mugs)} ${mugs<1.5?UNITS.tea.one:UNITS.tea.many}` : `${fmt(1/mugs)} of these make one ${UNITS.tea.one}`;
- (root.querySelector('[data-kwh]') as HTMLElement).textContent = `${c>=1000?fmt(c/1000)+' kWh':fmt(c)+' Wh'} in the data centre · ${mins>=120?fmt(mins/60)+' hours':mins>=1?fmt(mins)+' minutes':fmt(mins*60)+' seconds'} of streaming`+(bill==='sub'&&mode==='dollars'?' (at least)':'');
+ const mg=c/UNITS.tea.wh;
+ h.textContent = mg>=1 ? `≈ ${fmt(mg)} ${mg<1.5?UNITS.tea.one:UNITS.tea.many}` : `${fmt(1/mg)} of these make one ${UNITS.tea.one}`;
+ (root.querySelector('[data-kwh]') as HTMLElement).textContent = `${energy(c)} in the data centre · ${stream(c)} of streaming`;
+ const conv=root.querySelector('[data-conv]') as HTMLElement;
+ conv.hidden = md!=='sub';
+ if(md==='sub'){const p=PLANS[planSel.value], months=v('months');
+  conv.textContent=`$${p.price}${months!==1?` × ${fmt(months)} months`:''} × ${p.mult[0]} (published estimates ${p.mult[1]}–${p.mult[2]}) × ${fmt(v('util'))}% use = ${usd(apiDollars(0))} of API use, at ${perDollar()[0]} Wh per dollar.`;}
  const L=(x:number)=>Math.log10(Math.max(x,1e-3)), a=L(lo)-0.5, b=L(hi)+0.5, pos=(x:number)=>((L(x)-a)/(b-a)*100).toFixed(1)+'%';
  const band=root.querySelector('[data-range] .band') as HTMLElement, dot=root.querySelector('[data-range] .dot') as HTMLElement;
  band.style.left=pos(lo); band.style.right=(100-parseFloat(pos(hi)))+'%'; dot.style.left=pos(c);
- const u=(x:number)=>x>=1000?fmt(x/1000)+' kWh':fmt(x)+' Wh';
- (root.querySelector('[data-range-label]') as HTMLElement).textContent=`Range ${u(lo)} to ${u(hi)} (90%): ${fmt(lo/UNITS.tea.wh)} to ${fmt(hi/UNITS.tea.wh)} mugs.`;
- const rows:[string,number][]= [[`Mugs of tea or slices of toast (${UNITS.tea.name})`,c/25],[`Minutes of streaming (${UNITS.tv.name})`,mins],['Minutes of microwave',c/17],['Minutes of electric shower',c/150],['Hours of an LED bulb',c/10]];
+ (root.querySelector('[data-range-label]') as HTMLElement).textContent=`Range (90%): ${energy(lo)} to ${energy(hi)}, ${mugs(lo)} to ${mugs(hi)}, ${stream(lo)} to ${stream(hi)} of streaming.`;
+ const pr=root.querySelector('[data-plan-range]') as HTMLElement;
+ pr.hidden = md!=='sub';
+ if(md==='sub'&&apiDollars(0)>0){const w0=c/apiDollars(0), l=w0*apiDollars(1), u=w0*apiDollars(2);
+  pr.textContent=`With the plan's lowest and highest published multipliers instead: ${energy(l)} to ${energy(u)} (${mugs(l)} to ${mugs(u)}).`;}
+ const rows:[string,number][]= [[`Mugs of tea (${UNITS.tea.name})`,c/UNITS.tea.wh],[`Minutes of streaming (${UNITS.tv.name})`,c/UNITS.tv.whPerMin],['Slices of toast',c/UNITS.toast.wh],['Minutes of microwave',c/17],['Minutes of electric shower',c/150],['Hours of an LED bulb',c/10]];
  (root.querySelector('[data-ladder]') as HTMLElement).innerHTML=rows.map(([k,x])=>`<li><span>${k}</span><b>${fmt(x)}</b></li>`).join('');
 }
 function setMode(m:string){(form.querySelector(`input[name=mode][value=${m}]`) as HTMLInputElement).checked=true;}
 function seg(attr:string,val:string){root.querySelectorAll<HTMLElement>(`[data-${attr}]`).forEach(b=>b.classList.toggle('on',b.dataset[attr]===val));}
+const setVal=(n:string,x:string)=>{(form.elements.namedItem(n) as HTMLInputElement).value=x;};
 root.addEventListener('click',e=>{const t=(e.target as HTMLElement).closest('button') as HTMLButtonElement|null;if(!t)return;
  if(t.dataset.chat){chat=t.dataset.chat;seg('chat',chat);}
- if(t.dataset.bill){bill=t.dataset.bill;seg('bill',bill);}
  if(t.dataset.profile){profile=t.dataset.profile;seg('profile',profile);}
  if(t.dataset.preset){root.querySelectorAll('.aie-chip').forEach(c=>c.classList.toggle('on',c===t));
-  if(t.dataset.preset==='chat'){setMode('chats');(form.elements.namedItem('chats') as HTMLInputElement).value='1';}
-  if(t.dataset.preset==='agent'){setMode('hours');sel.value='Claude Opus 5.5';(form.elements.namedItem('hours') as HTMLInputElement).value='1';}
-  if(t.dataset.preset==='month'){setMode('dollars');sel.value='Claude Opus 5.5';(form.elements.namedItem('usd') as HTMLInputElement).value='200';}}
+  if(t.dataset.preset==='chat'){setMode('chats');setVal('chats','1');}
+  if(t.dataset.preset==='agent'){setMode('hours');sel.value='Claude Opus 5.5';setVal('hours','1');setVal('cph','235');}
+  if(t.dataset.preset==='month'){setMode('sub');planSel.value='Claude Ultra, was Max 20x ($200)';sel.value='Claude Opus 5.5';setVal('months','1');setVal('util','80');profile='agent';seg('profile','agent');}}
  render();});
+planSel.addEventListener('change',()=>{sel.value=PLANS[planSel.value].model;render();});
 form.addEventListener('input',render);
 render();
-// Copy buttons
+// Copy buttons. If the clipboard is refused, select the text so it can be copied by hand.
 document.querySelectorAll<HTMLButtonElement>('[data-copy-target],[data-copy-method]').forEach(b=>b.addEventListener('click',async()=>{
- const text=b.dataset.copyTarget?document.getElementById(b.dataset.copyTarget)!.textContent!:document.getElementById('method-text')!.textContent!;
- try{await navigator.clipboard.writeText(text.trim());const s=b.querySelector('span')!;const old=s.textContent;s.textContent='Copied';setTimeout(()=>s.textContent=old,1500);}catch{}
+ const el=document.getElementById(b.dataset.copyTarget||'method-text')!;
+ const s=b.querySelector('span')!;const old=s.textContent;
+ try{await navigator.clipboard.writeText(el.textContent!.trim());s.textContent='Copied';}
+ catch{const d=el.closest('details');if(d)d.open=true;const rg=document.createRange();rg.selectNodeContents(el);const sl=getSelection();if(sl){sl.empty();sl.addRange(rg);}s.textContent='Selected: press Ctrl+C or ⌘C';}
+ setTimeout(()=>s.textContent=old,2500);
 }));
 document.querySelectorAll<HTMLElement>('[data-unit-name]').forEach(el=>{const k=el.dataset.unitName as 'tea'|'tv';el.textContent=UNITS[k].name;});
 </script>
