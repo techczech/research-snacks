@@ -372,7 +372,7 @@ The check puts a published figure or a range on each step:
 
 **How this was calculated.** Server power per GPU is NVIDIA's maximum system power divided by the number of GPUs. Rental prices are per GPU-hour; the largest buyers sign long contracts or use their own chips and pay less than on-demand prices, which reach $14 for a B200 on CoreWeave. Anthropic's margin is revenue of $33,242 million less a cost of revenue of $4,812 million, as a share of revenue. The prospectus describes that cost of revenue as substantially all compute for serving customers; training and free use are counted elsewhere. Inputs and quotes in `data/cost-inputs.csv` and `data/cost-sources.csv`.
 
-At the central values a GPU-hour of serving uses about 1.1 kWh in the data centre, about 2.6% of a $4 GPU-hour at the US industrial average of 9.77 cents per kWh. The price of electricity cancels out of the estimate: a dearer kWh raises electricity's share of the cost but buys no more kWh. What decides the answer is the electricity per GPU-hour, the price of a GPU-hour and the margin.
+At the central values a GPU-hour of serving uses about 1.1 kWh in the data centre, about 2.6% of a $4 GPU-hour at the US industrial average of 9.77 cents per kWh. The price of electricity cancels out of the estimate: it changes what the electricity costs, not how much is used. What decides the answer is the electricity per GPU-hour, the price of a GPU-hour and the margin.
 
 ### What it gives
 
