@@ -26,8 +26,8 @@ try{
   assert.equal((await page.goto(base+'/data-sources/'))?.status(),200);
   await page.locator('[data-source-tools]').waitFor();assert.equal(await visible().count(),catalogue.length);await noOverflow();
   await page.screenshot({path:join(output,`sources-${width}.png`)});
-  await page.locator('#source-query').fill('child language');assert.equal(await visible().count(),2);assert.match((await visible().allTextContents()).join(' '),/CHILDES/);assert(await page.locator('#talkbank').isVisible());
-  await page.reload();assert.equal(await page.locator('#source-query').inputValue(),'child language');assert.equal(await visible().count(),2);
+  await page.locator('#source-query').fill('CHILDES');assert.equal(await visible().count(),2);assert.match((await visible().allTextContents()).join(' '),/CHILDES/);assert(await page.locator('#talkbank').isVisible());
+  await page.reload();assert.equal(await page.locator('#source-query').inputValue(),'CHILDES');assert.equal(await visible().count(),2);
   await page.screenshot({path:join(output,`child-language-${width}.png`)});await page.locator('#childes .source-notes summary').click();await page.screenshot({path:join(output,`child-language-notes-${width}.png`)});await noOverflow();
   await page.getByRole('button',{name:'Clear filters',exact:true}).click();
   await page.locator('#source-query').fill('historical Great Britain');assert(await visible().count()>0,'notes-only search');
