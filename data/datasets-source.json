@@ -1,8 +1,8 @@
 {
   "repository": "https://github.com/techczech/research-datasets",
-  "commit": "bdeb6db95e14ff7e53f8e06b9b307e75cb3cb9a1",
+  "commit": "de811fc934922e9e0fb66cca5a459d8c17e7ebbe",
   "sha256": {
-    "datasets.json": "a17ff45806ec5519e06a969a48cc7a36c030881bfa1835295452473342d8b80d",
-    "datasets.csv": "aa998c050b972a68f4fb64116d06a1549bae9df257a9d623327d3e4564c38ede"
+    "datasets.json": "e7766e8d5f4bd3e90699734bda71034b0f0dc7bfd2d724986723bf36e783976b",
+    "datasets.csv": "1849b4969b8c48e6d16e6680cbed22554b96c6aefc0d26552840082ea49941a1"
   }
 }

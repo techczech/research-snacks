@@ -851,6 +851,31 @@
     "notes": "The reading guide excludes specialist medical and other restricted-field postgraduate programmes, and not every professional degree is drawn separately. The diagrams show formal structure, not the time students actually take to finish."
   },
   {
+    "id": "ev-database",
+    "title": "EV Database (electric vehicle energy consumption)",
+    "provider": "EV Database",
+    "url": "https://ev-database.org/",
+    "access": "open",
+    "licence": {
+      "name": "No reuse licence stated",
+      "url": "https://ev-database.org/"
+    },
+    "data": "Model-by-model specifications of electric cars on sale in Europe and the UK, including battery size, range and real-world energy consumption per distance, with a fleet average across all listed models.",
+    "citation": "https://ev-database.org/",
+    "snacks": [
+      {
+        "title": "How much electricity does your AI use? Ask your agent",
+        "url": "https://researchsnacks.semanticmachines.fyi/2026-12-10-ai-electricity-calculator/"
+      }
+    ],
+    "found": {
+      "date": "2026-12-14",
+      "context": "How much electricity does your AI use? Ask your agent"
+    },
+    "checked": "2026-12-14",
+    "notes": "The calculator used the fleet average of 303 Wh a mile from the battery, plus about 7% charging losses (ADAC), for 3.1 miles a kWh at the wall. Values are the provider's own real-world estimates and change as models are added."
+  },
+  {
     "id": "fed-payments-study",
     "title": "Federal Reserve Payments Study",
     "provider": "Federal Reserve Board",
@@ -1352,6 +1377,31 @@
     "notes": "Clips play on the public site. Full recordings are offered through a researcher area (e-badatelna) that needs a login; 23,101 researchers were registered. The open pages hold only a privacy notice, so the terms for downloading recordings and analysing them with models need to be asked of Post Bellum before use. Interviews contain personal life histories; treat them as personal data."
   },
   {
+    "id": "meta-environmental-data-index",
+    "title": "Meta Environmental Data Index",
+    "provider": "Meta",
+    "url": "https://sustainability.atmeta.com/asset/2025-environmental-data-index",
+    "access": "open",
+    "licence": {
+      "name": "No reuse licence stated",
+      "url": "https://sustainability.atmeta.com/asset/2025-environmental-data-index"
+    },
+    "data": "Annual tables of Meta's environmental figures: energy and electricity use, data-centre power usage effectiveness (PUE), water, emissions and waste, published as a PDF data index alongside the sustainability report.",
+    "citation": "https://sustainability.atmeta.com/asset/2025-environmental-data-index",
+    "snacks": [
+      {
+        "title": "How much electricity does an AI model use? An estimate from its price",
+        "url": "https://researchsnacks.semanticmachines.fyi/2026-12-09-openai-water-electricity/"
+      }
+    ],
+    "found": {
+      "date": "2026-12-11",
+      "context": "How much electricity does an AI model use? An estimate from its price"
+    },
+    "checked": "2026-12-11",
+    "notes": "The cross-check used one value, a data-centre PUE of 1.08. Company-reported PUE covers the company's own data centres only."
+  },
+  {
     "id": "mipvu-lexical-units",
     "title": "MIPVU lexical-unit replication data",
     "provider": "Susan Nacey, Tina Krennmayr, Aletta Dorst and Gudrun Reijnierse / DataverseNO",
@@ -1390,6 +1440,31 @@
     },
     "checked": "2026-11-21",
     "notes": "The provider permits free research use, requests citation and credit, and asks users to link to the provider rather than redistribute the files. No unrestricted open-data licence is inferred."
+  },
+  {
+    "id": "dft-national-travel-survey-nts0409",
+    "title": "National Travel Survey, table NTS0409 (trips and distance by purpose and mode)",
+    "provider": "Department for Transport",
+    "url": "https://www.gov.uk/government/statistical-data-sets/nts04-purpose-of-trips",
+    "access": "open",
+    "licence": {
+      "name": "Open Government Licence v3.0",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    "data": "Average trips, miles and time a person a year in England, by trip purpose and main mode of travel, from the National Travel Survey, one row per year since 2002. Downloads as an OpenDocument spreadsheet; figures are averaged over everyone, including people who make no trips of that kind.",
+    "citation": "https://www.gov.uk/government/statistical-data-sets/nts04-purpose-of-trips",
+    "snacks": [
+      {
+        "title": "How much electricity does your AI use? Ask your agent",
+        "url": "https://researchsnacks.semanticmachines.fyi/2026-12-10-ai-electricity-calculator/"
+      }
+    ],
+    "found": {
+      "date": "2026-12-14",
+      "context": "How much electricity does your AI use? Ask your agent"
+    },
+    "checked": "2026-12-14",
+    "notes": "The calculator used commuting as a car driver in 2024: 631 miles on 60 trips a person, 10.5 miles a trip. Because the average includes people who do not commute, the trips-per-week figure for a commuter is an assumption, not a value from the table."
   },
   {
     "id": "navco-1-3",
@@ -1905,6 +1980,31 @@
     },
     "checked": "2026-11-21",
     "notes": "The provider assigns CC BY-NC-SA 4.0 to the dataset and drawings. Sign shape, transliteration and proposed sound value are different kinds of information."
+  },
+  {
+    "id": "silicon-data-gpu-rental-index",
+    "title": "Silicon Index (GPU rental prices)",
+    "provider": "Silicon Data",
+    "url": "https://www.silicondata.com/products/silicon-index",
+    "access": "open",
+    "licence": {
+      "name": "No reuse licence stated",
+      "url": "https://www.silicondata.com/products/silicon-index"
+    },
+    "data": "Daily index of rental prices per GPU-hour for data-centre GPUs (H100, B200 and others), shown by type of provider; browsable on the web, with fuller data for subscribers.",
+    "citation": "https://www.silicondata.com/products/silicon-index?gpu=h100",
+    "snacks": [
+      {
+        "title": "How much electricity does an AI model use? An estimate from its price",
+        "url": "https://researchsnacks.semanticmachines.fyi/2026-12-09-openai-water-electricity/"
+      }
+    ],
+    "found": {
+      "date": "2026-12-11",
+      "context": "How much electricity does an AI model use? An estimate from its price"
+    },
+    "checked": "2026-12-11",
+    "notes": "The cost-side cross-check read three values on 10 December 2026: H100 $3.19 from smaller clouds, $7.08 from the largest, B200 $7.68. Large buyers on long contracts pay less than these prices."
   },
   {
     "id": "sketch-engine",
