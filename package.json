@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "bun run prepare:site && astro dev",
     "prepare:site": "bun scripts/prepare-site.ts",
-    "build": "bun run prepare:site && astro build",
+    "build": "bun run prepare:site && astro build && bun scripts/build-energy-calculator.ts",
     "preview": "astro preview",
     "check": "python3 scripts/stamp-charts.py --check && bun run build && tsc --noEmit && bun test && python3 scripts/check-site.py",
     "check:data-sources": "bun scripts/check-data-sources.ts",

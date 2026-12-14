@@ -1,0 +1,43 @@
+---
+// Shell for energycalculator.semanticmachines.fyi: the Research Snacks look (same stylesheets and tokens) with its own
+// header, a clear way back to Research Snacks and the two snacks the calculator rests on. Built with the Research Snacks
+// site and copied to dist-energy/ by scripts/build-energy-calculator.ts.
+import '../styles/kit/dialog.css';
+import { themePrepaint } from '../scripts/kit/theme';
+import { citationHead, citeBlockHtml } from '../scripts/kit/citation';
+import { cssVersion } from '../lib/content';
+import { ENERGY_BASE, SNACKS_BASE, ESTIMATE_SNACK, TOOL_SNACK } from '../lib/aie/data';
+const { title, description } = Astro.props;
+const citation = { title: 'How much electricity does your AI use? (AI electricity calculator)', url: `${ENERGY_BASE}/`, site: 'Research Snacks', authors: ['Dominik Lukeš'], date: '2026-12-11', updated: '2026-12-14', type: 'webpage' } as any;
+const jsonld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'AI electricity calculator', url: `${ENERGY_BASE}/`, description, inLanguage: 'en-GB', applicationCategory: 'Calculator', operatingSystem: 'Any', author: { '@type': 'Person', name: 'Dominik Lukeš' }, isPartOf: { '@type': 'WebSite', name: 'Research Snacks', url: SNACKS_BASE } };
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="color-scheme" content="light dark" />
+  <title>{title}</title><meta name="description" content={description} /><link rel="canonical" href={`${ENERGY_BASE}/`} />
+  <Fragment set:html={citationHead(citation)} />
+  <meta property="og:locale" content="en_GB" /><meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={`${ENERGY_BASE}/`} />
+  <meta property="og:image" content={`${ENERGY_BASE}/report-example/share-example.png`} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={`${ENERGY_BASE}/report-example/share-example.png`} />
+  <link rel="alternate" type="text/markdown" title="Method for agents" href="/method.md" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline set:html={JSON.stringify(jsonld).replaceAll('<', '\\u003c')} type="application/ld+json"></script>
+  <script is:inline set:html={themePrepaint()}></script>
+  <link rel="stylesheet" href={`/style.css?v=${cssVersion}`} />
+  <link rel="stylesheet" href="/house.css" />
+  <link rel="stylesheet" href="/compact.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site"><div class="wrap"><a class="logo" href="/"><b>⚡</b><span>AI electricity calculator</span></a><nav class="main" aria-label="Main">
+    <a href="/method.md">Method for agents</a><a href="/report-example/">Example report</a><a href={SNACKS_BASE + '/'}>Research Snacks</a></nav></div></header>
+  <slot />
+  <div class="wrap page-cite"><Fragment set:html={citeBlockHtml(citation)} /></div>
+  <footer><div class="wrap">
+    <div class="house-controls"><div class="theme-switch js-only" role="group" aria-label="Colour theme">{['system', 'light', 'dark'].map(t => <button type="button" data-theme-set={t} aria-pressed={t === 'system'}>{t[0].toUpperCase() + t.slice(1)}</button>)}</div></div>
+    <p>A tool from <a href={SNACKS_BASE + '/'}>Research Snacks</a> by Dominik Lukeš · Evidence: <a href={ESTIMATE_SNACK}>how much electricity an AI query uses</a> · <a href={TOOL_SNACK}>how the calculator was built</a> · <a href="https://semanticmachines.fyi">Semantic Machines</a></p>
+    <p>Content CC BY 4.0, code MIT. <a href="/method.md">Method for agents</a> · <a href="/llms.txt">For agents</a></p>
+  </div></footer>
+</body>
+</html>

@@ -5,7 +5,7 @@ import { themePrepaint } from '../scripts/kit/theme';
 import { citationHead, citeBlockHtml } from '../scripts/kit/citation';
 import { BASE, NAME, cssVersion, pageCitation } from '../lib/content';
 import Dialogs from '../components/Dialogs.astro';
-const { title, description, entry, active = '', cite = false } = Astro.props;
+const { title, description, entry, active = '', cite = false, canonical = '', image = '' } = Astro.props;
 const path = Astro.url.pathname;
 const citation = pageCitation(entry?.title || title, path, entry);
 const markdown = `${path === '/' ? '/' : path}index.md`;
@@ -15,11 +15,12 @@ const jsonld = {'@context':'https://schema.org','@type': entry ? 'Article' : 'We
 <html lang="en-GB">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="color-scheme" content="light dark" />
-  <title>{title}</title><meta name="description" content={description} /><link rel="canonical" href={citation.url} />
+  <title>{title}</title><meta name="description" content={description} /><link rel="canonical" href={canonical || citation.url} />
   <Fragment set:html={citationHead(citation)} />
   <meta property="og:locale" content="en_GB" /><meta property="og:type" content={entry ? 'article' : 'website'} /><meta property="og:description" content={description} />
   {entry && <><meta name="twitter:title" content={entry.title} /><meta name="twitter:description" content={description} /></>}
-  <meta name="twitter:card" content={entry?.image ? 'summary_large_image' : 'summary'} />
+  <meta name="twitter:card" content={entry?.image || image ? 'summary_large_image' : 'summary'} />
+  {!entry?.image && image && <><meta property="og:image" content={image} /><meta name="twitter:image" content={image} /></>}
   {entry?.image && <><meta property="og:image" content={entry.image} /><meta name="twitter:image" content={entry.image} /></>}
   <link rel="alternate" type="application/rss+xml" title="Research Snacks" href="/rss.xml" />
   <link rel="alternate" type="text/markdown" title="Markdown version" href={markdown} />

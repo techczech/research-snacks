@@ -1,214 +1,255 @@
 ---
-// The illustration calculator, shared by /ai-electricity/ and the chrome-free /ai-electricity/embed/.
-// Styles and script are global: the page's copy buttons and unit names are wired here too (guarded, absent in the embed).
-const { plansHref = '#plans', plansLabel = 'table below' } = Astro.props;
+// The quick-estimate calculator (design A1 + B2 + C2, chosen by Dominik on 14 Dec 2026). Shared by the full page
+// (Research Snacks /ai-electricity/ and energycalculator.semanticmachines.fyi) and both embed views.
+// Numbers: src/lib/aie/data.ts. Arithmetic, wording and the share card: src/lib/aie/engine.ts.
+import { iconSvg } from '../lib/aie/engine';
+const { plansHref = '#plans' } = Astro.props;
+const choices = [['chats', 'message-square', 'I chat', 'ChatGPT, Claude or Gemini in a browser or app'], ['hours', 'terminal', 'I run coding agents', 'Claude Code, Codex, Cursor'], ['sub', 'credit-card', 'I pay a subscription', 'Pro, Max, Ultra, Plus']];
 ---
-  <div class="aie-calc" data-calc>
-   <div class="aie-presets" role="group" aria-label="Presets">
-    <button type="button" class="aie-chip on" data-preset="chat">One chat</button>
-    <button type="button" class="aie-chip" data-preset="agent">An hour of coding agent</button>
-    <button type="button" class="aie-chip" data-preset="month">A $200 subscription</button>
-   </div>
-   <div class="aie-calc-grid">
-    <form class="aie-inputs" data-inputs onsubmit="return false">
-     <label>Model<select name="model" data-model></select></label>
-     <fieldset><legend>Usage as</legend>
-      <label class="aie-radio"><input type="radio" name="mode" value="chats" checked> Chats</label>
-      <label class="aie-radio"><input type="radio" name="mode" value="hours"> Agent hours</label>
-      <label class="aie-radio"><input type="radio" name="mode" value="tokens"> Token bill</label>
-      <label class="aie-radio"><input type="radio" name="mode" value="dollars"> API dollars</label>
-      <label class="aie-radio"><input type="radio" name="mode" value="sub"> Subscription</label>
-     </fieldset>
-     <div data-show="chats"><label>Chats<input type="number" name="chats" min="0" value="1"></label>
-      <div class="aie-seg" role="group" aria-label="Kind of chat"><button type="button" class="on" data-chat="typical">Typical (0.33 Wh)</button><button type="button" data-chat="average">Average (2.9 Wh)</button></div></div>
-     <div data-show="hours" hidden><label>Agent hours<input type="number" name="hours" min="0" step="0.5" value="1"></label><label>Calls per hour<input type="number" name="cph" min="1" value="235"></label><p class="aie-small">235 calls an hour, at the average tokens per call, is what Dominik's own week measured (135 to 342, depending on how long a pause ends an hour of work).</p></div>
-     <div data-show="tokens" hidden>
-      <label>Cache read (millions)<input type="number" name="t_read" min="0" step="0.1" value="38.3"></label>
-      <label>Cache write (millions)<input type="number" name="t_write" min="0" step="0.01" value="0.99"></label>
-      <label>Uncached input (millions)<input type="number" name="t_in" min="0" step="0.01" value="0"></label>
-      <label>Output (millions)<input type="number" name="t_out" min="0" step="0.01" value="0.195"></label>
-      <p class="aie-small">The starting values are one agent hour of Dominik's week: 235 calls at its average tokens per call.</p></div>
-     <div data-show="dollars" hidden><label>API bill (dollars at list price)<input type="number" name="usd" min="0" value="200"></label></div>
-     <div data-show="sub" hidden>
-      <label>Plan<select name="plan" data-plan></select></label>
-      <label>Months<input type="number" name="months" min="0" step="1" value="1"></label>
-      <label>How much of the plan's limit you use (%)<input type="number" name="util" min="0" max="100" step="5" value="80"></label>
-      <p class="aie-small">A plan gives several times its price in API use. The multipliers are published estimates (<a href={plansHref}>{plansLabel}</a>). The default 80% assumes you rarely use every last bit of the limit.</p></div>
-     <div data-show="dollars sub" hidden><div class="aie-seg" role="group" aria-label="Kind of use"><button type="button" class="on" data-profile="agent">Agent, mostly cached</button><button type="button" data-profile="chat">Chat, mostly output</button></div></div>
-    </form>
-    <div class="aie-out" aria-live="polite">
-     <p class="aie-headline" data-headline></p>
-     <p class="aie-kwh" data-kwh></p>
-     <p class="aie-conv" data-conv hidden></p>
-     <div class="aie-range" data-range aria-hidden="true"><span class="band"></span><span class="dot"></span></div>
-     <p class="aie-small" data-range-label></p>
-     <p class="aie-small" data-cost></p>
-     <p class="aie-small" data-plan-range hidden></p>
-     <ul class="aie-ladder" data-ladder></ul>
-    </div>
-   </div>
+<div class="aie-calc" data-calc data-plans-href={plansHref}>
+  <div class="aie-choice" role="group" aria-label="How you use AI">
+    {choices.map(([k, ic, label, sub]) => <button type="button" data-mode={k} aria-pressed={k === 'chats' ? 'true' : 'false'}><Fragment set:html={iconSvg(ic)} /><span>{label}</span><small>{sub}</small></button>)}
   </div>
+  <p class="aie-more">Know your numbers? <button type="button" class="aie-chip" data-mode="tokens" aria-pressed="false">Token bill</button><button type="button" class="aie-chip" data-mode="dollars" aria-pressed="false">API dollars</button></p>
+  <div class="aie-calc-grid">
+    <div class="aie-inputs" data-inputs><noscript><p>The quick estimate needs JavaScript. The method above works without it.</p></noscript></div>
+    <div class="aie-result" data-result aria-live="polite">
+      <div class="aie-head" data-head></div>
+      <div class="aie-scen" data-scen>
+        <div class="aie-scen-top"><label for="aie-scen-range">Scenario: <b data-scen-now>central estimate</b></label><button type="button" class="aie-btn aie-btn-s" data-snap hidden><Fragment set:html={iconSvg('rotate-ccw')} /><span>Back to central</span></button></div>
+        <input id="aie-scen-range" type="range" min="-100" max="100" step="5" value="0" data-scen-range aria-describedby="aie-scen-ticks">
+        <div class="aie-ticks" id="aie-scen-ticks" data-ticks></div>
+      </div>
+      <p class="aie-small aie-cost" data-cost></p>
+    </div>
+    <div class="aie-rows">
+      <ul class="aie-picto" data-picto aria-label="The same electricity in everyday terms"></ul>
+      <button type="button" class="aie-linkbtn" data-allrows hidden></button>
+      <p class="aie-small" data-toosmall hidden></p>
+      <div class="aie-actions"><button type="button" class="aie-btn" data-download><Fragment set:html={iconSvg('download')} /><span>Download picture</span></button><span class="aie-small">A 1200 × 630 PNG made in your browser; nothing is uploaded.</span></div>
+    </div>
+  </div>
+</div>
 
 <style is:global>
-.aie{max-width:880px;padding-bottom:40px}
-.aie h1{font-size:clamp(1.8rem,5vw,2.4rem);margin:.6em 0 .2em}
-.aie-lede{font-size:1.2rem;max-width:44em;color:var(--fg)}
-.aie-card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin:22px 0}
-.aie-card h2{font-size:1.3rem;margin:0 0 .5em;display:flex;align-items:center;gap:10px}
-.aie-card h3{font-size:1.05rem;margin:0 0 .3em}
-.aie-step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--bg);font-size:.95rem}
-.aie-ask{border:2px solid var(--primary)}
-.aie-prompt{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px 14px}
-.aie-prompt p{margin:0;flex:1;font:1rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
-.aie-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:8px;padding:7px 12px;font:inherit;font-size:.95rem;cursor:pointer;text-decoration:none;white-space:nowrap}
-.aie-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.aie-btn.primary{background:var(--primary);color:var(--bg);border-color:var(--primary)}
-.aie-alt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-.aie-method pre{max-height:320px;overflow:auto;white-space:pre-wrap;font-size:.85rem;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px}
-.aie-method summary{cursor:pointer;color:var(--primary)}
-.aie-embed-block{margin-top:16px}
-.aie-prompt pre{margin:0;flex:1;font:.85rem/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:none;border:0;padding:0;max-height:none}
-.aie-promises{display:flex;flex-wrap:wrap;gap:6px 20px;padding:0;margin:12px 0 0;list-style:none;font-size:.92rem;color:var(--mut)}
-.aie-promises li::before{content:"✓ ";color:#2f7a55;font-weight:700}
-.aie-frame{border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:var(--bg)}
-.aie-frame iframe{display:block;width:100%;height:560px;border:0}
+.aie-i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.25em}
+.aie-calc{--panel:var(--bg);margin-top:8px}
+.aie-calc button{font:inherit}
+.aie-calc :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .aie-small{font-size:.9rem;color:var(--mut)}
-.aie-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.aie-chip{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
-.aie-chip.on{background:var(--primary);color:var(--bg);border-color:var(--primary)}
-.aie-calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px}
-@media (max-width:700px){.aie-calc-grid{grid-template-columns:1fr}}
-.aie-inputs label{display:block;margin:0 0 10px;font-size:.92rem}
-.aie-inputs input[type=number],.aie-inputs select{display:block;width:100%;margin-top:3px;padding:7px 9px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
-.aie-inputs fieldset{border:0;padding:0;margin:0 0 10px}
-.aie-inputs legend{font-size:.92rem;margin-bottom:4px}
-.aie-radio{display:inline-flex!important;align-items:center;gap:4px;margin-right:12px!important}
-.aie-seg{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin:0 0 10px}
-.aie-seg button{border:0;background:var(--bg);color:var(--fg);padding:6px 10px;font:inherit;font-size:.88rem;cursor:pointer}
-.aie-seg button.on{background:var(--primary);color:var(--bg)}
-.aie-warn{font-size:.88rem;background:var(--tan);border-radius:6px;padding:6px 10px}
-.aie-out{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:16px}
-.aie-headline{font-size:clamp(1.5rem,4.5vw,2rem);font-weight:700;line-height:1.2;margin:0 0 .3em;color:var(--primary)}
-.aie-kwh{margin:0 0 10px}
-.aie-conv{margin:0 0 10px;font-size:.92rem;background:var(--tan);border-radius:6px;padding:6px 10px}
-.aie-range{position:relative;height:12px;background:var(--sec);border-radius:6px;margin:16px 0 4px}
-.aie-range .band{position:absolute;top:0;bottom:0;background:#3e9c9a;border-radius:6px}
-.aie-range .dot{position:absolute;top:-4px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#1f5f8b;border:3px solid var(--bg)}
-.aie-ladder{list-style:none;padding:0;margin:12px 0 0}
-.aie-ladder li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.95rem}
-.aie-ladder li:last-child{border-bottom:0}
-.aie-ladder b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.aie-units{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:700px){.aie-units{grid-template-columns:1fr}}
-.aie-tw{overflow-x:auto}
-.aie table{border-collapse:collapse;width:100%;font-size:.92rem}
-.aie th,.aie td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
-.aie th:first-child,.aie td:first-child{text-align:left}
+.aie-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.aie-choice button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:1px solid var(--bd);border-radius:12px;background:var(--panel);color:var(--fg);padding:14px;cursor:pointer;text-align:left;min-height:44px}
+.aie-choice button .aie-i{width:1.8rem;height:1.8rem;color:var(--primary)}
+.aie-choice button span{font-weight:700;font-size:1.05rem}
+.aie-choice button small{color:var(--mut);font-size:.85rem}
+.aie-choice button:hover{border-color:var(--primary)}
+.aie-choice button[aria-pressed="true"]{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary) inset;background:var(--card)}
+.aie-more{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem;color:var(--mut)}
+.aie-chip{border:1px solid var(--bd);background:var(--panel);color:var(--fg);border-radius:999px;padding:6px 14px;font-size:.92rem;cursor:pointer;min-height:40px}
+.aie-chip[aria-pressed="true"]{background:var(--primary);color:var(--on);border-color:var(--primary)}
+.aie-calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"inputs result" "inputs rows";column-gap:22px;row-gap:0;align-items:start;margin-top:16px}
+.aie-calc-grid>*{min-width:0}
+.aie-inputs{grid-area:inputs}
+.aie-result{grid-area:result;border:1px solid var(--bd);border-bottom:0;border-radius:14px 14px 0 0;background:var(--panel);padding:16px 16px 4px}
+.aie-rows{grid-area:rows;border:1px solid var(--bd);border-top:0;border-radius:0 0 14px 14px;background:var(--panel);padding:0 16px 16px}
+.aie-field{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.aie-field>.lab{font-size:.92rem;font-weight:600}
+.aie-stepper{display:inline-flex;align-items:stretch;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--panel);width:max-content;max-width:100%}
+.aie-stepper button{border:0;background:var(--card);color:var(--fg);width:44px;min-height:44px;font-size:1.2rem;cursor:pointer}
+.aie-stepper button:hover{background:var(--sec)}
+.aie-stepper input{border:0;background:transparent;color:var(--fg);font:inherit;font-weight:700;font-size:1.1rem;text-align:center;width:6.5ch;-moz-appearance:textfield;appearance:textfield;padding:8px 0}
+.aie-stepper input::-webkit-outer-spin-button,.aie-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.aie-stepper .unit{align-self:center;padding:0 10px 0 4px;color:var(--mut);font-size:.9rem}
+.aie-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--panel);width:max-content;max-width:100%}
+.aie-seg button{border:0;border-right:1px solid var(--bd);background:transparent;color:var(--fg);padding:8px 12px;font-size:.92rem;cursor:pointer;min-height:44px}
+.aie-seg button:last-child{border-right:0}
+.aie-seg button[aria-pressed="true"]{background:var(--primary);color:var(--on)}
+.aie-slider{display:flex;align-items:center;gap:12px}
+.aie-slider input{flex:1;accent-color:var(--primary);min-width:0;height:28px}
+.aie-slider output{font-weight:700;min-width:4ch;text-align:right}
+.aie-picker{position:relative}
+.aie-picker-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--bd);border-radius:10px;background:var(--panel);color:var(--fg);padding:8px 12px;cursor:pointer;min-height:44px;max-width:100%;text-align:left}
+.aie-picker-btn small{color:var(--mut);font-size:.82rem}
+.aie-menu{position:absolute;z-index:20;top:calc(100% + 6px);left:0;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--fg);padding:6px;box-shadow:0 12px 32px rgb(0 0 0/.18);max-height:min(60vh,24rem);overflow:auto;width:min(19rem,calc(100vw - 40px))}
+.aie-menu[hidden]{display:none}
+.aie-menu .grp{font-size:.8rem;color:var(--mut);padding:8px 10px 2px;font-weight:600}
+.aie-menu button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;background:transparent;color:var(--fg);font-size:.95rem;text-align:left;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:40px;align-items:center}
+.aie-menu button:hover,.aie-menu button:focus-visible,.aie-menu button[aria-checked="true"]{background:var(--card)}
+.aie-menu button[aria-checked="true"]{font-weight:700}
+.aie-menu button small{color:var(--mut)}
+.aie-inputs details summary{cursor:pointer;color:var(--primary);font-size:.9rem;margin:0 0 10px}
+.aie-note{font-size:.88rem;color:var(--mut);margin:0 0 12px}
+.aie-head .aie-hero{display:flex;gap:12px;align-items:center}
+.aie-head .aie-hero .aie-i{width:2.6rem;height:2.6rem;color:#1f5f8b}
+.aie-head .big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.4rem,4vw,1.75rem);font-weight:700;line-height:1.15;color:var(--primary)}
+.aie-head .kwh{margin:6px 0 0;font-size:.95rem}
+.aie-scen{margin:12px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+.aie-scen-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem;min-height:32px}
+.aie-scen input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--primary);height:30px}
+.aie-ticks{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;color:var(--mut)}
+.aie-ticks span:nth-child(2){text-align:center}.aie-ticks span:last-child{text-align:right}
+.aie-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:10px;background:var(--panel);color:var(--fg);font-size:.95rem;padding:8px 14px;cursor:pointer;min-height:44px;text-decoration:none;white-space:nowrap}
+.aie-btn:hover{border-color:var(--primary)}
+.aie-btn.primary{background:var(--primary);color:var(--on);border-color:var(--primary);font-weight:600}
+.aie-btn-s{min-height:32px;padding:4px 10px;font-size:.85rem}
+.aie-cost{margin:0 0 6px}
+.aie-picto{list-style:none;margin:0;padding:0}
+.aie-picto li{padding:9px 0;border-top:1px solid var(--bd)}
+.aie-picto .row{display:flex;flex-wrap:wrap;gap:2px;color:var(--g,var(--primary))}
+.aie-picto .row .aie-i{width:1.55rem;height:1.55rem}
+.aie-picto .ic{position:relative;display:inline-block;width:1.55rem;height:1.55rem}
+.aie-picto .ic .aie-i{position:absolute;inset:0}
+.aie-picto .ic .ghost{opacity:.2}
+.aie-picto .ic .fill{position:absolute;inset:0;overflow:hidden}
+.aie-picto .lbl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:.93rem;margin-top:3px}
+.aie-picto .lbl span:first-child{flex:1 1 13em}
+.aie-picto .lbl span:last-child{color:var(--mut);white-space:nowrap;font-size:.82rem}
+.aie-linkbtn{border:0;background:none;color:var(--primary);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:.92rem;min-height:40px}
+.aie-actions{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px;padding-top:12px;border-top:1px solid var(--bd)}
+.aie-compact{display:none}
+@media (max-width:760px){
+ .aie-calc-grid{grid-template-columns:1fr;grid-template-areas:"result" "inputs" "rows";row-gap:16px}
+ .aie-result{border-bottom:1px solid var(--bd);border-radius:14px;padding-bottom:10px}
+ .aie-rows{border-top:1px solid var(--bd);border-radius:14px;padding-top:4px}
+ .aie-choice{grid-template-columns:1fr}
+ .aie-choice button{flex-direction:row;align-items:center;padding:10px 14px}
+ .aie-choice button small{display:none}
+}
+@media (max-width:760px){
+ .aie-result.pinned .aie-compact{display:flex}
+ .aie-compact{position:fixed;left:0;right:0;top:0;z-index:30;gap:10px;align-items:center;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--bd);box-shadow:0 6px 16px rgb(0 0 0/.12);font-size:.92rem}
+ .aie-compact b{color:var(--primary)}
+ .aie-compact .aie-i{color:#1f5f8b;width:1.6rem;height:1.6rem}
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .aie-head .aie-hero .aie-i,:root:not([data-theme="light"]) .aie-compact .aie-i{color:#7fb6e0}}
+:root[data-theme="dark"] .aie-head .aie-hero .aie-i,:root[data-theme="dark"] .aie-compact .aie-i{color:#7fb6e0}
 </style>
 
 <script>
-// Unit names live here so they are easy to rename.
-// Small units are always shown; large units join them from BIG_FROM Wh (1 kWh) up. Sources: the units section below.
-const UNITS = { tea: { name: 'Tea and toast', wh: 26, one: 'mug of tea', many: 'mugs of tea' }, toast: { wh: 20 }, tv: { name: 'Stream and scones', whPerMin: 1.3 },
- microwave: { wh: 17 }, shower: { wh: 150 }, led: { wh: 10 },
- wash: { wh: 1000 }, heater: { wh: 2000 }, ev: { wh: 1000/3.19 }, evCharge: { wh: 70000 } };
-const BIG_FROM = 1000;
-const PRICES: Record<string,[string,number,number]> = { // provider, input $/M, output $/M (10 Dec 2026)
- 'Claude Fable 5.2':['anthropic',8,40],'Claude Opus 5.5':['anthropic',4,20],'Claude Sonnet 5.5':['anthropic',2,10],'Claude Haiku 5.5':['anthropic',0.1,0.5],
- 'Gemini 4 Carbon':['other',4,20],'Gemini 4 Neon':['other',3,15],'Gemini 4 Hydrogen':['other',1.5,7.5],'Gemini 3.8 Flash':['other',0.75,3.75],
- 'GPT-6.2 Astra':['openai',8,40],'GPT-6.2 Sol':['openai',2,10],'GPT-6.1 Terra':['openai',1,5],'GPT-6 Luna':['openai',0.1,0.5],'GPT-5.6 Sol':['openai',5,30]};
-type R=[number,number,number];
-const RATES: Record<string,{out:R,inp:R,write:R,read:R,agentUsd:R,chatUsd:R}> = { // Wh per list-price dollar: central, low, high
- anthropic:{out:[55,20,150],inp:[38,12,110],write:[33,10,100],read:[20,6,65],agentUsd:[25,8,80],chatUsd:[50,18,140]},
- openai:{out:[88,32,240],inp:[61,19,176],write:[53,16,160],read:[32,10,104],agentUsd:[40,13,128],chatUsd:[80,29,224]},
- other:{out:[82,30,225],inp:[57,20,165],write:[50,17,150],read:[30,9,100],agentUsd:[38,12,120],chatUsd:[75,27,210]}};
-// Subscription plans: price a month, published-estimate multiplier of API value (central, low, high), default model. Sources: #plans.
-const PLANS: Record<string,{price:number,mult:R,model:string}> = {
- 'Claude Pro ($20)':{price:20,mult:[20,10,45],model:'Claude Opus 5.5'},
- 'Claude Max ($100)':{price:100,mult:[20,10,45],model:'Claude Opus 5.5'},
- 'Claude Ultra, was Max 20x ($200)':{price:200,mult:[20,10,45],model:'Claude Opus 5.5'},
- 'ChatGPT Plus ($20)':{price:20,mult:[13,11,15],model:'GPT-6.2 Sol'},
- 'ChatGPT Pro ($100)':{price:100,mult:[8,7,15],model:'GPT-6.2 Sol'},
- 'ChatGPT Pro ($200)':{price:200,mult:[24,22,29],model:'GPT-6.2 Sol'}};
-const CHAT: Record<string,R> = { typical:[0.33,0.11,1.0], average:[2.9,2.4,3.5] };
-const CALL = { read:162800, write:4230, inp:16, out:830 }; // average tokens per call in Dominik's measured week
-const root = document.querySelector('[data-calc]') as HTMLElement;
-const form = root.querySelector('[data-inputs]') as HTMLFormElement;
-const sel = root.querySelector('[data-model]') as HTMLSelectElement;
-const planSel = root.querySelector('[data-plan]') as HTMLSelectElement;
-for (const m of Object.keys(PRICES)) sel.add(new Option(m, m, false, m==='Claude Opus 5.5'));
-for (const p of Object.keys(PLANS)) planSel.add(new Option(p, p, false, p.startsWith('Claude Ultra')));
-let chat='typical', profile='agent';
-const v=(n:string)=>Number((form.elements.namedItem(n) as HTMLInputElement).value)||0;
-const fmt=(x:number)=>x>=100?Math.round(x).toLocaleString('en-GB'):x>=10?x.toFixed(0):x>=1?x.toFixed(1):x>=0.01?x.toFixed(2):x>0?String(Number(x.toPrecision(1))):'0';
-const usd=(x:number)=>'$'+Math.round(x).toLocaleString('en-GB');
-// What the electricity costs: Ofgem price cap (Direct Debit, GB average) and US EIA industrial average, July 2026.
-const CAP_PENCE=Date.now()>=Date.UTC(2027,0,1)?32.69:26.32, US_CENTS=9.77;
-const money=(x:number,big:string,small:string)=>x>=100?big+(x/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}):x>=1?(x>=10?Math.round(x):x.toFixed(1))+small:'less than '+(small==='p'?'1p':'1 cent');
-const energy=(wh:number)=>wh>=1000?fmt(wh/1000)+' kWh':fmt(wh)+' Wh';
-const mugs=(wh:number)=>{const m=wh/UNITS.tea.wh;return m>=1?`${fmt(m)} ${m<1.5?UNITS.tea.one:UNITS.tea.many}`:`${fmt(m)} of a mug of tea`;};
-const stream=(wh:number)=>{const m=wh/UNITS.tv.whPerMin;return m>=120?fmt(m/60)+' hours':m>=1?fmt(m)+' minutes':fmt(m*60)+' seconds';};
-const tokWh=(m:string,t:{read:number,write:number,inp:number,out:number}):R=>{const [p,i,o]=PRICES[m];const r=RATES[p];
- return [0,1,2].map(k=>t.read*i*0.1/1e6*r.read[k]+t.write*i*1.25/1e6*r.write[k]+t.inp*i/1e6*r.inp[k]+t.out*o/1e6*r.out[k]) as R;};
-const mode=()=>(form.elements.namedItem('mode') as RadioNodeList).value;
-const perDollar=()=>{const r=RATES[PRICES[sel.value][0]];return profile==='agent'?r.agentUsd:r.chatUsd;};
-function apiDollars(k:number){const p=PLANS[planSel.value];return p.price*p.mult[k]*v('months')*v('util')/100;}
-function calc(): R {
- const md=mode(), m=sel.value, per=perDollar();
- if(md==='chats')return CHAT[chat].map(x=>x*v('chats')) as R;
- if(md==='hours'){const c=tokWh(m,CALL);return c.map(x=>x*v('hours')*v('cph')) as R;}
- if(md==='tokens')return tokWh(m,{read:v('t_read')*1e6,write:v('t_write')*1e6,inp:v('t_in')*1e6,out:v('t_out')*1e6});
- if(md==='sub')return per.map(x=>x*apiDollars(0)) as R;
- return per.map(x=>x*v('usd')) as R;
+import { newState, compute, atScenario, scenarioLabel, energy, fmt, costLine, lead, rows, pictoScale, iconSvg, cardText, cardSvg, CARD_W, CARD_H, type State, type Mode } from '../lib/aie/engine';
+import { PRICES, PROVIDER_NAME, PLANS, OPENAI_CHAT_WH, CALLS_PER_HOUR, UNITS, BIG_FROM_WH } from '../lib/aie/data';
+
+const root = document.querySelector<HTMLElement>('[data-calc]');
+if (root) {
+  const s: State = newState();
+  const $ = <T extends HTMLElement>(q: string) => root.querySelector(q) as T;
+  const inputs = $('[data-inputs]'), result = $('[data-result]');
+  const range = $<HTMLInputElement>('[data-scen-range]');
+  let showAll = false;
+  const PALETTE: Record<string, string> = { evCharge: 'var(--g-travel)', evMile: 'var(--g-travel)', commute: 'var(--g-travel)', heater: 'var(--g-home)', wash: 'var(--g-home)', shower: 'var(--g-home)', oven: 'var(--g-kitchen)', airfryer: 'var(--g-kitchen)', mug: 'var(--g-kitchen)', toast: 'var(--g-kitchen)', microwave: 'var(--g-kitchen)', projector: 'var(--g-screen)', display: 'var(--g-screen)', stream: 'var(--g-screen)' };
+
+  // ---------- controls ----------
+  const stepper = (key: keyof State, step: number, unit: string, label: string, min = 0) => `<div class="aie-field"><span class="lab" id="lab-${key}">${label}</span><div class="aie-stepper"><button type="button" data-step="${key}" data-d="-${step}" data-min="${min}" aria-label="Less: ${label}">−</button><input inputmode="decimal" data-num="${key}" value="${s[key]}" aria-labelledby="lab-${key}"><span class="unit">${unit}</span><button type="button" data-step="${key}" data-d="${step}" data-min="${min}" aria-label="More: ${label}">+</button></div></div>`;
+  const seg = (key: keyof State, opts: [string, string][], label: string) => `<div class="aie-field"><span class="lab">${label}</span><div class="aie-seg" role="group" aria-label="${label}">${opts.map(([v, l]) => `<button type="button" data-seg="${key}" data-v="${v}" aria-pressed="${s[key] === v}">${l}</button>`).join('')}</div></div>`;
+  const picker = (key: 'model' | 'plan', label: string) => {
+    let menu = '';
+    if (key === 'model') { const g: Record<string, string[]> = {}; for (const [m, [p]] of Object.entries(PRICES)) (g[p] ||= []).push(m);
+      menu = Object.entries(g).map(([p, ms]) => `<div class="grp">${PROVIDER_NAME[p as keyof typeof PROVIDER_NAME]}</div>` + ms.map(m => `<button type="button" role="menuitemradio" aria-checked="${m === s.model}" data-pick="model" data-v="${m}">${m}<small>$${PRICES[m][1]} / $${PRICES[m][2]}</small></button>`).join('')).join(''); }
+    else menu = Object.keys(PLANS).map(p => `<button type="button" role="menuitemradio" aria-checked="${p === s.plan}" data-pick="plan" data-v="${p}">${p}</button>`).join('');
+    const cur = key === 'model' ? `${s.model} <small>${PROVIDER_NAME[PRICES[s.model][0]]}</small>` : s.plan;
+    return `<div class="aie-field"><span class="lab" id="lab-${key}">${label}</span><div class="aie-picker"><button type="button" class="aie-picker-btn" data-open="${key}" aria-haspopup="menu" aria-expanded="false" aria-labelledby="lab-${key} btn-${key}" id="btn-${key}"><span>${cur}</span>${iconSvg('chevron-down')}</button><div class="aie-menu" role="menu" data-menu="${key}" hidden>${menu}</div></div></div>`;
+  };
+  const MODEL = () => picker('model', 'Model');
+  function inputsHTML(): string {
+    const ref = `<p class="aie-note">For reference, OpenAI reports ${OPENAI_CHAT_WH.typical} Wh for a typical ChatGPT message and ${OPENAI_CHAT_WH.average} Wh on average, across all its models.</p>`;
+    if (s.mode === 'chats') return stepper('chats', 1, s.chats === 1 ? 'chat' : 'chats', 'How many chats') + seg('chatKind', [['fresh', 'New question'], ['long', 'Long conversation']], 'Kind of chat') + MODEL() + `<p class="aie-note">A new question is about 300 tokens in and 400 out; in a long conversation the model re-reads the history, about 3,500 tokens in. Priced for the model you pick.</p>` + ref;
+    if (s.mode === 'hours') return stepper('hours', 1, s.hours === 1 ? 'hour' : 'hours', 'Hours of agent work') + MODEL() + `<details><summary>Calls per hour: ${fmt(s.cph)} (${CALLS_PER_HOUR} measured)</summary>${stepper('cph', 5, 'calls', 'Calls per hour', 1)}<p class="aie-note">${CALLS_PER_HOUR} calls an hour, at the average tokens per call, is what Dominik's own week of Claude Code measured.</p></details>`;
+    if (s.mode === 'sub') return picker('plan', 'Plan') + `<div class="aie-field"><span class="lab" id="lab-util">How much of the plan's limit you use</span><div class="aie-slider"><input type="range" min="5" max="100" step="5" value="${s.util}" data-range="util" aria-labelledby="lab-util"><output>${s.util}%</output></div></div>` + stepper('months', 1, s.months === 1 ? 'month' : 'months', 'Months', 1) + MODEL() + `<p class="aie-note" data-planline></p>`;
+    if (s.mode === 'tokens') return MODEL() + stepper('tRead', 1, 'M', 'Cache read (millions)') + stepper('tWrite', 0.1, 'M', 'Cache write (millions)') + stepper('tIn', 0.1, 'M', 'Uncached input (millions)') + stepper('tOut', 0.05, 'M', 'Output (millions)') + `<p class="aie-note">The starting values are one hour of Dominik's agent week: 235 calls at its average tokens per call.</p>`;
+    return stepper('usd', 10, 'dollars', 'API bill at list price') + seg('profile', [['agent', 'Agent, mostly cached'], ['chat', 'Chat, mostly output']], 'Kind of use') + MODEL();
+  }
+  function draw() {
+    inputs.innerHTML = inputsHTML();
+    root!.querySelectorAll<HTMLElement>('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode)));
+    update();
+  }
+
+  // ---------- result ----------
+  const plural = (u: string) => u + 's';
+  function picRow(k: string, icon: string, count: number, label: string, scaleUnit: string) {
+    const scale = pictoScale(count); const q = count / scale; const full = Math.floor(q + 1e-9), part = q - full; let icons = '';
+    for (let j = 0; j < full; j++) icons += iconSvg(icon);
+    if (part > 0.04 || full === 0) icons += `<span class="ic">${iconSvg(icon, 'aie-i ghost')}<span class="fill" style="width:${(Math.max(part, 0.04) * 100).toFixed(0)}%">${iconSvg(icon)}</span></span>`;
+    const per = `one icon = ${fmt(scale)} ${scale === 1 ? scaleUnit : plural(scaleUnit)}`;
+    return `<li style="--g:${PALETTE[k]}"><div class="row" aria-hidden="true">${icons}</div><div class="lbl"><span>${label}</span><span>${per}</span></div></li>`;
+  }
+  function update() {
+    const r = compute(s); const wh = atScenario(r, s.scenario);
+    const L = lead(wh);
+    const per = s.mode === 'sub' ? (s.months === 1 ? ' a month' : ` over ${fmt(s.months)} months`) : '';
+    const mug = rows(wh).find(x => x.u.k === 'mug'), tv = rows(wh).find(x => x.u.k === 'stream');
+    $('[data-head]').innerHTML = `<div class="aie-hero">${iconSvg(L.u.icon)}<div class="big">${L.p.n} ${L.p.t}</div></div><p class="kwh"><b>${energy(wh)}</b>${per} in the data centre${mug ? ` · ${mug.p.n} ${mug.p.t}` : ''}${tv ? ` · ${tv.p.n} ${tv.p.t}` : ''}</p>`;
+    $('[data-ticks]').innerHTML = `<span>Lean<br>${energy(r[1])}</span><span>Central<br>${energy(r[0])}</span><span>Heavy<br>${energy(r[2])}</span>`;
+    const lab = scenarioLabel(s.scenario); $('[data-scen-now]').textContent = s.scenario === 0 ? 'central estimate' : `${lab}, ${energy(wh)}`;
+    range.setAttribute('aria-valuetext', `${lab}, ${energy(wh)}`); ($('[data-snap]') as HTMLElement).hidden = s.scenario === 0;
+    $('[data-cost]').textContent = costLine(wh);
+    const all = rows(wh); const shown = showAll ? all : all.slice(0, 5);
+    $('[data-picto]').innerHTML = picRow(L.u.k, L.u.icon, L.p.count, `<b>${L.p.n}</b> ${L.p.t}`, L.p.scaleUnit) + shown.map(({ u, p }) => picRow(u.k, u.icon, p.count, `<b>${p.n}</b> ${p.t}`, p.scaleUnit)).join('');
+    const more = $('[data-allrows]'); more.hidden = all.length <= 5; more.textContent = showAll ? 'Show fewer comparisons' : `Show all ${all.length + 1} comparisons`;
+    const small = UNITS.filter(u => u.big && wh < BIG_FROM_WH && u.k !== 'evCharge').length && wh < BIG_FROM_WH;
+    const ts = $('[data-toosmall]'); ts.hidden = !small; if (small) ts.textContent = 'Heater, oven and commuting comparisons join from 1 kWh up.';
+    const pl = root!.querySelector('[data-planline]'); if (pl && s.mode === 'sub') { const p = PLANS[s.plan]; const usd = p.price * p.mult[0] * s.months * s.util / 100;
+      pl.innerHTML = `$${p.price}${s.months !== 1 ? ` × ${fmt(s.months)} months` : ''} × ${p.mult[0]} (published estimates ${p.mult[1]}–${p.mult[2]}) × ${fmt(s.util)}% = <b>$${Math.round(usd).toLocaleString('en-GB')}</b> of API use. <a href="${root!.dataset.plansHref}">Where the multipliers come from</a>.`; }
+    compact.innerHTML = `${iconSvg(L.u.icon)}<span><b>${L.p.n} ${L.p.t}</b> · ${energy(wh)}</span>`;
+  }
+
+  // ---------- events ----------
+  const closeMenus = () => root.querySelectorAll<HTMLElement>('[data-menu]').forEach(m => { m.hidden = true; (m.previousElementSibling as HTMLElement).setAttribute('aria-expanded', 'false'); });
+  root.addEventListener('click', e => {
+    const b = (e.target as HTMLElement).closest('button') as HTMLButtonElement | null;
+    if (!b) { closeMenus(); return; }
+    const d = b.dataset;
+    if (d.mode) { s.mode = d.mode as Mode; draw(); return; }
+    if (d.step) { const k = d.step as keyof State; (s as any)[k] = Math.max(+(d.min || 0), +((s[k] as number) + +d.d!).toFixed(3)); draw(); const again = root.querySelector<HTMLElement>(`[data-step="${k}"][data-d="${d.d}"]`); again?.focus(); return; }
+    if (d.seg) { (s as any)[d.seg] = d.v; draw(); root.querySelector<HTMLElement>(`[data-seg="${d.seg}"][data-v="${d.v}"]`)?.focus(); return; }
+    if (d.open) { const m = root.querySelector<HTMLElement>(`[data-menu="${d.open}"]`)!; const open = m.hidden; closeMenus(); if (open) { m.hidden = false; b.setAttribute('aria-expanded', 'true'); (m.querySelector('[aria-checked="true"]') as HTMLElement || m.querySelector('button'))?.focus(); } return; }
+    if (d.pick) { if (d.pick === 'plan') { s.plan = d.v!; s.model = PLANS[s.plan].model; } else s.model = d.v!; draw(); root.querySelector<HTMLElement>(`[data-open="${d.pick}"]`)?.focus(); return; }
+    if ('snap' in d) { s.scenario = 0; range.value = '0'; update(); range.focus(); return; }
+    if ('allrows' in d) { showAll = !showAll; update(); return; }
+    if ('download' in d) { download(b); return; }
+  });
+  root.addEventListener('keydown', e => {
+    const m = (e.target as HTMLElement).closest('[data-menu]') as HTMLElement | null;
+    if (e.key === 'Escape') { const open = root.querySelector<HTMLElement>('[data-menu]:not([hidden])'); if (open) { closeMenus(); (open.previousElementSibling as HTMLElement).focus(); } return; }
+    if (m && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); const bs = [...m.querySelectorAll<HTMLElement>('button')]; const i = bs.indexOf(e.target as HTMLElement); bs[(i + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length].focus(); }
+  });
+  root.addEventListener('input', e => {
+    const t = e.target as HTMLInputElement;
+    if (t.dataset.num) { const v = parseFloat(t.value.replace(/,/g, '')); if (!isNaN(v) && v >= 0) { (s as any)[t.dataset.num] = v; update(); } }
+    if (t.dataset.range) { (s as any)[t.dataset.range] = +t.value; (t.nextElementSibling as HTMLElement).textContent = t.value + '%'; update(); }
+  });
+  // Scenario slider: snaps to central while dragging near it; arrow keys move freely; Home/End reach the ends.
+  let dragging = false;
+  range.addEventListener('pointerdown', () => dragging = true);
+  range.addEventListener('change', () => dragging = false);
+  range.addEventListener('input', () => { let t = +range.value; if (dragging && t !== 0 && Math.abs(t) <= 10) { t = 0; range.value = '0'; } s.scenario = t; update(); });
+
+  // Phones: a compact copy of the answer stays pinned at the top while the inputs are on screen.
+  const compact = document.createElement('div'); compact.className = 'aie-compact'; compact.setAttribute('aria-hidden', 'true'); result.prepend(compact);
+  const head = $('[data-head]');
+  const placeCompact = () => { const hd = document.querySelector('header.site'); const b = hd ? hd.getBoundingClientRect().bottom : 0; compact.style.top = Math.max(0, b) + 'px'; };
+  addEventListener('scroll', placeCompact, { passive: true }); placeCompact();
+  const io = new IntersectionObserver(([h]) => { const calcBox = root.getBoundingClientRect(); result.classList.toggle('pinned', !h.isIntersecting && calcBox.bottom > 120 && calcBox.top < 0); }, { threshold: 0 });
+  io.observe(head);
+  addEventListener('scroll', () => { const c = root.getBoundingClientRect(); if (c.bottom < 120 || c.top > 0) result.classList.remove('pinned'); }, { passive: true });
+
+  // ---------- share picture (C2) ----------
+  function download(b: HTMLButtonElement) {
+    const wh = atScenario(compute(s), s.scenario);
+    const svg = cardSvg(cardText(s, wh)); const img = new Image(); const lab = b.querySelector('span')!; const old = lab.textContent;
+    img.onload = () => { const c = document.createElement('canvas'); c.width = CARD_W; c.height = CARD_H; c.getContext('2d')!.drawImage(img, 0, 0, CARD_W, CARD_H);
+      c.toBlob(bl => { if (!bl) return; const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = `ai-electricity-${new Date().toISOString().slice(0, 10)}.png`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); lab.textContent = 'Saved'; setTimeout(() => lab.textContent = old, 2000); }, 'image/png'); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  (window as any).__aieCard = () => cardSvg(cardText(s, atScenario(compute(s), s.scenario))); // used by the headless check
+  draw();
 }
-function render(){
- const md=mode();
- root.querySelectorAll<HTMLElement>('[data-show]').forEach(el=>el.hidden=!el.dataset.show!.split(' ').includes(md));
- sel.disabled = md==='chats';
- const [c,lo,hi]=calc();
- const h=root.querySelector('[data-headline]') as HTMLElement;
- const mg=c/UNITS.tea.wh;
- h.textContent = mg>=1 ? `≈ ${fmt(mg)} ${mg<1.5?UNITS.tea.one:UNITS.tea.many}` : `${fmt(1/mg)} of these make one ${UNITS.tea.one}`;
- (root.querySelector('[data-kwh]') as HTMLElement).textContent = `${energy(c)} in the data centre · ${stream(c)} of streaming`;
- const conv=root.querySelector('[data-conv]') as HTMLElement;
- conv.hidden = md!=='sub';
- if(md==='sub'){const p=PLANS[planSel.value], months=v('months');
-  conv.textContent=`$${p.price}${months!==1?` × ${fmt(months)} months`:''} × ${p.mult[0]} (published estimates ${p.mult[1]}–${p.mult[2]}) × ${fmt(v('util'))}% use = ${usd(apiDollars(0))} of API use, at ${perDollar()[0]} Wh per dollar.`;}
- const L=(x:number)=>Math.log10(Math.max(x,1e-3)), a=L(lo)-0.5, b=L(hi)+0.5, pos=(x:number)=>((L(x)-a)/(b-a)*100).toFixed(1)+'%';
- const band=root.querySelector('[data-range] .band') as HTMLElement, dot=root.querySelector('[data-range] .dot') as HTMLElement;
- band.style.left=pos(lo); band.style.right=(100-parseFloat(pos(hi)))+'%'; dot.style.left=pos(c);
- (root.querySelector('[data-cost]') as HTMLElement).textContent=`At home this electricity would cost ${money(c/1000*CAP_PENCE,'£','p')} (UK price cap, ${CAP_PENCE}p a kWh); a data centre paying the US industrial average (${US_CENTS} cents) pays ${money(c/1000*US_CENTS,'$',' cents')}.`;
- (root.querySelector('[data-range-label]') as HTMLElement).textContent=`Range (90%): ${energy(lo)} to ${energy(hi)}, ${mugs(lo)} to ${mugs(hi)}, ${stream(lo)} to ${stream(hi)} of streaming.`;
- const pr=root.querySelector('[data-plan-range]') as HTMLElement;
- pr.hidden = md!=='sub';
- if(md==='sub'&&apiDollars(0)>0){const w0=c/apiDollars(0), l=w0*apiDollars(1), u=w0*apiDollars(2);
-  pr.textContent=`With the plan's lowest and highest published multipliers instead: ${energy(l)} to ${energy(u)} (${mugs(l)} to ${mugs(u)}).`;}
- const small:[string,number][]= [[`Mugs of tea (${UNITS.tea.name})`,c/UNITS.tea.wh],[`Minutes of streaming (${UNITS.tv.name})`,c/UNITS.tv.whPerMin],['Slices of toast',c/UNITS.toast.wh],['Minutes of microwave',c/UNITS.microwave.wh],['Minutes of electric shower',c/UNITS.shower.wh],['Hours of an LED bulb',c/UNITS.led.wh]];
- const big:[string,number][]= [[`Mugs of tea (${UNITS.tea.name})`,c/UNITS.tea.wh],[`Hours of streaming (${UNITS.tv.name})`,c/UNITS.tv.whPerMin/60],['Washing-machine loads at 40°C',c/UNITS.wash.wh],['Hours of a 2 kW heater',c/UNITS.heater.wh],['Miles in an electric car',c/UNITS.ev.wh],['Full charges of an electric car',c/UNITS.evCharge.wh]];
- const rows = c>=BIG_FROM ? big : small;
- (root.querySelector('[data-ladder]') as HTMLElement).innerHTML=rows.map(([k,x])=>`<li><span>${k}</span><b>${fmt(x)}</b></li>`).join('');
-}
-function setMode(m:string){(form.querySelector(`input[name=mode][value=${m}]`) as HTMLInputElement).checked=true;}
-function seg(attr:string,val:string){root.querySelectorAll<HTMLElement>(`[data-${attr}]`).forEach(b=>b.classList.toggle('on',b.dataset[attr]===val));}
-const setVal=(n:string,x:string)=>{(form.elements.namedItem(n) as HTMLInputElement).value=x;};
-root.addEventListener('click',e=>{const t=(e.target as HTMLElement).closest('button') as HTMLButtonElement|null;if(!t)return;
- if(t.dataset.chat){chat=t.dataset.chat;seg('chat',chat);}
- if(t.dataset.profile){profile=t.dataset.profile;seg('profile',profile);}
- if(t.dataset.preset){root.querySelectorAll('.aie-chip').forEach(c=>c.classList.toggle('on',c===t));
-  if(t.dataset.preset==='chat'){setMode('chats');setVal('chats','1');}
-  if(t.dataset.preset==='agent'){setMode('hours');sel.value='Claude Opus 5.5';setVal('hours','1');setVal('cph','235');}
-  if(t.dataset.preset==='month'){setMode('sub');planSel.value='Claude Ultra, was Max 20x ($200)';sel.value='Claude Opus 5.5';setVal('months','1');setVal('util','80');profile='agent';seg('profile','agent');}}
- render();});
-planSel.addEventListener('change',()=>{sel.value=PLANS[planSel.value].model;render();});
-form.addEventListener('input',render);
-render();
-// Copy buttons. If the clipboard is refused, select the text so it can be copied by hand.
-document.querySelectorAll<HTMLButtonElement>('[data-copy-target],[data-copy-method]').forEach(b=>b.addEventListener('click',async()=>{
- const el=document.getElementById(b.dataset.copyTarget||'method-text')!;
- const s=b.querySelector('span')!;const old=s.textContent;
- try{await navigator.clipboard.writeText(el.textContent!.trim());s.textContent='Copied';}
- catch{const d=el.closest('details');if(d)d.open=true;const rg=document.createRange();rg.selectNodeContents(el);const sl=getSelection();if(sl){sl.empty();sl.addRange(rg);}s.textContent='Selected: press Ctrl+C or ⌘C';}
- setTimeout(()=>s.textContent=old,2500);
+
+// Copy buttons on the page (absent in the embed). If the clipboard is refused, select the text so it can be copied by hand.
+document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach(b => b.addEventListener('click', async () => {
+  const el = document.getElementById(b.dataset.copyTarget!)!; const sp = b.querySelector('span')!; const old = sp.textContent;
+  try { await navigator.clipboard.writeText(el.textContent!.trim()); sp.textContent = 'Copied'; }
+  catch { const d = el.closest('details'); if (d) d.open = true; const rg = document.createRange(); rg.selectNodeContents(el); const sl = getSelection(); if (sl) { sl.removeAllRanges(); sl.addRange(rg); } sp.textContent = 'Selected: press Ctrl+C or ⌘C'; }
+  setTimeout(() => sp.textContent = old, 2500);
 }));
-document.querySelectorAll<HTMLElement>('[data-unit-name]').forEach(el=>{const k=el.dataset.unitName as 'tea'|'tv';el.textContent=UNITS[k].name;});
 </script>
