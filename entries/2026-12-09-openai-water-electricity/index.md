@@ -95,7 +95,7 @@ references:
     corporate: true
     title: Join the Smart Boil campaign and help save the planet
     date: 2021-10-23
-    url: https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet
+    url: https://www.tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet
   - type: webpage
     authors: [International Energy Agency]
     corporate: true
@@ -103,11 +103,10 @@ references:
     year: 2020
     url: https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines
   - type: webpage
-    authors: [Centre for Sustainable Energy]
+    authors: [Eco Cost Savings]
     corporate: true
-    title: "What uses watt? How much electricity am I using?"
-    year: 2019
-    url: https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf
+    title: Toaster wattage
+    url: https://ecocostsavings.com/toaster-wattage/
   - type: webpage
     authors: [NVIDIA]
     corporate: true
@@ -193,34 +192,34 @@ A model's electricity is then that figure times what is spent on it. The 2 Decem
 
 ### In short
 
-A dollar spent on AI models through their APIs uses about 65 Wh of electricity, with a 90% interval of 22 to 170 Wh: about 2.5 mugs of tea, or 50 minutes of streaming video, in the everyday units below. This is a blended figure: averaged across providers and across the kinds of tokens on a typical bill. A 90% interval is the range given a 90% chance of holding the true value. Claude Opus 5.5 uses about 1.2 kWh per million output tokens (0.35 to 4.5), counting only the price of the output tokens, as the 2 December estimate did: about 46 mugs of tea, or 16 hours of streaming. The 2 December figure of 4.21 kWh is near the top of that interval.
+A dollar spent on AI models through their APIs uses about 65 Wh of electricity, with a 90% interval of 22 to 170 Wh: about 2.5 mugs of tea, or 50 minutes of streaming video, in the everyday units below. This is a blended figure: averaged across providers and across the kinds of tokens on a typical bill. A 90% interval is the range given a 90% chance of holding the true value. Claude Opus 5.5 uses about 1.2 kWh per million output tokens (0.35 to 4.5), counting only the price of the output tokens, as the 2 December estimate did: about 45 mugs of tea, or 16 hours of streaming. The 2 December figure of 4.21 kWh is near the top of that interval.
 
-An agent call is one request from a coding agent to the model. One agent call to Claude Opus 5.5 uses about 2.5 Wh (0.7 to 9). That is about the same as OpenAI's measured mean ChatGPT query, 2.9 Wh, and about a tenth of a mug of tea (Tea and toast), or two minutes of streaming video (Stream and scones).
+An agent call is one request from a coding agent to the model. One agent call to Claude Opus 5.5 uses about 2.5 Wh (0.7 to 9). That is about the same as OpenAI's measured mean ChatGPT query, 2.9 Wh, and about a tenth of a mug of tea, or two minutes of streaming video.
 
 These are the figures a council of three models agreed on 10 December, after reading four estimates built independently. The rest of the page says how they were reached.
 
-![Three figure cards: about 65 Wh of electricity per dollar of API spend, about 2.5 mugs of tea or 51 minutes of streaming (90% interval 22 to 170); Claude Opus 5.5 about 1.2 kWh per million output tokens, about 46 mugs of tea or 16 hours of streaming (0.35 to 4.5); one Claude Opus 5.5 agent call about 2.5 Wh, about a tenth of a mug of tea or 2 minutes of streaming (0.7 to 9), beside OpenAI's measured mean ChatGPT query of 2.9 Wh](charts/1-headline.png)
+![Three figure cards: about 65 Wh of electricity per dollar of API spend, about 2.5 mugs of tea or 51 minutes of streaming (90% interval 22 to 170); Claude Opus 5.5 about 1.2 kWh per million output tokens, about 45 mugs of tea or 16 hours of streaming (0.35 to 4.5); one Claude Opus 5.5 agent call about 2.5 Wh, about an eleventh of a mug of tea or 2 minutes of streaming (0.7 to 9), beside OpenAI's measured mean ChatGPT query of 2.9 Wh](charts/1-headline.png)
 
 **How this was calculated.** The per-dollar figure, the Opus figure and the agent-call figure are the council's adopted central values and 90% intervals, from `expected/council-adopted.csv`. Each is a judgement over the three members' second-round figures, not the output of a new model run. The per-dollar figure is blended across providers. The agent call is a typical one of about 80,000 cached-read tokens, 2,500 cache-write tokens, 1,000 uncached input tokens and 800 output tokens (these terms are explained below). The 2.9 Wh is OpenAI's measured mean for ChatGPT and Codex queries in July 2026. The mugs of tea and minutes of streaming are each figure divided by the everyday units below, from `expected/everyday-equivalents.csv`.
 
 ### In everyday units
 
-Two everyday units make the figures easier to picture. **Tea and toast** is one mug of tea: 26 Wh, the kettle electricity to heat 250 ml of water. The [UK Tea and Infusions Association](https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet) gives "0.106 kWh energy required to heat one litre of water in a kettle (with 85% efficiency)", says "One mug of tea is 250ml", and puts the mug at "0.026 kWh in electricity". **Stream and scones** is one minute of streaming video: 1.3 Wh. The [IEA](https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines) found that streaming in 2019 "typically consumed around 0.077 kWh of electricity per hour". That counts the viewing device, the network and the data centre; the AI figures on this page count the data centre only.
+Two everyday units make the figures easier to picture. A mug of tea is 26.5 Wh, the kettle electricity to heat 250 ml of water. The [UK Tea and Infusions Association](https://www.tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet) gives "0.106 kWh energy required to heat one litre of water in a kettle (with 85% efficiency)" and says "One mug of tea is 250ml": 0.106 × 0.25 = 0.0265 kWh. A minute of streaming video is 1.28 Wh. The [IEA](https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines) found that streaming in 2019 "typically consumed around 0.077 kWh of electricity per hour". That counts the viewing device, the network and the data centre; the AI figures on this page count the data centre only.
 
-A slice of toast uses about the same as a mug of tea: about 20 Wh. A toaster draws 800 to 1,500 W, according to a [Centre for Sustainable Energy leaflet](https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf) published by National Energy Action. We assume a 1,000 W toaster takes about 2.5 minutes to toast two slices, which gives 21 Wh a slice. The unit on this page stays the mug.
+A slice of toast uses about the same as a mug of tea: an energy monitor measured 0.05 kWh to toast two slices at the medium setting ([Eco Cost Savings](https://ecocostsavings.com/toaster-wattage/)), 25 Wh a slice. The unit on this page stays the mug.
 
-| Use | Wh | Tea and toast (mugs of tea) | Stream and scones (minutes of streaming) |
+| Use | Wh | Mugs of tea | Minutes of streaming |
 |---|---:|---:|---:|
 | One US dollar of API spend | 65 | 2.5 | 51 |
-| Claude Opus 5.5, one million output tokens | 1,200 | 46 | about 940 (16 hours) |
+| Claude Opus 5.5, one million output tokens | 1,200 | 45 | about 940 (16 hours) |
 | OpenAI's mean ChatGPT or Codex query | 2.9 | 1/9 | 2.3 |
-| OpenAI's median ChatGPT or Codex query | 0.33 | 1/79 | about a quarter (16 seconds) |
-| One Claude Opus 5.5 agent call | 2.5 | 1/10 | 2 |
+| OpenAI's median ChatGPT or Codex query | 0.33 | 1/80 | about a quarter (16 seconds) |
+| One Claude Opus 5.5 agent call | 2.5 | 1/11 | 2 |
 | One 93-call agent session (below) | 400 | 15 | about 310 (5 hours) |
 
-**How this was calculated.** From `expected/everyday-equivalents.csv`: each figure in Wh divided by 26 Wh per mug of tea, and by 1.28 Wh per minute of streaming (the IEA's 77 Wh an hour divided by 60). The query figures are OpenAI's measured ones; the dollar, the million output tokens, the agent call and the session are the council's adopted figures.
+**How this was calculated.** From `expected/everyday-equivalents.csv`: each figure in Wh divided by 26.5 Wh per mug of tea, and by 1.28 Wh per minute of streaming (the IEA's 77 Wh an hour divided by 60). The query figures are OpenAI's measured ones; the dollar, the million output tokens, the agent call and the session are the council's adopted figures.
 
-The [AI electricity calculator](https://researchsnacks.semanticmachines.fyi/ai-electricity/) turns a chat count, agent hours, a token bill, an API bill or a subscription into these units, and gives your AI agent a method to work it out from your own usage records ([how it was built](https://researchsnacks.semanticmachines.fyi/2026-12-10-ai-electricity-calculator/)).
+The [AI electricity calculator](https://energycalculator.semanticmachines.fyi/) turns chats, hours of a coding agent, a subscription, a token bill or an API bill into charges of an electric car, mugs of tea, minutes of streaming and other everyday comparisons, and gives your AI agent a method to work it out from your own usage records ([how it was built](https://researchsnacks.semanticmachines.fyi/2026-12-10-ai-electricity-calculator/)).
 
 ## How the estimate was reached
 
@@ -417,6 +416,8 @@ The first estimate scales with price, so models at the same price get the same e
 **How this was calculated.** For each model: the first estimate's electricity per dollar × the model's own factor × its output price per million tokens, in kWh (`expected/model-estimates.csv`). Each model's factor is drawn separately, so models at the same price differ slightly by chance. The dot is the posterior median and the line the 90% interval. Prices are the [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), [Google](https://ai.google.dev/gemini-api/docs/pricing) and [OpenAI](https://platform.openai.com/docs/pricing) list prices on 10 December 2026; GPT-5.6 Sol is at its [July 2026 price](https://openai.com/index/gpt-5-6/), the month OpenAI measured.
 
 ## Updates
+
+- 14 December 2026: A mug of tea is 26.5 Wh (0.106 kWh a litre × 250 ml), the value the AI electricity calculator uses; it was 26 Wh, the Association's rounded figure. Opus 5.5's million output tokens is now 45 mugs (was 46). The slice of toast is now sourced from an energy-monitor test (25 Wh). The units are no longer called "tea and toast" and "stream and scones". The calculator has moved to [energycalculator.semanticmachines.fyi](https://energycalculator.semanticmachines.fyi/).
 
 - 11 December 2026: A cross-check from the cost side, from GPU-hours, server power and gross margins, and what the electricity costs at household, industrial and power-agreement prices.
 - 11 December 2026: The headline figures are also given in mugs of tea and minutes of streaming video, on the figure cards and in the units table, and the units section adds a slice of toast for comparison.

@@ -10,7 +10,7 @@ import { energy, fmt, lead, rows, pictoScale, cardSvg, wrap, phrase, costLine, C
 import { UNITS, ENERGY_BASE, COMMUTE } from '../src/lib/aie/data';
 import ICONS from '../src/lib/aie/icons.json';
 const OUT = join(import.meta.dir, 'assets/tools/ai-electricity-report-example');
-const W = { wh: 85500, lo: 27400, hi: 259900, calls: 31945, agentH: 136.1, wallH: 67.6, usd: 3392.08, perDay: 12200, perHour: [629, 201, 1910], perCall: [2.68, 0.86, 8.13] };
+const W = { wh: 85520, lo: 27400, hi: 259900, calls: 31945, agentH: 136.1, wallH: 67.6, usd: 3392.08, perDay: 12217, perHour: [629, 201, 1910], perCall: [2.68, 0.86, 8.13] };
 const TYPES = [['Cache read', 5201.2, 1960.06, 39.2, 45.8], ['Cache write', 135.0, 956.92, 20.2, 23.6], ['Output', 26.5, 473.03, 26.0, 30.4], ['Uncached input', 0.5, 2.06, 0.1, 0.1]] as const;
 const MODELS = [['Claude Opus 5.5', 25559, 2837.17, 70.67], ['Claude Sonnet 5.5', 5392, 332.90, 9.19], ['Claude Fable 5.2', 646, 221.04, 5.63], ['Claude Haiku 5.5', 348, 0.96, 0.03]] as const;
 const U = Object.fromEntries(UNITS.map(u => [u.k, u]));
